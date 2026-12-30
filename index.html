@@ -505,7 +505,7 @@ function tickTempo(d){
  if(G.phase=='won'){if((G.wait-=d)<=0)finish();return}
  if(G.phase=='ready'){if((G.wait-=d)<=0){G.phase='sol';say(t('Charge pour la faire monter.','Load to bring it up.'));hint2('c')}return}
  if(G.phase=='lost'){G.om+=(G.ld*260-G.om*1.5)*d;G.th=clamp(G.th+G.om*d,-90,97);if((G.wait-=d)<=0)nextTry(1.1);return}
- if(G.phase=='after'){if((G.wait-=d)<=0)nextTry(1.1);return}
+ if(G.phase=='after'){if(!G.go){G.om=0;G.th+=(-89-G.th)*Math.min(1,d*1.7)}else G.th+=(4-G.th)*Math.min(1,d*3);if((G.wait-=d)<=0)nextTry(1.1);return}
  if(G.phase=='decide'){G.th+=(G.dth-G.th)*Math.min(1,d*5);if((G.wait-=d)<=0)decide(0,1);return}
  if(G.phase=='sol'){if(Lo>0){G.phase='rise';G.om=8;hint2();say(t('Elle monte : freine quand elle arrive au-dessus.','It is rising: brake as it comes overhead.'));snd.gust(-1)}return}
  // Montée et tenue : un ressort vers l'angle d'équilibre, qui dépend du vent, de la charge et du frein
@@ -517,7 +517,7 @@ function tickTempo(d){
  G.lo+=(Lo-G.lo)*Math.min(1,d*1.6);G.bq+=(B-G.bq)*Math.min(1,d*5);
  // Un ressort vers l'angle d'équilibre, qui dépend du vent, de la charge et du frein. Pendant la montée, l'aile lancée dépasse si on ne la freine pas.
  const v=G.press=G.W+.5*G.lo,w0=rise?[.65,.75,.85][cfg.lvl]:G.sp,eq=(rise?25+(v>=1?60*(v-1):-110*(1-v)):v>=1?45*(v-1):-70*(1-v)**1.2)-(rise?45:25)*G.bq;
- G.om+=(w0*w0*(eq-G.th)-(.7*w0+G.bq*(G.om>0?2.2:.9))*G.om)*d;G.th+=G.om*d;
+ G.om+=(w0*w0*(eq-G.th)-((rise?.7:1.1)*w0+G.bq*(G.om>0?2.2:.9))*G.om)*d;G.th+=G.om*d;
  if(G.th>(rise?42:40))return lose(1,rise?'late':'front');
  if(G.phase=='rise'){
   G.rt+=d;G.max=Math.max(G.max,G.th);
@@ -541,7 +541,7 @@ function tickTempo(d){
 function decide(go,late){
  if(!run||!G||G.phase!='decide'||(!late&&G.wait>G.dw-.4))return; // un appui parti juste avant la question ne compte pas
  const why={devant:t('elle te dépassait encore','it was still overshooting'),derriere:t('elle était encore derrière toi','it was still behind you'),fermee:t('le bord d\'attaque était fermé','the leading edge was closed'),cle:t('une suspente était emmêlée','a line was tangled'),vent:t('le vent était passé dans ton dos','the wind had turned to your back')}[G.def];
- G.phase='after';G.wait=1.9;G.go=go&&!G.def;pads();
+ G.phase='after';G.go=go&&!G.def;G.wait=G.aw=G.go?(cfg.pos=='face'?3.15:2.6):2.1;pads();
  if(go&&!G.def){G.dok++;say(t('Aile propre : bon décollage !','Clean wing: good launch!'),'good');snd.goal();burst(9)}
  else if(!go&&G.def){G.dok++;say(t('Bien vu : ','Well spotted: ')+why+'.','good');snd.good(2)}
  else if(go){G.badgo++;say(t('Il fallait arrêter : ','You had to abort: ')+why+'.','bad');oops()}
@@ -557,24 +557,37 @@ function finishTempo(){
 }
 // Aile vue de côté : un profil épais devant, fin derrière, accroché au pilote par ses suspentes
 function wingSide(P,th,infl,bk,def,col,hand){
- const a=th*RAD,n=[Math.sin(a),-Math.cos(a)],tg=[Math.cos(a),Math.sin(a)],c=114,R=185*(col?1-.4*clamp((th-32)/55,0,1):1),C=[P[0]+n[0]*R,P[1]+n[1]*R+(1-infl)*14],H=3+19*infl;
+ const a=th*RAD,n=[Math.sin(a),-Math.cos(a)],tg=[Math.cos(a),Math.sin(a)],c=120,R=185*(col?1-.4*clamp((th-32)/55,0,1):1)*(1-.22*clamp((-55-th)/35,0,1)),
+  gd=clamp((-58-th)/32,0,1)**1.5*66+clamp((th-58)/36,0,1)**1.5*66, // posée au sol, derrière ou devant
+  C=[P[0]+n[0]*R,P[1]+n[1]*R+(1-infl)*10+gd],H=3+19*infl,D=5+19*infl;
  const f=x=>(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4)/.1;
  // point du profil : x de 0 (bord d'attaque) à 1 (bord de fuite), h vers l'extérieur
- const pt=(x,h,o=0)=>{let s=(.5-x)*c;h+=28*x*(1-x)*infl+Math.sin(T*9+x*7)*(1-infl)*3+o;
+ const pt=(x,h,o=0)=>{let s=(.5-x)*c;h+=26*x*(1-x)*infl+Math.sin(T*9+x*7)*(1-infl)*3+o;
   if(x>.7)h-=bk*((x-.7)/.3)**1.5*17;
   if(def=='cle'&&x>.5&&x<.92)h-=Math.sin((x-.5)/.42*Math.PI)*12;
   if((def=='fermee'||col)&&x<.32){const q=(.32-x)/.32;s-=q*c*.2;h-=q*q*34}
   return [C[0]+tg[0]*s+n[0]*h,C[1]+tg[1]*s+n[1]*h]};
- const up=x=>pt(x,H*f(x)),lo=x=>pt(x,-.22*H*f(x)),xs=(a,b)=>Array.from({length:9},(_,i)=>a+(b-a)*i/8);
- const dv=[C[0]-P[0],C[1]-P[1]],dl=Math.hypot(dv[0],dv[1]),rz=[P[0]+dv[0]/dl*30,P[1]+dv[1]/dl*30],sl=(1-infl)*26;
+ // sommet de l'aile (dessus et dessous), bout d'aile (plus court, plus bas), et tout point entre les deux : j = 0 au sommet, 1 au bout
+ const up=x=>pt(x,H*f(x)),lo=x=>pt(x,-.22*H*f(x)),tx=x=>.2+x*.66,tip=x=>pt(tx(x),H*.3*f(x)-D),side=(x,j)=>{const p=up(x),q=tip(x),k=j*(2-j)*.35+j*.65;return [mix(p[0],q[0],j),mix(p[1],q[1],j)+0*k]},under=(x,j)=>{const p=lo(x),q=tip(x);return [mix(p[0],q[0],j),mix(p[1],q[1],j)]};
+ const xs=(a,b,m=12)=>Array.from({length:m+1},(_,i)=>a+(b-a)*i/m);
+ const dv=[C[0]-P[0],C[1]-P[1]],dl=Math.hypot(dv[0],dv[1])||1,rz=[P[0]+dv[0]/dl*30,P[1]+dv[1]/dl*30],sl=(1-infl)*26;
+ // élévateurs, puis suspentes : bas gainé et sombre, haut fin et clair, réparties du sommet au bout d'aile
  limb('#14141b',3.4,P,rz);limb('#d3122c',2.6,[P[0]+2,P[1]],[rz[0]+2,rz[1]]);
- for(const [x,cl,w] of [[.56,face?'#3f7f5c':'#d9efe0',.8],[.3,face?'#2d6a86':'#bfe6cf',.85],[.08,'#e8273f',1]]){const nd=node(rz,lo(x),.58);stroke(cl,w+.5,()=>L(rz,nd,sl));stroke(cl,w,()=>{L(nd,lo(x-.07));L(nd,lo(x+.07))});
-  if(def=='cle'&&x==.56){X.beginPath();X.arc(nd[0],nd[1],4.4,0,7);X.fillStyle='#1c2433';X.fill();stroke('#1c2433',1.3,()=>{L(nd,lo(.71));L([nd[0]-7,nd[1]+3],[nd[0]+7,nd[1]-4]);L([nd[0]-5,nd[1]-6],[nd[0]+5,nd[1]+6])})}}
- const te=lo(.97),pl=node(rz,te,.5),bg=sl*.6+(1-bk)*5;for(const [cl,w] of [['#0b234866',3.2],['#ffe45c',1.9]])stroke(cl,w,()=>{L(hand,rz);L(rz,pl,bg)});stroke('#ffe45c',1,()=>{L(pl,lo(.9));L(pl,te)});
- poly('#9c1024',...xs(0,1).map(x=>pt(x,H*f(x)*.8,-9)),...xs(1,0).map(x=>pt(x,-.2*H*f(x),-9)));
- for(const [x0,x1,cl] of [[0,.4,'#f7f5fc'],[.4,.56,'#231a1e'],[.56,1,'#df142f']])poly(cl,...xs(x0,x1).map(up),...xs(x1,x0).map(lo));
- poly('rgba(25,14,50,.2)',...xs(0,1).map(x=>pt(x,H*f(x)*.25)),...xs(1,0).map(lo));
- poly('#150d12',pt(.012,H*.25),pt(.03,-H*.2),pt(.1,-H*.22*f(.1)),pt(.085,H*.12));
+ for(const [x,cl] of [[.62,'#1f5a40'],[.36,'#1f2c4a'],[.1,'#d8324a']]){
+  for(const [j,o] of [[.18,-.05],[.62,.04]]){const nd=node(rz,under(x+o,j),.56);stroke(cl,1.15,()=>L(rz,nd,sl));X.globalAlpha=.85;stroke('#f1e9d4',.55,()=>{for(const e of [-.07,0,.07])L(nd,under(x+o+e,clamp(j+e*2,0,1)))});X.globalAlpha=1;
+   if(def=='cle'&&x==.62&&j<.5){X.beginPath();X.arc(nd[0],nd[1],4.6,0,7);X.fillStyle='#1c2433';X.fill();stroke('#1c2433',1.4,()=>{L(nd,lo(.74));L([nd[0]-8,nd[1]+3],[nd[0]+8,nd[1]-4]);L([nd[0]-5,nd[1]-7],[nd[0]+5,nd[1]+7])})}}}
+ const te=lo(.97),pl=node(rz,te,.5),bg=sl*.6+(1-bk)*5;for(const [cl,w] of [['#0b234866',3.2],['#ffe45c',1.9]])stroke(cl,w,()=>{L(hand,rz);L(rz,pl,bg)});X.globalAlpha=.8;stroke('#ffe45c',.8,()=>{for(const x of [.84,.9,.95])L(pl,under(x,.3));L(pl,te)});X.globalAlpha=1;
+ // dessous de la demi-aile éloignée, dans l'ombre
+ poly('#7d0c1d',...xs(0,1).map(x=>pt(x,H*f(x)*.5,-5)),...xs(1,0).map(x=>pt(tx(x),-.1*H*f(x)-D*1.25)));
+ // dessus de la demi-aile proche : blanc devant, bande noire, rouge derrière
+ for(const [x0,x1,cl] of [[0,.4,'#f7f5fc'],[.4,.56,'#231a1e'],[.56,1,'#df142f']])poly(cl,...xs(x0,x1).map(up),...xs(x1,x0).map(tip));
+ // volume : lumière au sommet, ombre vers le bout d'aile, coutures des caissons
+ poly('rgba(255,255,255,.28)',...xs(0,1).map(up),...xs(1,0).map(x=>side(x,.16)));
+ poly('rgba(20,10,45,.16)',...xs(0,1).map(x=>side(x,.55)),...xs(1,0).map(tip));poly('rgba(20,10,45,.14)',...xs(0,1).map(x=>side(x,.8)),...xs(1,0).map(tip));
+ X.globalAlpha=.16;stroke('#1a0f24',.8,()=>{for(const j of [.2,.4,.6,.8])xs(0,1).forEach((x,i)=>{const q=side(x,j);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])})});X.globalAlpha=1;
+ // bouches des caissons le long du bord d'attaque, bout d'aile, contour
+ stroke('#150d12',2.6,()=>{for(const j of [.08,.3,.52,.74]){const p=side(.035,j),q=side(.035,j+.14);L(p,q)}});
+ stroke('#8f0c1f',2.2,()=>xs(0,1).forEach((x,i)=>{const q=tip(x);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])}));
  stroke('#5c0a18',1.1,()=>xs(0,1).forEach((x,i)=>{const q=up(x);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])}));
 }
 function drawTempo(d){
@@ -582,28 +595,50 @@ function drawTempo(d){
  const dir=face?-1:1,Lo=run?TP.c-TP.u:0,B=run?TP.b:0,ph=G.phase,end=ph=='decide'||ph=='after';
  G.bk=mix(G.bk||0,B,Math.min(1,d*14));G.ln=mix(G.ln||0,Lo,Math.min(1,d*8));
  const g=end&&G.def=='vent'?.7:-(.2+.45*clamp(G.W,0,2));
- const it=ph=='lost'||ph=='ready'||ph=='sol'?.18:ph=='rise'?clamp((G.th+100)/70,.18,1):end?(G.def=='vent'?.5:1):clamp(G.press/.9,.5,1);G.inf=mix(G.inf??.18,it,Math.min(1,d*5));
+ const it=ph=='lost'||ph=='ready'||ph=='sol'||ph=='after'&&!G.go&&G.th<-35?.18:ph=='rise'?clamp((G.th+100)/70,.18,1):end?(G.def=='vent'?.5:1):clamp(G.press/.9,.5,1);G.inf=mix(G.inf??.18,it,Math.min(1,d*5));
  if(run){snd.amb(clamp(Math.abs(g),0,1),.006+Math.abs(G.om)*.0005+(ph=='lost'?.05:0));
   if(ph=='rise'||ph=='hold'){const p=clamp(Math.max(Math.abs(G.th)-10,(G.press-1.15)*70)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(30+50*p));vt=.5-.25*p}}}
  cv.dataset.a=G.th.toFixed(1);cv.dataset.ph=ph;cv.dataset.def=G.def; // lus par le test automatique
  const k=Math.min(sw/400,sh/500);X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,sw,sh);X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);X.lineCap='round';
  const zo=sh<320?1:1.22;X.translate(200,440);X.scale(zo,zo);X.translate(-212,-440);
  scenery(d,Lo,g);
- // après un bon décollage, le pilote part face au vent
- const fly=G.go&&ph=='after'?clamp(1-G.wait/1.9,0,1):0,x0=238+G.ln*14+fly*90,HY=390-fly*fly*46,GY=444-fly*fly*46,phi=(6+G.ln*9+fly*8)*RAD,cf=Math.cos(phi),sf=Math.sin(phi),mv=Lo||fly;
- const Tp=(x,y)=>[x0+dir*x*cf+y*sf,HY-y*cf+dir*x*sf];
- X.fillStyle='rgba(90,62,6,.42)';X.beginPath();X.ellipse(x0,447,30-fly*14,6,0,0,7);X.fill();
- // bras : mains hautes, qui descendent au frein
- const low=ph=='sol'||ph=='ready'||ph=='rise'&&G.th<-40,up=face?[15,58]:low?[-12,52]:[-1,66],dn=face?[11,30]:[5,32],hl=[mix(up[0],dn[0],G.bk),mix(up[1],dn[1],G.bk)],hand=Tp(hl[0],hl[1]),so=Tp(2,38),el=Tp((2+hl[0])/2+(face?2:7),(38+hl[1])/2-7);
- const arm=(c1,c2,o)=>{taper(c1,[so[0]+o,so[1]],[el[0]+o,el[1]],10,8);taper(c2,[el[0]+o,el[1]],[hand[0]+o,hand[1]],8,6.2)};
- const leg=(i,c)=>{const p=walk+i*Math.PI,st=mv?Math.sin(p):.4*(i?-1:1),ft=[x0+11*st+G.ln*3,GY-3-(mv?Math.max(0,Math.cos(p))*5:0)],kn=[(x0+ft[0])/2+dir*5,(HY+ft[1])/2-1];taper(c,[x0,HY],kn,12.5,9.5);taper(c,kn,[ft[0],ft[1]-2],9.5,7);limb('#6b4a2b',8,[ft[0]-dir*2,ft[1]],[ft[0]+dir*7,ft[1]]);limb('#1d130b',2.5,[ft[0]-dir*5,ft[1]+4.5],[ft[0]+dir*10,ft[1]+4.5])};
- wingSide(Tp(4,24),G.th,G.inf,G.bk,end?G.def:'',ph=='lost'&&G.ld>0,hand);
- arm('#1b417b','#173a70',-dir*3);leg(1,'#2a3449');leg(0,'#3a4660');
- limb('#2a5ba3',17,Tp(0,3),Tp(2,40));
- poly('#363e4e',Tp(-4,34),Tp(-15,30),Tp(-20,10),Tp(-17,-8),Tp(-5,-12),Tp(-1,2));limb('#ff7a1a',3,Tp(-13,27),Tp(-17,7));limb('#1c2433',3,Tp(-4,34),Tp(4,24));
- limb('#c08560',7,Tp(3,43),Tp(4,50));
- const hd=Tp(5,60);X.beginPath();X.ellipse(hd[0],hd[1],11.5,12.5,0,0,7);X.fillStyle='#eef2f7';X.fill();limb('#c08560',6,Tp(12.5,55),Tp(13.5,59));limb('#ff7a1a',2.6,Tp(-4,67),Tp(10,70));limb('#2a3345',2,Tp(-3,50),Tp(9,49));
- arm('#2c5fa9','#326ab8',0);glove(hand[0],hand[1],'#ffe45c',dir,.85);
+ // après un bon décollage : en face voile le pilote se retourne d'abord, puis il court penché et quitte le sol
+ const tf=G.go&&ph=='after'?G.aw-G.wait:0,tu=face?clamp(tf/.55,0,1):1,dE=tf?(face?-Math.cos(Math.PI*tu):1):dir,dS=dE<0?-1:1,fc=face&&tu<.5,tr=Math.max(0,tf-(face?.55:0)),up2=Math.max(0,tr-1.05),air=clamp(up2/.45,0,1),stop=ph=='after'&&!G.go;
+ const x0=238+G.ln*14+30*tr*tr,HY=390-34*up2*up2,GY=444,phi=(6+G.ln*9+clamp(tr*14,0,16)-air*10)*RAD,cf=Math.cos(phi),sf=Math.sin(phi),mv=Lo||(tr>0&&!air);
+ if(tr>0&&run)walk+=d*9;
+ const Tp=(x,y)=>[x0+dE*x*cf+y*sf,HY-y*cf+dE*x*sf];
+ X.globalAlpha=1-air*.6;X.fillStyle='rgba(90,62,6,.42)';X.beginPath();X.ellipse(x0,447,30-air*12,6-air*2,0,0,7);X.fill();X.globalAlpha=1;
+ // bras : dos voile, tendus en arrière tant que l'aile est au sol, ils montent avec elle ; les mains descendent au frein (et jusqu'en bas quand on affale)
+ const q0=clamp((G.th+90)/85,0,1),qs=q0*q0*(3-2*q0),bq=stop?1:G.bk,up=fc?[mix(18,17,qs),mix(40,74,qs)]:[mix(-26,14,qs),mix(36,76,qs)+Math.sin(qs*Math.PI)*5],dn=fc?[11,30]:[6,30],hl=[mix(up[0],dn[0],bq),mix(up[1],dn[1],bq)],hand=Tp(hl[0],hl[1]),so=Tp(1,38),eb=fc?1:Math.max(qs,bq),el=Tp((1+hl[0])/2+(fc?2:7)*eb,(38+hl[1])/2-7*eb);
+ const arm=(c1,c2,o)=>{taper(c1,[so[0]+o,so[1]],[el[0]+o,el[1]],10.5,8.4);taper(c2,[el[0]+o,el[1]],[hand[0]+o,hand[1]],8.4,6.2)};
+ // jambes : au sol elles marchent ou courent, en l'air elles se replient comme assis
+ const leg=(i,c)=>{const p=walk+i*Math.PI,st=mv?Math.sin(p):.4*(i?-1:1),g0=[x0+(tr>0?15:11)*st+G.ln*3,GY-3-(mv?Math.max(0,Math.cos(p))*(tr>0?9:5):0)],s0=[x0+dS*(14+i*3),HY+33],ft=[mix(g0[0],s0[0],air),mix(g0[1],s0[1],air)],kg=[(x0+g0[0])/2+dS*5,(HY+g0[1])/2-1],ks=[x0+dS*(16+i*2),HY+13],kn=[mix(kg[0],ks[0],air),mix(kg[1],ks[1],air)];
+  taper(c,[x0,HY],kn,13.5,10.2);taper(c,kn,[ft[0],ft[1]-3],10.2,7.6);
+  poly('#6b4a2b',[ft[0]-dS*4.6,ft[1]-7],[ft[0]+dS*3.6,ft[1]-7],[ft[0]+dS*10.5,ft[1]+.5],[ft[0]+dS*10.5,ft[1]+3.6],[ft[0]-dS*5.2,ft[1]+3.6]);limb('#1d130b',2.2,[ft[0]-dS*5.2,ft[1]+4.7],[ft[0]+dS*10.5,ft[1]+4.7])};
+ const P0=Tp(7,22);
+ wingSide(P0,G.th,G.inf,bq,end?G.def:'',ph=='lost'&&G.ld>0,hand);
+ arm('#1b417b','#173a70',-dS*3);leg(1,'#2a3449');
+ // sellette : dossier et protection sous les fesses
+ poly('#262c39',Tp(-4,38),Tp(-13,34),Tp(-19.5,17),Tp(-20,-3),Tp(-13,-13),Tp(-2,-10),Tp(-4,8));
+ poly('#3b4456',Tp(-6,35),Tp(-12,32),Tp(-16.5,17),Tp(-17,-2),Tp(-11.5,-9.5),Tp(-6,-7),Tp(-7,10));
+ limb('#ff7a1a',2.6,Tp(-12,30),Tp(-17,8));
+ leg(0,'#3a4660');
+ // buste : veste, dos plus sombre
+ poly('#2a5ba3',Tp(3,43.5),Tp(8,40),Tp(10,29),Tp(8.5,10),Tp(6.5,-3.5),Tp(-6,-3.5),Tp(-7.5,18),Tp(-5,38));
+ poly('#1f4a8a',Tp(-5,38),Tp(-7.5,18),Tp(-6,-3.5),Tp(-2,-3.5),Tp(-3.5,18),Tp(-1,41));
+ // sangles d'épaule, ventrale et de cuisse, maillon
+ limb('#11141c',2.6,Tp(-3,40),P0);limb('#11141c',2.6,Tp(-6,5),P0);limb('#11141c',2.4,Tp(-5.5,-1),Tp(7,-2.5));
+ X.beginPath();X.arc(P0[0],P0[1],2.8,0,7);X.fillStyle='#c9d1dc';X.fill();
+ // cou, visage, casque
+ limb('#c08560',6.5,Tp(2,42),Tp(3.5,49));
+ {const h0=Tp(2.5,59.5),rot=Math.atan2(Tp(1,0)[1]-Tp(0,0)[1],Tp(1,0)[0]-Tp(0,0)[0]);
+  X.beginPath();X.ellipse(h0[0],h0[1],11.8,11.2,0,0,7);X.fillStyle=lg(h0[0],h0[1]-12,h0[0],h0[1]+12,'#ffffff','#dfe6ee','#aebccd');X.fill();
+  poly('#c08560',Tp(7,61.5),Tp(14.2,60.5),Tp(16.8,55.6),Tp(14.2,54.4),Tp(14.4,50.2),Tp(9,47.4),Tp(5.5,50.5));
+  limb('#1c2433',3,Tp(10.3,58.6),Tp(15.2,58.2));limb('#ff7a1a',2.6,Tp(-6.5,66.5),Tp(1,70.3),Tp(8.5,68.5));
+  limb('#2a3345',1.6,Tp(3,52),Tp(9,48.5));X.beginPath();X.arc(...Tp(3,55.5),2.6,0,7);X.fillStyle='#2a3345';X.fill()}
+ arm('#2c5fa9','#326ab8',0);
+ // main gantée sur la poignée de frein jaune
+ limb('#0b2348',5,[hand[0],hand[1]-6.5],[hand[0],hand[1]+6.5]);limb('#ffe45c',3,[hand[0],hand[1]-6.5],[hand[0],hand[1]+6.5]);X.beginPath();X.ellipse(hand[0],hand[1],4.9,4.5,0,0,7);X.fillStyle='#262d3d';X.fill();
  // jauge : ce que les mains sentiraient dans les freins
  X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);
  if(cfg.help&&(ph=='rise'||ph=='hold')){const lv=clamp(Math.round(G.press*2.5),0,5);X.font='700 13px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif';X.textAlign='center';X.fillStyle='#fff';

@@ -2,6 +2,14 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (8)
+
+- Tempo, aile de profil redessinée : on voit le dessus de la demi-aile proche, du sommet au bout d'aile, avec caissons, bouches et suspentes (bas gainé sombre, haut fin et clair). Au sol, elle est posée par terre derrière le pilote.
+- Tempo, pilote de profil redessiné : veste, sellette avec dossier et sangles, maillon, casque, visage, bottes.
+- Tempo, dos voile : bras tendus en arrière tant que l'aile est au sol, ils montent avec elle.
+- Tempo, décollage animé : en face voile le pilote se retourne d'abord, puis il court penché, quitte le sol et sort de l'écran. Quand on arrête, il freine à fond et l'aile s'affale derrière lui.
+- Tempo, tenue : l'aile oscille moins autour de son équilibre.
+
 ## 30/12/2026, soir (7)
 
 - Pilote redessiné : bras et jambes galbés, épaules plus larges, casque plus petit, bottes plus grosses, sangles de cuisse, poings gantés fermés sur une poignée de frein de la couleur du bouton.
