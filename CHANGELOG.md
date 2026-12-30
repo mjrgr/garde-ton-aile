@@ -2,6 +2,12 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 31/12/2026
+
+- Équilibre : les trois vents sont maintenant vraiment différents. Avant, seule la force des rafales changeait, alors que la difficulté venait surtout de l'aile elle-même. Par vent calme, l'aile part lentement, se calme mieux toute seule, les rafales sont plus faibles et plus rares, et le pas et le frein agissent en douceur. Par vent agité, rien ne change. Le vent moyen est entre les deux.
+- Réflexe : plus de temps pour réagir par vent calme (6,5 s au lieu de 5) et moyen (4,2 s au lieu de 3,6). Agité inchangé (2,5 s).
+- Simulation d'un joueur qui réagit en 0,6 s, en Équilibre : avant, il ne tenait jamais 10 secondes, même en calme ; maintenant il y arrive toujours en calme, rarement en moyen, jamais en agité.
+
 ## 30/12/2026, nuit (12)
 
 - Caissons de l'aile redessinés dans les trois exercices : chaque caisson est un panneau bombé (sombre le long des nervures, clair au milieu), bords d'attaque et de fuite festonnés. Mêmes couleurs de dos et de face ; en face voile on voit en plus les bouches sous le bord d'attaque.
