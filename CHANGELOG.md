@@ -2,6 +2,15 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (9)
+
+- Tempo, physique de la montée : une voile au sol prend peu d'air, elle décolle lentement, accélère en se gonflant et arrive lancée au-dessus de la tête. Plus elle monte vite, plus elle prend d'air.
+- Tempo, physique de la tenue : dans un vent mou l'aile devient lente et molle, dans un vent fort elle est ferme et vive. Une rafale qui arrive la pousse en avant. De petits remous s'ajoutent au vent.
+- Tempo : un frein gardé plus d'une seconde fait reculer l'aile (elle décroche). Passée loin devant, elle plonge au lieu de revenir.
+- Tempo : l'aile pique un peu quand elle avance vite et cabre au frein.
+- Même dessin dans les trois exercices : l'aile du Tempo est dessinée caisson par caisson, avec les mêmes couleurs, les mêmes bouches et les mêmes suspentes en cascade que dans Réflexe et Équilibre ; la main gantée est la même partout et ne passe plus devant le visage.
+- Nouveau réglage « Site » : Colline (herbe sèche et lac), Plage (sable, mer, voilier), Alpage (herbe verte, sommets enneigés), Atlas (terre ocre, montagnes rousses). Le site change le décor, pas le vent.
+
 ## 30/12/2026, soir (8)
 
 - Tempo, aile de profil redessinée : on voit le dessus de la demi-aile proche, du sommet au bout d'aile, avec caissons, bouches et suspentes (bas gainé sombre, haut fin et clair). Au sol, elle est posée par terre derrière le pilote.
