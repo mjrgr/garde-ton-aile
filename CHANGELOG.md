@@ -2,6 +2,12 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, nuit (11)
+
+- Réflexe et Équilibre réagissent maintenant de la même façon, en plus souple : le pilote se déplace de la même distance dans les deux exercices et moins brusquement, les mains descendent au frein moins sèchement.
+- Réflexe : l'aile part et revient progressivement au lieu de sauter d'un angle à l'autre.
+- Équilibre : le pas et le frein s'installent progressivement, comme un vrai geste, au lieu d'agir d'un coup. L'effet total d'un appui est le même.
+
 ## 30/12/2026, nuit (10)
 
 - Face voile : dessous de l'aile redessiné. Une bouche régulière par caisson sous le bord d'attaque, nervures fines, creux doux entre deux nervures ; les hachures en biais et les petits carrés ont disparu.

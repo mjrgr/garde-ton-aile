@@ -1811,7 +1811,10 @@
           game.hb = held.b ? game.hb + d : 0;
           const eff = game.hb > 0.8 ? Math.max(0.25, 1 - (game.hb - 0.8)) : 1;
           game.g = g / GUST[2];
-          game.v += (1.1 * game.a + g - 52 * held.f + (held.b ? 38 * side(held.b) * eff : 0) - 1.1 * game.v) * d;
+          // le pas et le frein s'installent progressivement, comme un vrai geste, au lieu d'agir d'un coup
+          game.fq = (game.fq || 0) + (held.f - (game.fq || 0)) * Math.min(1, d * 7);
+          game.bs = (game.bs || 0) + ((held.b ? side(held.b) * eff : 0) - (game.bs || 0)) * Math.min(1, d * 6);
+          game.v += (1.1 * game.a + g - 52 * game.fq + 38 * game.bs - 1.1 * game.v) * d;
           game.a += game.v * d;
           if (game.hb > 1.3 && game.mt <= 0) {
             say(t("Frein tenu trop longtemps : relâche.", "Brake held too long: release."));
@@ -2635,7 +2638,7 @@
           if (run && !calm) clock += d;
           let ta = game && !game.tp ? game.a : 0,
             ti = 1,
-            ra = 12;
+            ra = R ? 5 : 12; // Réflexe : l'aile part et revient progressivement, sans à-coup
           if (game && game.drop > 0) {
             if (run) game.drop -= d;
             ta = game.ds * 80;
@@ -2647,11 +2650,11 @@
             da += (ta - da) * Math.min(1, d * ra);
             infl += (ti - infl) * Math.min(1, d * (ti < 1 ? 5 : 3.2));
           }
-          px += ((R ? f * 30 : f * 12) - px) * Math.min(1, d * 10);
+          px += (f * 18 - px) * Math.min(1, d * 6); // le pilote se déplace pareil dans les deux exercices
           for (const h of [-1, 1]) {
             const on = down[h < 0 ? "bl" : "br"],
               w = side(h);
-            bk["h" + h] = mix(bk["h" + h] || 0, on, Math.min(1, d * 16));
+            bk["h" + h] = mix(bk["h" + h] || 0, on, Math.min(1, d * 9));
             bk[w] = bk["h" + h];
           }
           const q = da * RAD;
