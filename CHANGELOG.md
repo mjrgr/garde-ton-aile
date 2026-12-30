@@ -2,6 +2,15 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (4)
+
+- Tempo : la montée dure environ deux fois plus longtemps et la charge comme le frein agissent progressivement. La fenêtre pour freiner est à peu près deux fois plus large. Sans frein, l'aile lancée dépasse toujours.
+- Tempo, tenue de 10 secondes : le vent respire lentement, avec de petites variations et des rafales ou des trous qui arrivent vite et repartent doucement, au lieu de paliers brusques.
+- Réflexe et Équilibre : vent de côté moins régulier (dérive lente, remous, rafales séparées par des accalmies). En Réflexe, l'aile bouge un peu en attendant et ne part pas toujours à la même vitesse.
+- Vibration : impulsions plus longues (les très courtes ne se sentaient pas), une vibration d'essai quand on coche l'option et au début de la partie, et les vibrations fortes ne sont plus coupées par les petites.
+- Tempo : un appui parti juste avant la question « Tu décolles ou tu arrêtes ? » ne compte plus comme réponse.
+- Solidité : des réglages ou un historique abîmés ne bloquent plus le jeu ; la copie hors connexion se met à jour même sur réseau lent ; un doigt posé entre deux boutons ne fait plus lâcher le bouton.
+
 ## 30/12/2026, soir (3)
 
 - Nouvel exercice « Tempo », vu de profil : charger pour monter l'aile, freiner quand elle arrive au-dessus, la tenir 10 secondes malgré rafales et trous de vent.

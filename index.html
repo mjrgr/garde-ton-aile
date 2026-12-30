@@ -31,6 +31,7 @@ button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:m
 #msg.bad{background:#a80f2c;color:#fff}#msg.good{background:var(--ink);color:#fff}
 #goal{position:absolute;top:10px;left:16px;right:16px;max-width:420px;margin:auto;color:#fff;font-weight:700;text-align:center}
 #goal i{display:block;height:10px;border-radius:5px;background:#0b234880;overflow:hidden}#goal i i{width:0;background:var(--sun)}
+#pad,#pad2{touch-action:none}html,body{overscroll-behavior:none}
 #pad{display:grid;grid-template-columns:minmax(0,190px) minmax(0,190px);justify-content:space-between;gap:10px 28px;padding:12px max(12px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));background:var(--grass)}
 #pad button{touch-action:none;height:clamp(58px,11vh,88px);font-weight:800;font-size:19px;line-height:1.1;box-shadow:0 5px 0 #0b234855}
 #pad small{display:block;font-weight:500;font-size:14px}
@@ -124,8 +125,10 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const vib=p=>{if(cfg.vib)try{navigator.vibrate?.(p)}catch{}},buzz=()=>vib(90);
+const vib=p=>{if(cfg.vib)try{navigator.vibrate?.(p);if(p.length||p>80)vt=.35}catch{}},buzz=()=>vib(120);
 let cfg={lang:/^fr/i.test(navigator.language)?'fr':'en',ex:'reflexe',pos:'dos',hold:'vol',lvl:'0',min:2,reps:3,inf:5,help:true,vib:true,...load('aile-cfg',{})},hist=load('aile-hist',[]);
+// réglages ou historique abîmés : on revient à des valeurs sûres plutôt que de planter
+if(!['reflexe','equilibre','tempo'].includes(cfg.ex))cfg.ex='reflexe';if(!['0','1','2'].includes(cfg.lvl+''))cfg.lvl='0';if(!['dos','face'].includes(cfg.pos))cfg.pos='dos';hist=Array.isArray(hist)?hist.filter(h=>h&&typeof h=='object'):[];
 const held={b:0,f:0},down={bl:0,br:0,fl:0,fr:0};
 const t=(fr,en)=>cfg.lang=='en'?en:fr,num=x=>t(x.toFixed(1).replace('.',','),x.toFixed(1));
 const EN={
@@ -203,13 +206,13 @@ const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',cfg.help&
 const qty=()=>({equilibre:'reps',tempo:'inf'})[cfg.ex]||'min'; // Équilibre : nombre de fois 10 s ; Réflexe : durée
 function form(){lang();for(const k of ['lang','ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];for(const k of ['help','vib'])$('o'+k).checked=!!cfg[k];$('app').classList.toggle('nohelp',!cfg.help);{const x=cfg.ex,e=x!='reflexe';$('min').value=cfg[qty()];$('lgm').hidden=$('tl').hidden=e;$('tu').hidden=!e;$('lgr').hidden=x!='equilibre';$('lgi').hidden=$('hb2').hidden=x!='tempo';$('hb1').hidden=x=='tempo'}$('holdf').hidden=cfg.pos!='face'||cfg.ex=='tempo';$('rule').textContent=rule();duo()}
 const setMin=m=>{cfg[qty()]=Math.min(60,Math.max(1,Math.round(+m)||1));form();save('aile-cfg',cfg)};
-$('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;form();save('aile-cfg',cfg)});
+$('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;if(e.target.id=='ovib')vib(250);form();save('aile-cfg',cfg)});
 $('less').onclick=()=>setMin(+$('min').value-1);$('more').onclick=()=>setMin(+$('min').value+1);
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>setMin(b.dataset.m);
 
 function start(){
- setMin($('min').value);document.activeElement?.blur();
- G={left:cfg.ex!='reflexe'?Infinity:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,aft:0,got:'',use:{f:0,b:0,d:0},a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
+ setMin($('min').value);document.activeElement?.blur();vib(80);
+ G={left:cfg.ex!='reflexe'?Infinity:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,aft:0,got:'',use:{f:0,b:0,d:0},a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,mt:0,k2:1};airInit();
  for(const s of ['setup','end','paused'])$(s).hidden=true;
  $('goal').hidden=cfg.ex=='reflexe';goal(0);$('gb').style.width='0%';hint();say(cfg.pos=='dos'?t('Tu tournes le dos à l\'aile. Prêt ?',"Your back is to the wing. Ready?"):t('Tu regardes l\'aile. Prêt ?',"You are facing the wing. Ready?"));
  infl=.08;da=0;sparks=[];if(cfg.ex=='tempo')tempoInit();pads();snd.on();run=true;last=performance.now();
@@ -240,6 +243,14 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=
 addEventListener('keyup',e=>{if(cfg.ex=='tempo'){const m=TK[e.key.toLowerCase()];if(m)tpSet(m,0);return}const k=keys[e.key.toLowerCase()];if(k)release(k)});
 addEventListener('blur',letgo);
 
+// Vent de côté commun aux deux premiers exercices : une dérive lente, des remous, et des rafales qui arrivent vite et repartent doucement, séparées par des accalmies
+let AIR;const randn=()=>(Math.random()+Math.random()+Math.random()-1.5)*2,airInit=()=>{AIR={t:0,n:0,p:Math.random()*6.283,e:null,nx:1.5+Math.random()*2}};
+function air(d){
+ const A=AIR,L=+cfg.lvl;A.t+=d;A.n+=-A.n*d/.8+.3*Math.sqrt(2*d/.8)*randn();
+ if(A.t>A.nx){A.e={t:A.t,a:(Math.random()<.5?-1:1)*(.8+Math.random()*.8),u:.25+Math.random()*.3,l:.3+Math.random()*.9,dn:.9+Math.random()};A.nx=A.t+[5,3.5,2.5][L]+Math.random()*[4,3.5,2.5][L]}
+ let g=0;if(A.e){const e=A.e,u=A.t-e.t;g=e.a*(u<e.u?u/e.u:u<e.u+e.l?1:Math.max(0,1-(u-e.u-e.l)/e.dn))}
+ return .5*Math.sin(A.t*.45+A.p)+A.n+g}
+
 // Exercice 1 : une aile qui part, deux gestes dans l'ordre
 const LIM=[5,3.6,2.5];
 const oops=()=>{buzz();snd.bad();again($('stage'),'shake')};
@@ -262,9 +273,9 @@ function reflex(kind,s){
  if(G.got.length>1)win();
 }
 function tickReflex(d){
- if(G.phase=='wait'){G.a=0;G.aft-=d;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.got='';G.err=0;G.pend=0;hint();say(t('Elle part !',"It drifts!"));snd.gust(G.s)}return}
+ if(G.phase=='wait'){const w=air(d);G.g=w*[.25,.4,.55][cfg.lvl];G.a=1.6*w*[.5,.8,1.1][cfg.lvl];G.aft-=d;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.k2=1+(Math.random()-.4)*[.15,.3,.5][cfg.lvl];G.real=0;G.got='';G.err=0;G.pend=0;hint();say(t('Elle part !',"It drifts!"));snd.gust(G.s)}return}
  if(G.got&&(G.pend-=d)<=0)return win();
- G.tt+=d;G.real+=d;const r=G.tt/LIM[cfg.lvl];G.a=G.s*(16+44*Math.min(1,r)**1.5)*(G.got?.55:1);
+ G.tt+=d*G.k2;G.real+=d;const r=G.tt/LIM[cfg.lvl];G.a=G.s*(16+44*Math.min(1,r)**1.5)*(G.got?.55:1);
  if(r>=1){G.n++;hint();say(t('Trop tard, l\'aile est au sol. On la remonte.',"Too late, the wing is down. Bringing it back up."),'bad');fall(G.s)}
 }
 // Exercice 2 : pendule inversé simplifié, avec un vent qui varie
@@ -280,7 +291,7 @@ const goal=n=>{$('gt').textContent=t(`10 secondes au-dessus de toi : ${n} sur ${
 function tickBalance(d){
  if(G.phase=='won'){G.a*=.95;if((G.wait-=d)<=0)finish();return}
  if(G.phase=='wait'){G.a*=.9;G.v=0;if((G.wait-=d)<=0){G.phase='fly';G.hb=0;say(t('Garde-la dans les 15° au-dessus de toi.',"Keep it within 15° of overhead."))}return}
- const z=G.t+G.seed,g=GUST[cfg.lvl]*(Math.sin(z*.9)+.7*Math.sin(z*1.73+2)+.5*Math.sin(z*2.9+5));
+ const g=GUST[cfg.lvl]*air(d);
  G.hb=held.b?G.hb+d:0;const eff=G.hb>.8?Math.max(.25,1-(G.hb-.8)):1;
  G.g=g/GUST[2];G.v+=(1.1*G.a+g-52*held.f+(held.b?38*side(held.b)*eff:0)-1.1*G.v)*d;G.a+=G.v*d;
  if(G.hb>1.3&&G.mt<=0){say(t('Frein tenu trop longtemps : relâche.',"Brake held too long: release."));G.mt=1}
@@ -433,10 +444,10 @@ function draw(d){
  px+=((R?f*30:f*12)-px)*Math.min(1,d*10);
  for(const h of [-1,1]){const on=down[h<0?'bl':'br'],w=side(h);bk['h'+h]=mix(bk['h'+h]||0,on,Math.min(1,d*16));bk[w]=bk['h'+h]}
  const q=da*RAD;cq=Math.cos(q);sq=Math.sin(q);fold=clamp((Math.abs(da)-26)/28,0,1);
- const g=G?(R?(G.phase=='fall'?G.s*.8:Math.sin(T*.8)*.25):G.g||0):.3,sp=d?Math.abs(da-pa)/d:0;flut=calm?0:.5+Math.abs(g)*.9+fold*2.2+(1-infl)*2;
+ const g=G?(R?(G.phase=='fall'?G.s*.8:G.g||0):G.g||0):.3,sp=d?Math.abs(da-pa)/d:0;flut=calm?0:.5+Math.abs(g)*.9+fold*2.2+(1-infl)*2;
  if(run){snd.amb(Math.abs(g),.006+sp*.0005+fold*.03+(1-infl)*.05);snd.count(G.left);
   // l'aile qui tire se sent dans la main : petites vibrations, plus fortes et plus rapprochées quand elle penche
-  if(G.phase!='wait'&&!(G.drop>0)){const p=clamp((Math.abs(da)-10)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(8+30*p));vt=.34-.18*p}}}
+  if(G.phase!='wait'&&!(G.drop>0)){const p=clamp((Math.abs(da)-10)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(30+50*p));vt=.5-.25*p}}}
  cv.dataset.a=da.toFixed(2); // lu par le test automatique
  const k=Math.min(sw/400,sh/500);X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,sw,sh);X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);X.lineCap='round';
  scenery(d,f,g);
@@ -452,17 +463,17 @@ function draw(d){
 // ---------- Exercice 3 : Tempo, vu de profil, puis « je décolle ou j'arrête » ----------
 // th : angle de l'aile (-90 au sol derrière, 0 au-dessus de la tête, + devant). Le vent vient de la droite.
 // Règles simplifiées, à faire valider par un moniteur.
-const TP={u:0,b:0,c:0},TK={s:'u',arrowleft:'u',l:'c',arrowright:'c',' ':'b',q:'b',m:'b',p:'b'},DEF=['devant','derriere','fermee','cle','vent'],FD=new URLSearchParams(location.hash.slice(1)).get('def'); // pour les essais : #def=cle impose un défaut, #def=propre aucun
+const TP={u:0,b:0,c:0},TK={s:'u',arrowleft:'u',l:'c',arrowright:'c',' ':'b',q:'b',m:'b',p:'b'},DEF=['devant','derriere','fermee','cle','vent'],FD=location.protocol=='file:'?new URLSearchParams(location.hash.slice(1)).get('def'):null; // pour les essais : #def=cle impose un défaut, #def=propre aucun
 const pads=()=>{const x=cfg.ex=='tempo',dc=x&&G&&G.tp&&G.phase=='decide';$('pad').hidden=x;$('pad2').hidden=!x||dc;$('pad3').hidden=!dc;
  $('pus').textContent=cfg.pos=='dos'?t('ralentir','slow down'):t('aller vers l\'aile','go to the wing');$('pcs').textContent=cfg.pos=='dos'?t('avancer','move forward'):t('reculer','step back')};
 const hint2=k=>{for(const x of 'ubc')$('p'+x).classList.toggle('hint',!!cfg.help&&x==k)};
 const tpSet=(k,v)=>{if(!run||cfg.ex!='tempo')v=0;if(TP[k]==v)return;TP[k]=v;$('p'+k).classList.toggle('on',!!v);if(v)k=='b'?snd.brake(0):snd.step(k=='c'?1:-1,.4)};
 for(const k of 'ubc'){const e=$('p'+k);e.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();try{e.setPointerCapture(ev.pointerId)}catch{}tpSet(k,1)});for(const x of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(x,()=>tpSet(k,0));e.addEventListener('contextmenu',ev=>ev.preventDefault())}
 $('ds').onclick=()=>decide(0);$('dg').onclick=()=>decide(1);
-function tempoInit(){Object.assign(G,{tp:1,th:-90,om:0,W:1,press:1,att:0,early:0,late:0,lost:0,inz:0,held:0,dec:0,dok:0,badgo:0,badstop:0,def:'',last:''});nextTry(1.4)}
+function tempoInit(){Object.assign(G,{tp:1,th:-90,om:0,W:1,press:1,lo:0,bq:0,att:0,early:0,late:0,lost:0,inz:0,held:0,dec:0,dok:0,badgo:0,badstop:0,def:'',last:''});nextTry(1.4)}
 function nextTry(w){
  if(G.att>=cfg.inf){G.phase='won';G.wait=.3;G.done=G.t;return}
- Object.assign(G,{att:G.att+1,phase:'ready',wait:w,th:-90,om:0,W:1,press:1,def:'',go:0,ht:0,max:-90,rt:0,bh:0,m:'',sp:[1.15,1.15+Math.random()*.6,1.4+Math.random()*.8][cfg.lvl]});
+ Object.assign(G,{att:G.att+1,phase:'ready',wait:w,th:-90,om:0,W:1,press:1,lo:0,bq:0,def:'',go:0,ht:0,max:-90,rt:0,bh:0,m:'',sp:[.9,1+Math.random()*.3,1.2+Math.random()*.5][cfg.lvl]});
  pads();hint2();$('gt').textContent=t(`Gonflage ${G.att} sur ${cfg.inf}`,`Inflation ${G.att} of ${cfg.inf}`);$('gb').style.width='0%';
 }
 function lose(dir,why){
@@ -477,21 +488,27 @@ function tickTempo(d){
  if(G.phase=='lost'){G.om+=(G.ld*260-G.om*1.5)*d;G.th=clamp(G.th+G.om*d,-90,97);if((G.wait-=d)<=0)nextTry(1.1);return}
  if(G.phase=='after'){if((G.wait-=d)<=0)nextTry(1.1);return}
  if(G.phase=='decide'){G.th+=(G.dth-G.th)*Math.min(1,d*5);if((G.wait-=d)<=0)decide(0,1);return}
- if(G.phase=='sol'){if(Lo>0){G.phase='rise';G.om=30;hint2();say(t('Elle monte : freine quand elle arrive au-dessus.','It is rising: brake as it comes overhead.'));snd.gust(-1)}return}
+ if(G.phase=='sol'){if(Lo>0){G.phase='rise';G.om=8;hint2();say(t('Elle monte : freine quand elle arrive au-dessus.','It is rising: brake as it comes overhead.'));snd.gust(-1)}return}
  // Montée et tenue : un ressort vers l'angle d'équilibre, qui dépend du vent, de la charge et du frein
- let W=1;if(G.phase=='hold'){G.ht+=d;for(const e of G.evs)if(G.ht>e.t&&G.ht<e.t+e.l)W+=e.a}
+ // Le vent pendant la tenue : une respiration lente, des petites variations, et quelques rafales ou trous qui arrivent vite et repartent doucement
+ const rise=G.phase=='rise';let W=1;
+ if(!rise){G.ht+=d;const w=G.wind,x=G.ht;W+=w.A*(.6*Math.sin(x*w.f1+w.p1)+.4*Math.sin(x*w.f2+w.p2));for(const e of w.ev){const u=x-e.t;if(u>0&&u<e.l+1.9)W+=e.a*(u<.5?u/.5:u<.5+e.l?1:1-(u-.5-e.l)/1.4)}}
  G.W+=(W-G.W)*Math.min(1,d*4);G.bh=B?G.bh+d:0;
- const v=G.press=G.W+.5*Lo,eq=(v>=1?45*(v-1):-70*(1-v)**1.2)-(B?25:0);
- G.om+=(G.sp*G.sp*(eq-G.th)-(.5*G.sp+(B?(G.om>0?2.6:1):0))*G.om)*d;G.th+=G.om*d;
- if(G.th>32)return lose(1,G.phase=='rise'?'late':'front');
+ // Les gestes agissent progressivement : la charge s'installe en une demi-seconde, le frein un peu plus vite
+ G.lo+=(Lo-G.lo)*Math.min(1,d*1.6);G.bq+=(B-G.bq)*Math.min(1,d*5);
+ // Un ressort vers l'angle d'équilibre, qui dépend du vent, de la charge et du frein. Pendant la montée, l'aile lancée dépasse si on ne la freine pas.
+ const v=G.press=G.W+.5*G.lo,w0=rise?[.65,.75,.85][cfg.lvl]:G.sp,eq=(rise?25+(v>=1?60*(v-1):-110*(1-v)):v>=1?45*(v-1):-70*(1-v)**1.2)-(rise?45:25)*G.bq;
+ G.om+=(w0*w0*(eq-G.th)-(.7*w0+G.bq*(G.om>0?2.2:.9))*G.om)*d;G.th+=G.om*d;
+ if(G.th>(rise?42:40))return lose(1,rise?'late':'front');
  if(G.phase=='rise'){
   G.rt+=d;G.max=Math.max(G.max,G.th);
-  if(B&&G.th<-35)return lose(-1,'early');
-  if(G.rt>6)return lose(-1,'slow');
-  if(G.th>-15&&Math.abs(G.om)<22){ // elle est posée au-dessus de la tête : tempo réussie
+  if(B&&G.th<-55)return lose(-1,'early');
+  if(G.rt>9)return lose(-1,'slow');
+  if(G.th>-15&&Math.abs(G.om)<18){ // elle est posée au-dessus de la tête : tempo réussie
    G.n++;G.ok++;G.phase='hold';snd.good(1);const n=[1,2,3][cfg.lvl];
-   G.evs=Array.from({length:n},(_,i)=>{const lull=Math.random()<.5;return {t:1.3+i*8/n+Math.random(),l:[2.2,2,1.7][cfg.lvl],a:lull?-[.5,.55,.7][cfg.lvl]:[.5,.6,.75][cfg.lvl]}});
-   say(G.max>22?t('Un peu tard, mais elle tient. Garde-la 10 secondes.','A bit late, but it holds. Keep it up for 10 seconds.'):t('Bonne tempo ! Garde-la 10 secondes.','Good timing! Keep it up for 10 seconds.'),'good');G.mt=1.4}
+   G.wind={A:[.08,.15,.22][cfg.lvl],f1:6.283/(7+Math.random()*3),p1:Math.random()*6.283,f2:6.283/(2.8+Math.random()*1.2),p2:Math.random()*6.283,
+    ev:Array.from({length:n},(_,i)=>({t:1+i*8/n+Math.random()*1.2,l:.6+Math.random()*.9,a:(Math.random()<.5?-1:1)*[.3,.42,.55][cfg.lvl]*(.7+Math.random()*.3)}))};
+   say(G.max>28?t('Un peu tard, mais elle tient. Garde-la 10 secondes.','A bit late, but it holds. Keep it up for 10 seconds.'):t('Bonne tempo ! Garde-la 10 secondes.','Good timing! Keep it up for 10 seconds.'),'good');G.mt=1.4}
   return}
  // tenue
  if(G.th<-52)return lose(-1,'back');
@@ -500,10 +517,10 @@ function tickTempo(d){
  if((G.mt-=d)<=0){const m=G.bh>1?t('Relâche le frein.','Release the brake.'):lull?t('Le vent faiblit : charge.','The wind drops: load.'):gust?t('Rafale : décharge et freine.','Gust: unload and brake.'):Math.abs(G.th)<15?t('Bien, elle est au-dessus de toi.','Good, it is overhead.'):G.th>0?t('Elle passe devant : freine.','It is going in front: brake.'):t('Elle recule : charge.','It is dropping back: load.');if(m!=G.m)say(G.m=m)}
  if(G.ht>=10){ // décision : une fois sur deux, quelque chose ne va pas
   let f='';if(Math.random()<.5)do f=DEF[Math.random()*DEF.length|0];while(f==G.last);if(FD)f=DEF.includes(FD)?FD:'';if(f)G.last=f;
-  G.def=f;G.dec++;G.phase='decide';G.wait=[3.2,2.8,2.4][cfg.lvl];G.dth={devant:22,derriere:-26}[f]||0;G.om=0;for(const k in TP)tpSet(k,0);hint2();pads();say(t('Tu décolles ou tu arrêtes ?','Launch or abort?'))}
+  G.def=f;G.dec++;G.phase='decide';G.wait=G.dw=[3.6,3.2,2.8][cfg.lvl];G.dth={devant:22,derriere:-26}[f]||0;G.om=0;for(const k in TP)tpSet(k,0);hint2();pads();say(t('Tu décolles ou tu arrêtes ?','Launch or abort?'))}
 }
 function decide(go,late){
- if(!run||!G||G.phase!='decide')return;
+ if(!run||!G||G.phase!='decide'||(!late&&G.wait>G.dw-.4))return; // un appui parti juste avant la question ne compte pas
  const why={devant:t('elle te dépassait encore','it was still overshooting'),derriere:t('elle était encore derrière toi','it was still behind you'),fermee:t('le bord d\'attaque était fermé','the leading edge was closed'),cle:t('une suspente était emmêlée','a line was tangled'),vent:t('le vent était passé dans ton dos','the wind had turned to your back')}[G.def];
  G.phase='after';G.wait=1.9;G.go=go&&!G.def;pads();
  if(go&&!G.def){G.dok++;say(t('Aile propre : bon décollage !','Clean wing: good launch!'),'good');snd.goal();burst(9)}
@@ -548,7 +565,7 @@ function drawTempo(d){
  const g=end&&G.def=='vent'?.7:-(.2+.45*clamp(G.W,0,2));
  const it=ph=='lost'||ph=='ready'||ph=='sol'?.18:ph=='rise'?clamp((G.th+100)/70,.18,1):end?(G.def=='vent'?.5:1):clamp(G.press/.9,.5,1);G.inf=mix(G.inf??.18,it,Math.min(1,d*5));
  if(run){snd.amb(clamp(Math.abs(g),0,1),.006+Math.abs(G.om)*.0005+(ph=='lost'?.05:0));
-  if(ph=='rise'||ph=='hold'){const p=clamp(Math.max(Math.abs(G.th)-10,(G.press-1.15)*70)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(8+30*p));vt=.34-.18*p}}}
+  if(ph=='rise'||ph=='hold'){const p=clamp(Math.max(Math.abs(G.th)-10,(G.press-1.15)*70)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(30+50*p));vt=.5-.25*p}}}
  cv.dataset.a=G.th.toFixed(1);cv.dataset.ph=ph;cv.dataset.def=G.def; // lus par le test automatique
  const k=Math.min(sw/400,sh/500);X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,sw,sh);X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);X.lineCap='round';
  const zo=sh<320?1:1.22;X.translate(200,440);X.scale(zo,zo);X.translate(-212,-440);
@@ -576,10 +593,10 @@ function drawTempo(d){
  for(const p of sparks){p.l-=d*1.3;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=190*d;X.globalAlpha=Math.max(0,p.l);X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,3.2,0,7);X.fill()}X.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);
  const l=Math.floor(G.t);$('time').textContent=(l/60|0)+':'+String(l%60).padStart(2,'0');$('ok').textContent=pct();$('bad').textContent=G.early+G.late+G.lost;
 }
-function frame(n){const d=Math.min(.05,Math.max(0,(n-last)/1000));last=n;if(run){if(G.phase!='won'){G.t+=d;G.left-=d}({reflexe:tickReflex,equilibre:tickBalance,tempo:tickTempo})[cfg.ex](d);if(run&&G.left<=0)finish()}draw(d);requestAnimationFrame(frame)}
+function frame(n){requestAnimationFrame(frame);const d=Math.min(.05,Math.max(0,(n-last)/1000));last=n;if(run){if(G.phase!='won'){G.t+=d;G.left-=d}({reflexe:tickReflex,equilibre:tickBalance,tempo:tickTempo})[cfg.ex](d);if(run&&G.left<=0)finish()}draw(d)}
 function histTable(){
  const day=x=>new Date(x).toLocaleDateString(t('fr-FR','en-GB'),{day:'2-digit',month:'2-digit'});
- $('hist').innerHTML=hist.length?t('<table><tr><th>Date<th>Exercice<th>Juste<th>Résultat</tr>','<table><tr><th>Date<th>Exercise<th>Correct<th>Result</tr>')+hist.slice(0,8).map(h=>`<tr><td>${day(+h.d)}<td>${h.ex=='reflexe'?t('Réflexe','Reflex'):h.ex=='tempo'?'Tempo':t('Équilibre','Balance')}, ${h.pos=='dos'?t('dos','forward'):t('face','reverse')}${h.h===0?t(', sans aide',', no hints'):''}<td>${parseInt(h.ok)||0} %<td>${h.x?h.x.join('/')+t(' décisions',' decisions'):num(+h.w/+h.m)+t(' mauvais freins/min',' wrong brakes/min')}</tr>`).join('')+'</table>':t('<p>Aucune partie enregistrée.</p>',"<p>No game saved yet.</p>");
+ $('hist').innerHTML=hist.length?t('<table><tr><th>Date<th>Exercice<th>Juste<th>Résultat</tr>','<table><tr><th>Date<th>Exercise<th>Correct<th>Result</tr>')+hist.slice(0,8).map(h=>`<tr><td>${day(+h.d)}<td>${h.ex=='reflexe'?t('Réflexe','Reflex'):h.ex=='tempo'?'Tempo':t('Équilibre','Balance')}, ${h.pos=='dos'?t('dos','forward'):t('face','reverse')}${h.h===0?t(', sans aide',', no hints'):''}<td>${parseInt(h.ok)||0} %<td>${h.x?h.x.join('/')+t(' décisions',' decisions'):num((+h.w/+h.m)||0)+t(' mauvais freins/min',' wrong brakes/min')}</tr>`).join('')+'</table>':t('<p>Aucune partie enregistrée.</p>',"<p>No game saved yet.</p>");
 }
 function finish(){
  if(cfg.ex=='tempo')return finishTempo();
