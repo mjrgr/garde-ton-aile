@@ -2,6 +2,13 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, nuit (10)
+
+- Face voile : dessous de l'aile redessiné. Une bouche régulière par caisson sous le bord d'attaque, nervures fines, creux doux entre deux nervures ; les hachures en biais et les petits carrés ont disparu.
+- Site « Alpes » à la place d'« Alpage » : grande crête enneigée avec versants à l'ombre, chaîne rocheuse plus proche, forêt de sapins, herbe verte. Un ancien réglage « Alpage » bascule tout seul sur « Alpes ».
+- Réglages plus compacts : 445 px de haut en face voile au lieu de 514 (lignes moins hautes, note du bas sur une ligne).
+- Code remis en forme pour être lisible : une instruction par ligne (Prettier, largeur 130), un lexique des noms courts en tête du script, et les trois variables les plus utilisées renommées (`game`, `ctx`, `clock`). Le fichier passe de 670 à 3 600 lignes, sans changement de comportement.
+
 ## 30/12/2026, soir (9)
 
 - Tempo, physique de la montée : une voile au sol prend peu d'air, elle décolle lentement, accélère en se gonflant et arrive lancée au-dessus de la tête. Plus elle monte vite, plus elle prend d'air.

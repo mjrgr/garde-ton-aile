@@ -11,7 +11,7 @@ Tout le jeu tient dans une page, `index.html`, sans installation ni serveur : l'
 - **Langue** : français ou anglais, selon le navigateur au premier lancement.
 - **Exercice** : Réflexe (pied, frein ou les deux, du bon côté) Équilibre (garder l'aile 10 secondes au-dessus, autant de fois que choisi) ou Tempo (voir plus bas).
 - **Position** : dos voile ou face voile. En face voile, choisir la tenue des freins : « Croisés » (dans les mains de vol) ou « Chacun son côté » (chaque main en face d'elle).
-- **Site** : Colline, Plage, Alpage ou Atlas. Change le décor, pas le vent.
+- **Site** : Colline, Plage, Alpes ou Atlas. Change le décor, pas le vent.
 - **Vent** : calme, moyen, agité.
 - **Durée** (Réflexe) : de 1 à 60 minutes. **Fois 10 s** (Équilibre) : de 1 à 60, sans limite de temps ; une chute ne fait perdre que les 10 secondes en cours. **Essais** (Tempo) : nombre de gonflages, 5 par défaut.
 - **Options** : « Aides » (messages de conseil et boutons surlignés après une erreur) et « Vibration » (le téléphone vibre quand l'aile tire ou tombe ; Android seulement, l'iPhone ne le permet pas à un site).
@@ -51,3 +51,7 @@ Le jeu entraîne la décision, pas les sensations. Le mouvement de l'aile est si
 1. Modifier `index.html` ici, ajouter une entrée dans `CHANGELOG.md`, pousser.
 2. Copier `index.html` (et `sw.js`, `manifest.json` ou les icônes s'ils ont changé) dans `apps/gonflage/` du dépôt homelab et pousser sur `main`.
 3. Le site suit en quelques minutes.
+
+## Lire et modifier le code
+
+Tout le jeu tient dans `index.html` : la page, le style, puis le script. Le script commence par un lexique des noms courts (`game`, `cfg`, `ctx`…) et suit cet ordre : réglages et textes, boutons, vent, Réflexe, Équilibre, sons, dessin, Tempo, fin de partie. Le fichier est mis en forme avec Prettier ; après une modification : `npx prettier@3 --parser html --print-width 130 --html-whitespace-sensitivity ignore --write index.html`.
