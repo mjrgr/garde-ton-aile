@@ -1,6 +1,6 @@
 # Garde ton aile
 
-Petit jeu pour s'entraîner au gonflage en parapente : l'aile part d'un côté, on va dessous, on freine le côté haut, ou les deux.
+Petit jeu pour s'entraîner au gonflage en parapente : l'aile part d'un côté, on va dessous, on freine le côté haut, ou les deux. Un troisième exercice, Tempo, fait monter l'aile de profil puis demande de décider : décoller ou arrêter.
 
 En ligne : **[gonflage.podpacer.cc](https://gonflage.podpacer.cc)**. Historique : [CHANGELOG.md](CHANGELOG.md).
 
@@ -9,11 +9,21 @@ Tout le jeu tient dans une page, `index.html`, sans installation ni serveur : l'
 ## Réglages
 
 - **Langue** : français ou anglais, selon le navigateur au premier lancement.
-- **Exercice** : Réflexe (pied, frein ou les deux, du bon côté) ou Équilibre (garder l'aile 10 secondes au-dessus, autant de fois que choisi).
+- **Exercice** : Réflexe (pied, frein ou les deux, du bon côté) Équilibre (garder l'aile 10 secondes au-dessus, autant de fois que choisi) ou Tempo (voir plus bas).
 - **Position** : dos voile ou face voile. En face voile, choisir la tenue des freins : « Croisés » (dans les mains de vol) ou « Chacun son côté » (chaque main en face d'elle).
 - **Vent** : calme, moyen, agité.
-- **Durée** (Réflexe) : de 1 à 60 minutes. **Fois 10 s** (Équilibre) : de 1 à 60, sans limite de temps ; une chute ne fait perdre que les 10 secondes en cours.
+- **Durée** (Réflexe) : de 1 à 60 minutes. **Fois 10 s** (Équilibre) : de 1 à 60, sans limite de temps ; une chute ne fait perdre que les 10 secondes en cours. **Essais** (Tempo) : nombre de gonflages, 5 par défaut.
 - **Options** : « Aides » (messages de conseil et boutons surlignés après une erreur) et « Vibration » (le téléphone vibre quand l'aile tire ou tombe ; Android seulement, l'iPhone ne le permet pas à un site).
+
+## Tempo
+
+La scène est vue de profil. À chaque essai :
+
+1. **Monter l'aile** : charger pour la faire monter, freiner quand elle arrive au-dessus. Trop tôt, elle retombe derrière ; trop tard, elle dépasse et se ferme.
+2. **La tenir 10 secondes** : charger quand le vent faiblit, décharger et freiner dans la rafale. Avec les aides, une jauge montre la pression qu'on sentirait dans les freins.
+3. **Décider** : « Je décolle » si l'aile est propre, « J'arrête » si elle a un défaut (suspente emmêlée, bord d'attaque fermé, vent qui a tourné, aile encore devant).
+
+La fin de partie compte les décollages avec un défaut, les tempos réussies, le temps tenu et les bonnes décisions. Ces règles sont simplifiées : à valider avec un moniteur.
 
 ## Commandes
 
@@ -22,6 +32,8 @@ Tout le jeu tient dans une page, `index.html`, sans installation ni serveur : l'
 | Frein main gauche / droite | boutons jaune / rose | Q / M (ou P) |
 | Pas à gauche / droite | boutons bleus | S / L ou flèches |
 | Pied et frein du même côté | bouton blanc (face voile, freins croisés), ou glisser le pouce | deux touches voisines |
+| Tempo : décharger / freiner / charger | trois boutons | S ou ← / espace / L ou → |
+| Tempo : j'arrête / je décolle | deux boutons blancs | S ou ← / L ou → |
 | Pause | bouton Pause | Échap |
 | Son | bouton haut-parleur | |
 

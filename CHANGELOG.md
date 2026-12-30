@@ -2,6 +2,13 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (3)
+
+- Nouvel exercice « Tempo », vu de profil : charger pour monter l'aile, freiner quand elle arrive au-dessus, la tenir 10 secondes malgré rafales et trous de vent.
+- Après chaque gonflage réussi, une décision : « Je décolle » ou « J'arrête », avec quatre défauts à repérer (suspente emmêlée, bord d'attaque fermé, vent qui a tourné, aile encore devant).
+- Réglage « Essais » pour le nombre de gonflages. Résultats et conseil propres à Tempo en fin de partie.
+- Historique : la dernière colonne s'appelle « Résultat ». Sur petit écran, le pourcentage du haut ne passe plus sur deux lignes.
+
 ## 30/12/2026, soir (2)
 
 - Hors connexion : après une première visite, le jeu s'ouvre sans réseau et s'installe comme une appli (fichiers `sw.js`, `manifest.json` et trois icônes).

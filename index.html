@@ -19,6 +19,7 @@ button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:m
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hud{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;padding:6px 16px}
 #hud div{line-height:1.1}#hud b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+#hud b{white-space:nowrap}@media(max-width:400px){#hud{gap:8px;padding-inline:10px}#hud b{font-size:21px}#pad2 button{font-size:16px;padding-inline:2px}#pad2 small{font-size:12px}}
 #hud span{font-size:14px}#snd{margin-left:auto;width:46px;padding:0!important;display:grid;place-items:center}#snd svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd path:first-child{fill:currentColor}#snd[aria-pressed=false] .w,#snd[aria-pressed=true] .x{display:none}
 #hud button{background:#fff;color:var(--ink);padding:0 14px;font-weight:700}
 #stage{position:relative;overflow:hidden;background:linear-gradient(#1261c9,#79c6f7)}
@@ -36,6 +37,13 @@ button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:m
 #pad .on{transform:translateY(4px);box-shadow:0 1px 0 #0b234855}
 #pad .hint{outline:5px solid #fff;outline-offset:-1px}
 #pad #ml,#pad #mr{background:#fff}#pad.duo{gap:8px 28px}#pad.duo button{height:clamp(50px,8.6vh,70px);font-size:18px}
+#pad2,#pad3{display:grid;gap:10px;padding:12px max(12px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));background:var(--grass)}
+#pad2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}#pad3{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pad2 button,#pad3 button{touch-action:none;height:clamp(70px,15vh,112px);font-weight:800;font-size:19px;line-height:1.1;box-shadow:0 5px 0 #0b234855}
+#pad3 button{touch-action:manipulation;background:#fff}#pad2 small,#pad3 small{display:block;font-weight:500;font-size:14px}
+#pad2 .on{transform:translateY(4px);box-shadow:0 1px 0 #0b234855}#pad2 .hint{outline:5px solid #fff;outline-offset:-1px}
+#pu,#pc{background:var(--ink);color:#fff}#pb{background:var(--sun)}
+@media(max-height:520px){#pad2 button,#pad3 button{height:54px;font-size:15px}}
 #bl{background:var(--sun)}#br{background:var(--pink)}#fl,#fr{background:var(--ink);color:#fff}
 .sheet{position:fixed;inset:0;overflow:auto;background:#0b234866;display:grid;align-items:end;justify-items:center}
 .card{background:#fff;width:100%;max-width:620px;border-radius:20px 20px 0 0;padding:20px 18px 24px}
@@ -69,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 @media(max-height:520px){#pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#pad.duo{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#ml{order:1}#fl{order:2}#fr{order:3}#mr{order:4}#br{order:5}#pad button,#pad.duo button{height:54px;font-size:15px}}
 </style></head><body>
 <div id="app">
- <div id="hud"><div><b id="time">2:00</b><span id="tl">restant</span><span id="tu" hidden>temps</span></div><div><b id="ok">–</b><span>juste</span></div><div><b id="bad">0</b><span>mauvais frein</span></div><button id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="w" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q23 12 19 17.500"/><path class="x" d="M17 9.500L22 14.500M22 9.500L17 14.500"/></svg></button><button id="pause">Pause</button></div>
+ <div id="hud"><div><b id="time">2:00</b><span id="tl">restant</span><span id="tu" hidden>temps</span></div><div><b id="ok">–</b><span>juste</span></div><div><b id="bad">0</b><span id="hb1">mauvais frein</span><span id="hb2" hidden>perdues</span></div><button id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="w" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q23 12 19 17.500"/><path class="x" d="M17 9.500L22 14.500M22 9.500L17 14.500"/></svg></button><button id="pause">Pause</button></div>
  <div id="stage">
   <svg id="back" viewBox="0 0 400 500" aria-hidden="true">
    <defs><linearGradient id="gh" x2="0" y2="1"><stop stop-color="#7d9fcb"/><stop offset="1" stop-color="#4d79ad"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#8fd6ee"/><stop offset="1" stop-color="#2f8fbf"/></linearGradient><linearGradient id="gg" x2="0" y2="1"><stop stop-color="#cfae4a"/><stop offset=".3" stop-color="#e3b93f"/></linearGradient><linearGradient id="gc" x2="0" y2="1"><stop stop-color="#a9a44c"/><stop offset="1" stop-color="#cfae4a"/></linearGradient><radialGradient id="gs"><stop stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffe45c"/><stop offset=".45" stop-color="#ffe45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient></defs>
@@ -92,15 +100,17 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
   <button id="ml" hidden>Pied + frein gauche</button><button id="mr" hidden>Pied + frein droite</button>
   <button id="fl">Pas à gauche<small>touche S ou ←</small></button><button id="fr">Pas à droite<small>touche L ou →</small></button>
  </div>
+ <div id="pad2" hidden><button id="pu">Décharger<small id="pus"></small></button><button id="pb">Freiner<small>touche espace</small></button><button id="pc">Charger<small id="pcs"></small></button></div>
+ <div id="pad3" hidden><button id="ds">J'arrête<small>touche S ou ←</small></button><button id="dg">Je décolle<small>touche L ou →</small></button></div>
 </div>
 
 <div class="sheet" id="setup"><form class="card" id="form">
  <div class="top"><h1>Garde ton aile</h1><fieldset class="lang"><legend class="sr">Langue / Language</legend><div class="seg"><label><input type="radio" name="lang" id="lf" value="fr"><span lang="fr" aria-label="Français">FR</span></label><label><input type="radio" name="lang" id="le" value="en"><span lang="en" aria-label="English">EN</span></label></div></fieldset></div>
- <fieldset class="row"><legend>Exercice</legend><div class="seg"><label><input type="radio" name="ex" id="ex1" value="reflexe" checked><span>Réflexe</span></label><label><input type="radio" name="ex" id="ex2" value="equilibre"><span>Équilibre</span></label></div></fieldset>
+ <fieldset class="row"><legend>Exercice</legend><div class="seg"><label><input type="radio" name="ex" id="ex1" value="reflexe" checked><span>Réflexe</span></label><label><input type="radio" name="ex" id="ex2" value="equilibre"><span>Équilibre</span></label><label><input type="radio" name="ex" id="ex3" value="tempo"><span>Tempo</span></label></div></fieldset>
  <fieldset class="row pos"><legend>Position</legend><div class="seg"><label><input type="radio" name="pos" id="p1" value="dos" checked><span><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 9Q12-1 24 4Q14 4 3 9Z"/><path d="M5 9L25 17M22 5L25 17" class="l"/><circle cx="26" cy="13" r="2.600"/><path d="M26 16V21M26 21L23 26M26 21L30 26M31 13H37M34.500 10.500L37 13L34.500 15.500" class="l"/></svg><b>Dos voile</b></span></label><label><input type="radio" name="pos" id="p2" value="face"><span><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 9Q12-1 24 4Q14 4 3 9Z"/><path d="M5 9L31 18M22 5L31 18" class="l"/><circle cx="33" cy="13" r="2.600"/><path d="M33 16V21M33 21L30 26M33 21L37 26M28 12H21M23.500 9.500L21 12L23.500 14.500" class="l"/></svg><b>Face voile</b></span></label></div></fieldset>
  <fieldset class="row" id="holdf" hidden><legend>Freins</legend><div class="seg"><label><input type="radio" name="hold" id="h1" value="vol" checked><span>Croisés</span></label><label><input type="radio" name="hold" id="h2" value="direct"><span>Chacun son côté</span></label></div></fieldset>
  <fieldset class="row"><legend>Vent</legend><div class="seg"><label><input type="radio" name="lvl" id="l1" value="0" checked><span>Calme</span></label><label><input type="radio" name="lvl" id="l2" value="1"><span>Moyen</span></label><label><input type="radio" name="lvl" id="l3" value="2"><span>Agité</span></label></div></fieldset>
- <fieldset class="row"><legend><span id="lgm">Minutes</span><span id="lgr" hidden>Fois 10 s</span></legend><div class="dur"><button type="button" id="less" aria-label="Moins">−</button><input id="min" type="number" inputmode="numeric" min="1" max="60" value="2" aria-label="Nombre"><button type="button" id="more" aria-label="Plus">+</button><button type="button" data-m="5">5</button><button type="button" data-m="10">10</button></div></fieldset>
+ <fieldset class="row"><legend><span id="lgm">Minutes</span><span id="lgr" hidden>Fois 10 s</span><span id="lgi" hidden>Essais</span></legend><div class="dur"><button type="button" id="less" aria-label="Moins">−</button><input id="min" type="number" inputmode="numeric" min="1" max="60" value="2" aria-label="Nombre"><button type="button" id="more" aria-label="Plus">+</button><button type="button" data-m="5">5</button><button type="button" data-m="10">10</button></div></fieldset>
  <fieldset class="row"><legend>Options</legend><div class="seg"><label><input type="checkbox" name="help" id="ohelp"><span>Aides</span></label><label id="lvib"><input type="checkbox" name="vib" id="ovib"><span>Vibration</span></label></div></fieldset>
  <p id="rule"></p>
  <button class="go" id="start">Commencer</button>
@@ -115,7 +125,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const vib=p=>{if(cfg.vib)try{navigator.vibrate?.(p)}catch{}},buzz=()=>vib(90);
-let cfg={lang:/^fr/i.test(navigator.language)?'fr':'en',ex:'reflexe',pos:'dos',hold:'vol',lvl:'0',min:2,reps:3,help:true,vib:true,...load('aile-cfg',{})},hist=load('aile-hist',[]);
+let cfg={lang:/^fr/i.test(navigator.language)?'fr':'en',ex:'reflexe',pos:'dos',hold:'vol',lvl:'0',min:2,reps:3,inf:5,help:true,vib:true,...load('aile-cfg',{})},hist=load('aile-hist',[]);
 const held={b:0,f:0},down={bl:0,br:0,fl:0,fr:0};
 const t=(fr,en)=>cfg.lang=='en'?en:fr,num=x=>t(x.toFixed(1).replace('.',','),x.toFixed(1));
 const EN={
@@ -144,6 +154,14 @@ const EN={
  "Croisés": "Crossed",
  "Chacun son côté": "Each its own side",
  "Minutes": "Minutes",
+ "Essais": "Tries",
+ "perdues": "lost",
+ "Décharger": "Unload",
+ "Freiner": "Brake",
+ "Charger": "Load",
+ "touche espace": "space bar",
+ "J'arrête": "I abort",
+ "Je décolle": "I launch",
  "Options": "Options",
  "Aides": "Hints",
  "Vibration": "Vibration",
@@ -171,19 +189,19 @@ const EN={
 const texts=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const k=n.data.trim();if(EN[k]&&!/SCRIPT|STYLE/.test(n.parentNode.nodeName))texts.push([n,k])}}
 const arias=[...document.querySelectorAll('[aria-label]')].map(e=>[e,e.getAttribute('aria-label')]);
 const lang=()=>{document.documentElement.lang=cfg.lang;document.title=t('Garde ton aile',EN['Garde ton aile']);for(const [n,k] of texts)n.data=t(k,EN[k]);for(const [e,k] of arias)e.setAttribute('aria-label',t(k,EN[k]||k))};
-const duo=()=>{for(const m of ['ml','mr'])$(m).hidden=!crossed();$('pad').classList.toggle('duo',crossed());$('hill').style.display=cfg.pos=='face'?'':'none'};
-let G=null,run=false,last=0,da=0,px=0,walk=0,infl=1,T=0,sparks=[],vt=0;
+const duo=()=>{for(const m of ['ml','mr'])$(m).hidden=!crossed();$('pad').classList.toggle('duo',crossed());$('hill').style.display=cfg.pos=='face'?'':'none';pads()};
+let G=null,run=false,last=0,da=0,px=0,walk=0,infl=1,T=0,sparks=[],vt=0,zs=1,fx=46;
 const crossed=()=>cfg.pos=='face'&&cfg.hold=='vol';
 const side=h=>crossed()?-h:h;            // côté de l'aile (à l'écran) freiné par la main h
 const goodHand=s=>crossed()?s:-s;        // bonne main si l'aile tombe du côté s
 const vers=s=>s<0?t('à gauche','left'):t('à droite','right');
-const rule=()=>cfg.pos=='dos'?t('Dos voile : pied du côté où elle part, main opposée, ou les deux.',"Forward launch: step to the side it drifts to, brake with the opposite hand, or do both."):crossed()?t('Face voile, freins croisés : pied, main ou les deux, du même côté, celui où elle part. Cette main freine le côté haut.',"Reverse launch, crossed brakes: foot, hand or both, on the same side, the one it drifts to. That hand brakes the high side."):t('Face voile : pied du côté où elle part, main opposée qui freine le côté haut, ou les deux.',"Reverse launch: step to the side it drifts to, brake the high side with the opposite hand, or do both.");
+const rule=()=>cfg.ex=='tempo'?t('Tempo : charge pour la monter, freine quand elle arrive au-dessus, puis relâche. Vent faible : charge. Rafale : décharge et freine.','Tempo: load to bring it up, brake as it comes overhead, then release. Lull: load. Gust: unload and brake.'):cfg.pos=='dos'?t('Dos voile : pied du côté où elle part, main opposée, ou les deux.',"Forward launch: step to the side it drifts to, brake with the opposite hand, or do both."):crossed()?t('Face voile, freins croisés : pied, main ou les deux, du même côté, celui où elle part. Cette main freine le côté haut.',"Reverse launch, crossed brakes: foot, hand or both, on the same side, the one it drifts to. That hand brakes the high side."):t('Face voile : pied du côté où elle part, main opposée qui freine le côté haut, ou les deux.',"Reverse launch: step to the side it drifts to, brake the high side with the opposite hand, or do both.");
 const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c;if(c)again($('msg'),'pop')};
 const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',cfg.help&&ids.includes(k))};
 
-const qty=()=>cfg.ex=='equilibre'?'reps':'min'; // Équilibre : nombre de fois 10 s ; Réflexe : durée
-function form(){lang();for(const k of ['lang','ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];for(const k of ['help','vib'])$('o'+k).checked=!!cfg[k];$('app').classList.toggle('nohelp',!cfg.help);{const e=cfg.ex=='equilibre';$('min').value=cfg[qty()];$('lgm').hidden=$('tl').hidden=e;$('lgr').hidden=$('tu').hidden=!e}$('holdf').hidden=cfg.pos!='face';$('rule').textContent=rule();duo()}
+const qty=()=>({equilibre:'reps',tempo:'inf'})[cfg.ex]||'min'; // Équilibre : nombre de fois 10 s ; Réflexe : durée
+function form(){lang();for(const k of ['lang','ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];for(const k of ['help','vib'])$('o'+k).checked=!!cfg[k];$('app').classList.toggle('nohelp',!cfg.help);{const x=cfg.ex,e=x!='reflexe';$('min').value=cfg[qty()];$('lgm').hidden=$('tl').hidden=e;$('tu').hidden=!e;$('lgr').hidden=x!='equilibre';$('lgi').hidden=$('hb2').hidden=x!='tempo';$('hb1').hidden=x=='tempo'}$('holdf').hidden=cfg.pos!='face'||cfg.ex=='tempo';$('rule').textContent=rule();duo()}
 const setMin=m=>{cfg[qty()]=Math.min(60,Math.max(1,Math.round(+m)||1));form();save('aile-cfg',cfg)};
 $('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;form();save('aile-cfg',cfg)});
 $('less').onclick=()=>setMin(+$('min').value-1);$('more').onclick=()=>setMin(+$('min').value+1);
@@ -191,14 +209,14 @@ for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>setMin(b.data
 
 function start(){
  setMin($('min').value);document.activeElement?.blur();
- G={left:cfg.ex=='equilibre'?Infinity:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,aft:0,got:'',use:{f:0,b:0,d:0},a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
+ G={left:cfg.ex!='reflexe'?Infinity:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,aft:0,got:'',use:{f:0,b:0,d:0},a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
  for(const s of ['setup','end','paused'])$(s).hidden=true;
- $('goal').hidden=cfg.ex!='equilibre';goal(0);$('gb').style.width='0%';hint();say(cfg.pos=='dos'?t('Tu tournes le dos à l\'aile. Prêt ?',"Your back is to the wing. Ready?"):t('Tu regardes l\'aile. Prêt ?',"You are facing the wing. Ready?"));
- infl=.08;da=0;sparks=[];snd.on();run=true;last=performance.now();
+ $('goal').hidden=cfg.ex=='reflexe';goal(0);$('gb').style.width='0%';hint();say(cfg.pos=='dos'?t('Tu tournes le dos à l\'aile. Prêt ?',"Your back is to the wing. Ready?"):t('Tu regardes l\'aile. Prêt ?',"You are facing the wing. Ready?"));
+ infl=.08;da=0;sparks=[];if(cfg.ex=='tempo')tempoInit();pads();snd.on();run=true;last=performance.now();
 }
 $('form').onsubmit=e=>{e.preventDefault();start()};
 $('again').onclick=start;$('change').onclick=()=>{$('end').hidden=true;form();$('setup').hidden=false};
-const letgo=()=>{fing.clear();for(const k in down)down[k]=0;for(const m of ['ml','mr'])$(m).classList.remove('on');sync()};
+const letgo=()=>{fing.clear();for(const k in down)down[k]=0;for(const m of ['ml','mr'])$(m).classList.remove('on');sync();for(const k in TP)tpSet(k,0)};
 function pause(){if(!run)return;run=false;letgo();snd.off();$('prule').textContent=rule();$('paused').hidden=false}
 $('pause').onclick=pause;$('resume').onclick=()=>{$('paused').hidden=true;document.activeElement?.blur();last=performance.now();snd.on();run=true};
 $('snd').onclick=()=>{cfg.mute=!cfg.mute;save('aile-cfg',cfg);$('snd').setAttribute('aria-pressed',!cfg.mute);cfg.mute?snd.off():run&&snd.on();$('snd').blur()};
@@ -218,8 +236,8 @@ pad.addEventListener('pointermove',e=>{if(fing.has(e.pointerId))touch(e.pointerI
 for(const x of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(x,e=>fing.has(e.pointerId)&&touch(e.pointerId));
 pad.addEventListener('contextmenu',e=>e.preventDefault());
 const keys={q:'bl',m:'br',p:'br',s:'fl',l:'fr',arrowleft:'fl',arrowright:'fr'};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toLowerCase();if(c=='escape')return pause();const k=keys[c];if(k&&run){e.preventDefault();if(!e.repeat)press(k)}});
-addEventListener('keyup',e=>{const k=keys[e.key.toLowerCase()];if(k)release(k)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toLowerCase();if(c=='escape')return pause();if(cfg.ex=='tempo'){const m=TK[c];if(m&&run){e.preventDefault();if(G.phase=='decide'){if(!e.repeat&&m!='b')decide(m=='c'?1:0)}else tpSet(m,1)}return}const k=keys[c];if(k&&run){e.preventDefault();if(!e.repeat)press(k)}});
+addEventListener('keyup',e=>{if(cfg.ex=='tempo'){const m=TK[e.key.toLowerCase()];if(m)tpSet(m,0);return}const k=keys[e.key.toLowerCase()];if(k)release(k)});
 addEventListener('blur',letgo);
 
 // Exercice 1 : une aile qui part, deux gestes dans l'ordre
@@ -393,12 +411,24 @@ function arms(hands){for(const s of [-1,1]){const h=hands[s],k=bk['h'+s]||0,e=fa
   limb(s<0?'#2c5fa9':'#1b417b',11,[200+s*18,342],e);limb(c,9.5,e,w);limb('#12305f',9.5,w,[mix(e[0],h[0],.86),mix(e[1],h[1],.86)]);
   limb('#11141c',2.4,[h[0]-7,h[1]+4],[h[0]+7,h[1]+4]);X.beginPath();X.arc(h[0],h[1],6.6,0,7);X.fillStyle=s<0?'#ffe45c':'#ff4f8b';X.fill();X.lineWidth=1.8;X.strokeStyle='#0b2348';X.stroke()}}
 function flag(g){ // manche à air
- const x=46,y=300,w=clamp(.35+Math.abs(g)*.65,0,1),dir=g<0?-1:1;limb('#e8edf3',2.6,[x,374],[x,y]);let a=[x,y+1],r=6;
+ const x=fx,y=300,w=clamp(.35+Math.abs(g)*.65,0,1),dir=g<0?-1:1;limb('#e8edf3',2.6,[x,374],[x,y]);let a=[x,y+1],r=6;
  for(let i=0;i<5;i++){const an=(1-w)*1.25+Math.sin(T*7-i*.9)*.12,b=[a[0]+dir*Math.cos(an)*8.5,a[1]+Math.sin(an)*8.5],r2=r-.8,nx=-Math.sin(an)*dir,ny=Math.cos(an);poly(i%2?'#fff':'#f4511e',[a[0]-nx*r,a[1]-ny*r],[b[0]-nx*r2,b[1]-ny*r2],[b[0]+nx*r2,b[1]+ny*r2],[a[0]+nx*r,a[1]+ny*r]);a=b;r=r2}
 }
+// herbe, manche à air et filets de vent ; f = déplacement du pilote, g = vent
+function scenery(d,f,g){
+ if(run&&!calm){const o=Math.sin(walk);walk+=d*(f?10:face?3.5:6.5);if(o*Math.sin(walk)<0)snd.step(o>0?1:-1,.05);
+  for(const p of grass){p.z+=zs*d*(face?-.05:.16)*(.3+p.z);if(p.z>1)p.z-=1;if(p.z<0)p.z+=1;p.x-=f*d*70;if(p.x>900)p.x-=1800;if(p.x<-900)p.x+=1800}
+  for(const w of wisps){w.x+=d*g*(260+w.l*2);if(w.x>1000)w.x-=1700;if(w.x<-700)w.x+=1700}
+  $('clouds').setAttribute('transform',`translate(${(T*5)%260} 0)`)}
+ // herbe qui défile
+ for(const c of [0,1])stroke(c?'#f3d671':'#a87c14',1.5,()=>{for(let i=c;i<grass.length;i+=2){const p=grass[i],y=368+p.z*p.z*230,s=(.25+p.z)*p.k,x=200+p.x*(.35+p.z*.75),b=Math.sin(T*3+p.x)*2*s+g*3*s;X.moveTo(x,y);X.lineTo(x-4*s+b,y-10*s);X.moveTo(x,y);X.lineTo(x+1*s+b,y-13*s);X.moveTo(x,y);X.lineTo(x+5*s+b,y-9*s)}});
+ flag(g);
+ if(!calm){X.globalAlpha=clamp(Math.abs(g)*.6,0,.5);stroke('#fff',1.6,()=>{for(const w of wisps){X.moveTo(w.x,w.y);X.quadraticCurveTo(w.x+w.l/2,w.y-5+Math.sin(T*2+w.y)*4,w.x+w.l,w.y)}});X.globalAlpha=1}
+}
 function draw(d){
+ if(cfg.ex=='tempo'&&G&&G.tp)return drawTempo(d);zs=1;fx=46;
  const f=held.f,R=cfg.ex=='reflexe';face=cfg.pos=='face';if(run&&!calm)T+=d;
- let ta=G?G.a:0,ti=1,ra=12;if(G&&G.drop>0){if(run)G.drop-=d;ta=G.ds*80;ti=.12;ra=5}else if(infl<.9)ra=5;
+ let ta=G&&!G.tp?G.a:0,ti=1,ra=12;if(G&&G.drop>0){if(run)G.drop-=d;ta=G.ds*80;ti=.12;ra=5}else if(infl<.9)ra=5;
  const pa=da;if(run||!G){da+=(ta-da)*Math.min(1,d*ra);infl+=(ti-infl)*Math.min(1,d*(ti<1?5:3.2))}
  px+=((R?f*30:f*12)-px)*Math.min(1,d*10);
  for(const h of [-1,1]){const on=down[h<0?'bl':'br'],w=side(h);bk['h'+h]=mix(bk['h'+h]||0,on,Math.min(1,d*16));bk[w]=bk['h'+h]}
@@ -409,14 +439,7 @@ function draw(d){
   if(G.phase!='wait'&&!(G.drop>0)){const p=clamp((Math.abs(da)-10)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(8+30*p));vt=.34-.18*p}}}
  cv.dataset.a=da.toFixed(2); // lu par le test automatique
  const k=Math.min(sw/400,sh/500);X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,sw,sh);X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);X.lineCap='round';
- if(run&&!calm){const o=Math.sin(walk);walk+=d*(f?10:face?3.5:6.5);if(o*Math.sin(walk)<0)snd.step(o>0?1:-1,.05);
-  for(const p of grass){p.z+=d*(face?-.05:.16)*(.3+p.z);if(p.z>1)p.z-=1;if(p.z<0)p.z+=1;p.x-=f*d*70;if(p.x>900)p.x-=1800;if(p.x<-900)p.x+=1800}
-  for(const w of wisps){w.x+=d*g*(260+w.l*2);if(w.x>1000)w.x-=1700;if(w.x<-700)w.x+=1700}
-  $('clouds').setAttribute('transform',`translate(${(T*5)%260} 0)`)}
- // herbe qui défile
- for(const c of [0,1])stroke(c?'#f3d671':'#a87c14',1.5,()=>{for(let i=c;i<grass.length;i+=2){const p=grass[i],y=368+p.z*p.z*230,s=(.25+p.z)*p.k,x=200+p.x*(.35+p.z*.75),b=Math.sin(T*3+p.x)*2*s+g*3*s;X.moveTo(x,y);X.lineTo(x-4*s+b,y-10*s);X.moveTo(x,y);X.lineTo(x+1*s+b,y-13*s);X.moveTo(x,y);X.lineTo(x+5*s+b,y-9*s)}});
- flag(g);
- if(!calm){X.globalAlpha=clamp(Math.abs(g)*.6,0,.5);stroke('#fff',1.6,()=>{for(const w of wisps){X.moveTo(w.x,w.y);X.quadraticCurveTo(w.x+w.l/2,w.y-5+Math.sin(T*2+w.y)*4,w.x+w.l,w.y)}});X.globalAlpha=1}
+ scenery(d,f,g);
  X.translate(px,0);
  // ombre de l'aile sur l'herbe
  X.fillStyle='rgba(110,78,8,.22)';X.beginPath();X.ellipse(200-40+sq*150,452,110*(.5+.5*infl),10,0,0,7);X.fill();
@@ -424,17 +447,148 @@ function draw(d){
  if(face||infl<.5){canopy();lines()}else{lines();canopy()}
  if(face){brakes(hands);arms(hands);pilot(f)}else{pilot(f);brakes(hands);arms(hands)}
  for(const p of sparks){p.l-=d*1.3;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=190*d;X.globalAlpha=Math.max(0,p.l);X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,3.2,0,7);X.fill()}X.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);
- if(G){const l=G.left==Infinity?Math.floor(G.t):Math.ceil(Math.max(0,G.left));$('time').textContent=(l/60|0)+':'+String(l%60).padStart(2,'0');$('ok').textContent=pct();$('bad').textContent=G.wrong}
+ if(G){const l=G.left==Infinity?Math.floor(G.t):Math.ceil(Math.max(0,G.left));$('time').textContent=(l/60|0)+':'+String(l%60).padStart(2,'0');$('ok').textContent=pct();$('bad').textContent=G.wrong??0}
 }
-function frame(n){const d=Math.min(.05,Math.max(0,(n-last)/1000));last=n;if(run){if(G.phase!='won'){G.t+=d;G.left-=d}(cfg.ex=='reflexe'?tickReflex:tickBalance)(d);if(run&&G.left<=0)finish()}draw(d);requestAnimationFrame(frame)}
+// ---------- Exercice 3 : Tempo, vu de profil, puis « je décolle ou j'arrête » ----------
+// th : angle de l'aile (-90 au sol derrière, 0 au-dessus de la tête, + devant). Le vent vient de la droite.
+// Règles simplifiées, à faire valider par un moniteur.
+const TP={u:0,b:0,c:0},TK={s:'u',arrowleft:'u',l:'c',arrowright:'c',' ':'b',q:'b',m:'b',p:'b'},DEF=['devant','derriere','fermee','cle','vent'],FD=new URLSearchParams(location.hash.slice(1)).get('def'); // pour les essais : #def=cle impose un défaut, #def=propre aucun
+const pads=()=>{const x=cfg.ex=='tempo',dc=x&&G&&G.tp&&G.phase=='decide';$('pad').hidden=x;$('pad2').hidden=!x||dc;$('pad3').hidden=!dc;
+ $('pus').textContent=cfg.pos=='dos'?t('ralentir','slow down'):t('aller vers l\'aile','go to the wing');$('pcs').textContent=cfg.pos=='dos'?t('avancer','move forward'):t('reculer','step back')};
+const hint2=k=>{for(const x of 'ubc')$('p'+x).classList.toggle('hint',!!cfg.help&&x==k)};
+const tpSet=(k,v)=>{if(!run||cfg.ex!='tempo')v=0;if(TP[k]==v)return;TP[k]=v;$('p'+k).classList.toggle('on',!!v);if(v)k=='b'?snd.brake(0):snd.step(k=='c'?1:-1,.4)};
+for(const k of 'ubc'){const e=$('p'+k);e.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();try{e.setPointerCapture(ev.pointerId)}catch{}tpSet(k,1)});for(const x of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(x,()=>tpSet(k,0));e.addEventListener('contextmenu',ev=>ev.preventDefault())}
+$('ds').onclick=()=>decide(0);$('dg').onclick=()=>decide(1);
+function tempoInit(){Object.assign(G,{tp:1,th:-90,om:0,W:1,press:1,att:0,early:0,late:0,lost:0,inz:0,held:0,dec:0,dok:0,badgo:0,badstop:0,def:'',last:''});nextTry(1.4)}
+function nextTry(w){
+ if(G.att>=cfg.inf){G.phase='won';G.wait=.3;G.done=G.t;return}
+ Object.assign(G,{att:G.att+1,phase:'ready',wait:w,th:-90,om:0,W:1,press:1,def:'',go:0,ht:0,max:-90,rt:0,bh:0,m:'',sp:[1.15,1.15+Math.random()*.6,1.4+Math.random()*.8][cfg.lvl]});
+ pads();hint2();$('gt').textContent=t(`Gonflage ${G.att} sur ${cfg.inf}`,`Inflation ${G.att} of ${cfg.inf}`);$('gb').style.width='0%';
+}
+function lose(dir,why){
+ const rise=G.phase=='rise';if(rise)G.n++;if(why=='early')G.early++;else if(why=='late')G.late++;else G.lost++;
+ G.phase='lost';G.ld=dir;G.wait=1.9;hint2();oops();snd.fall(dir);vib([140,50,180]);
+ say({early:t('Trop tôt : elle retombe derrière.','Too early: it falls back.'),late:t('Trop tard : elle te dépasse et se ferme.','Too late: it overshoots and collapses.'),slow:t('Elle n\'est pas montée : charge franchement.','It did not come up: load firmly.'),front:t('Elle est passée devant : il fallait décharger ou freiner.','It went in front: you had to unload or brake.'),back:t('Elle est retombée : il fallait charger.','It dropped back: you had to load.')}[why],'bad');
+}
+function tickTempo(d){
+ const Lo=TP.c-TP.u,B=TP.b;
+ if(G.phase=='won'){if((G.wait-=d)<=0)finish();return}
+ if(G.phase=='ready'){if((G.wait-=d)<=0){G.phase='sol';say(t('Charge pour la faire monter.','Load to bring it up.'));hint2('c')}return}
+ if(G.phase=='lost'){G.om+=(G.ld*260-G.om*1.5)*d;G.th=clamp(G.th+G.om*d,-90,97);if((G.wait-=d)<=0)nextTry(1.1);return}
+ if(G.phase=='after'){if((G.wait-=d)<=0)nextTry(1.1);return}
+ if(G.phase=='decide'){G.th+=(G.dth-G.th)*Math.min(1,d*5);if((G.wait-=d)<=0)decide(0,1);return}
+ if(G.phase=='sol'){if(Lo>0){G.phase='rise';G.om=30;hint2();say(t('Elle monte : freine quand elle arrive au-dessus.','It is rising: brake as it comes overhead.'));snd.gust(-1)}return}
+ // Montée et tenue : un ressort vers l'angle d'équilibre, qui dépend du vent, de la charge et du frein
+ let W=1;if(G.phase=='hold'){G.ht+=d;for(const e of G.evs)if(G.ht>e.t&&G.ht<e.t+e.l)W+=e.a}
+ G.W+=(W-G.W)*Math.min(1,d*4);G.bh=B?G.bh+d:0;
+ const v=G.press=G.W+.5*Lo,eq=(v>=1?45*(v-1):-70*(1-v)**1.2)-(B?25:0);
+ G.om+=(G.sp*G.sp*(eq-G.th)-(.5*G.sp+(B?(G.om>0?2.6:1):0))*G.om)*d;G.th+=G.om*d;
+ if(G.th>32)return lose(1,G.phase=='rise'?'late':'front');
+ if(G.phase=='rise'){
+  G.rt+=d;G.max=Math.max(G.max,G.th);
+  if(B&&G.th<-35)return lose(-1,'early');
+  if(G.rt>6)return lose(-1,'slow');
+  if(G.th>-15&&Math.abs(G.om)<22){ // elle est posée au-dessus de la tête : tempo réussie
+   G.n++;G.ok++;G.phase='hold';snd.good(1);const n=[1,2,3][cfg.lvl];
+   G.evs=Array.from({length:n},(_,i)=>{const lull=Math.random()<.5;return {t:1.3+i*8/n+Math.random(),l:[2.2,2,1.7][cfg.lvl],a:lull?-[.5,.55,.7][cfg.lvl]:[.5,.6,.75][cfg.lvl]}});
+   say(G.max>22?t('Un peu tard, mais elle tient. Garde-la 10 secondes.','A bit late, but it holds. Keep it up for 10 seconds.'):t('Bonne tempo ! Garde-la 10 secondes.','Good timing! Keep it up for 10 seconds.'),'good');G.mt=1.4}
+  return}
+ // tenue
+ if(G.th<-52)return lose(-1,'back');
+ G.held+=d;if(Math.abs(G.th)<15)G.inz+=d;$('gb').style.width=Math.min(100,G.ht*10)+'%';
+ const lull=G.W<.8,gust=G.W>1.25;hint2(lull?'c':gust?'b':'');
+ if((G.mt-=d)<=0){const m=G.bh>1?t('Relâche le frein.','Release the brake.'):lull?t('Le vent faiblit : charge.','The wind drops: load.'):gust?t('Rafale : décharge et freine.','Gust: unload and brake.'):Math.abs(G.th)<15?t('Bien, elle est au-dessus de toi.','Good, it is overhead.'):G.th>0?t('Elle passe devant : freine.','It is going in front: brake.'):t('Elle recule : charge.','It is dropping back: load.');if(m!=G.m)say(G.m=m)}
+ if(G.ht>=10){ // décision : une fois sur deux, quelque chose ne va pas
+  let f='';if(Math.random()<.5)do f=DEF[Math.random()*DEF.length|0];while(f==G.last);if(FD)f=DEF.includes(FD)?FD:'';if(f)G.last=f;
+  G.def=f;G.dec++;G.phase='decide';G.wait=[3.2,2.8,2.4][cfg.lvl];G.dth={devant:22,derriere:-26}[f]||0;G.om=0;for(const k in TP)tpSet(k,0);hint2();pads();say(t('Tu décolles ou tu arrêtes ?','Launch or abort?'))}
+}
+function decide(go,late){
+ if(!run||!G||G.phase!='decide')return;
+ const why={devant:t('elle te dépassait encore','it was still overshooting'),derriere:t('elle était encore derrière toi','it was still behind you'),fermee:t('le bord d\'attaque était fermé','the leading edge was closed'),cle:t('une suspente était emmêlée','a line was tangled'),vent:t('le vent était passé dans ton dos','the wind had turned to your back')}[G.def];
+ G.phase='after';G.wait=1.9;G.go=go&&!G.def;pads();
+ if(go&&!G.def){G.dok++;say(t('Aile propre : bon décollage !','Clean wing: good launch!'),'good');snd.goal();burst(9)}
+ else if(!go&&G.def){G.dok++;say(t('Bien vu : ','Well spotted: ')+why+'.','good');snd.good(2)}
+ else if(go){G.badgo++;say(t('Il fallait arrêter : ','You had to abort: ')+why+'.','bad');oops()}
+ else{G.badstop++;say(late?t('Trop d\'hésitation : l\'aile était propre.','Too much hesitation: the wing was clean.'):t('L\'aile était propre : tu pouvais décoller.','The wing was clean: you could launch.'),'bad');snd.bad()}
+}
+function finishTempo(){
+ run=false;letgo();hint2();snd.end();const fails=G.early+G.late+G.lost,hp=G.held>1?Math.round(100*G.inz/G.held)+' %':'–',D=new Date();
+ $('et').textContent=G.badgo?t(`${G.badgo} décollage${G.badgo>1?'s':''} avec un défaut`,`${G.badgo} launch${G.badgo>1?'es':''} with a fault`):G.dec?t('Aucun décollage avec un défaut','No launch with a fault'):t('Partie terminée','Game over');
+ $('nums').innerHTML=[[G.badgo,t('décollages avec un défaut','launches with a fault')],[`${G.ok}/${G.n}`,t('tempos réussies','good tempos')],[hp,t('du temps de tenue au-dessus de toi','of the hold time overhead')],[`${G.dok}/${G.dec}`,t('bonnes décisions','right decisions')]].map(([b,x])=>`<div><b>${b}</b>${x}</div>`).join('');
+ $('tip').textContent=(G.badgo?t('Au moindre doute, on arrête : décoller avec un défaut est la seule erreur grave ici. ','When in doubt, abort: launching with a fault is the only serious mistake here. '):'')+(G.late&&G.late>=G.early?t('Tu freines trop tard : freine dès qu\'elle arrive au-dessus de ta tête.','You brake too late: brake as soon as it comes overhead.'):G.early?t('Tu freines trop tôt : laisse-la monter presque jusqu\'en haut.','You brake too early: let it rise almost to the top.'):G.lost?t('Pendant la tenue : charge quand elle mollit, décharge ou freine quand elle tire.','While holding: load when it goes soft, unload or brake when it pulls.'):G.n?t('Bonne partie. Monte le vent ou coupe les aides.','Good game. Raise the wind or turn the hints off.'):'')+(G.badstop?t(` Arrêts pour rien : ${G.badstop} (sans gravité).`,` Needless aborts: ${G.badstop} (harmless).`):'');
+ if(G.n){hist.unshift({d:D.getTime(),ex:'tempo',pos:cfg.pos,ok:pct(),w:fails,m:Math.max(.1,G.t/60),h:+!!cfg.help,x:[G.dok,G.dec]});hist=hist.slice(0,60);save('aile-hist',hist)}
+ histTable();$('end').hidden=false;$('end').scrollTop=0;
+}
+// Aile vue de côté : un profil épais devant, fin derrière, accroché au pilote par ses suspentes
+function wingSide(P,th,infl,bk,def,col,hand){
+ const a=th*RAD,n=[Math.sin(a),-Math.cos(a)],tg=[Math.cos(a),Math.sin(a)],c=114,R=185*(col?1-.4*clamp((th-32)/55,0,1):1),C=[P[0]+n[0]*R,P[1]+n[1]*R+(1-infl)*14],H=3+19*infl;
+ const f=x=>(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4)/.1;
+ // point du profil : x de 0 (bord d'attaque) à 1 (bord de fuite), h vers l'extérieur
+ const pt=(x,h,o=0)=>{let s=(.5-x)*c;h+=28*x*(1-x)*infl+Math.sin(T*9+x*7)*(1-infl)*3+o;
+  if(x>.7)h-=bk*((x-.7)/.3)**1.5*17;
+  if(def=='cle'&&x>.5&&x<.92)h-=Math.sin((x-.5)/.42*Math.PI)*12;
+  if((def=='fermee'||col)&&x<.32){const q=(.32-x)/.32;s-=q*c*.2;h-=q*q*34}
+  return [C[0]+tg[0]*s+n[0]*h,C[1]+tg[1]*s+n[1]*h]};
+ const up=x=>pt(x,H*f(x)),lo=x=>pt(x,-.22*H*f(x)),xs=(a,b)=>Array.from({length:9},(_,i)=>a+(b-a)*i/8);
+ const dv=[C[0]-P[0],C[1]-P[1]],dl=Math.hypot(dv[0],dv[1]),rz=[P[0]+dv[0]/dl*30,P[1]+dv[1]/dl*30],sl=(1-infl)*26;
+ limb('#14141b',3.4,P,rz);limb('#d3122c',2.6,[P[0]+2,P[1]],[rz[0]+2,rz[1]]);
+ for(const [x,cl,w] of [[.56,face?'#3f7f5c':'#d9efe0',.8],[.3,face?'#2d6a86':'#bfe6cf',.85],[.08,'#e8273f',1]]){const nd=node(rz,lo(x),.58);stroke(cl,w+.5,()=>L(rz,nd,sl));stroke(cl,w,()=>{L(nd,lo(x-.07));L(nd,lo(x+.07))});
+  if(def=='cle'&&x==.56){X.beginPath();X.arc(nd[0],nd[1],4.4,0,7);X.fillStyle='#1c2433';X.fill();stroke('#1c2433',1.3,()=>{L(nd,lo(.71));L([nd[0]-7,nd[1]+3],[nd[0]+7,nd[1]-4]);L([nd[0]-5,nd[1]-6],[nd[0]+5,nd[1]+6])})}}
+ const te=lo(.97),pl=node(rz,te,.5),bg=sl*.6+(1-bk)*5;for(const [cl,w] of [['#0b234866',3.2],['#ffe45c',1.9]])stroke(cl,w,()=>{L(hand,rz);L(rz,pl,bg)});stroke('#ffe45c',1,()=>{L(pl,lo(.9));L(pl,te)});
+ poly('#9c1024',...xs(0,1).map(x=>pt(x,H*f(x)*.8,-9)),...xs(1,0).map(x=>pt(x,-.2*H*f(x),-9)));
+ for(const [x0,x1,cl] of [[0,.4,'#f7f5fc'],[.4,.56,'#231a1e'],[.56,1,'#df142f']])poly(cl,...xs(x0,x1).map(up),...xs(x1,x0).map(lo));
+ poly('rgba(25,14,50,.2)',...xs(0,1).map(x=>pt(x,H*f(x)*.25)),...xs(1,0).map(lo));
+ poly('#150d12',pt(.012,H*.25),pt(.03,-H*.2),pt(.1,-H*.22*f(.1)),pt(.085,H*.12));
+ stroke('#5c0a18',1.1,()=>xs(0,1).forEach((x,i)=>{const q=up(x);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])}));
+}
+function drawTempo(d){
+ face=cfg.pos=='face';zs=0;fx=352;if(run&&!calm)T+=d;
+ const dir=face?-1:1,Lo=run?TP.c-TP.u:0,B=run?TP.b:0,ph=G.phase,end=ph=='decide'||ph=='after';
+ G.bk=mix(G.bk||0,B,Math.min(1,d*14));G.ln=mix(G.ln||0,Lo,Math.min(1,d*8));
+ const g=end&&G.def=='vent'?.7:-(.2+.45*clamp(G.W,0,2));
+ const it=ph=='lost'||ph=='ready'||ph=='sol'?.18:ph=='rise'?clamp((G.th+100)/70,.18,1):end?(G.def=='vent'?.5:1):clamp(G.press/.9,.5,1);G.inf=mix(G.inf??.18,it,Math.min(1,d*5));
+ if(run){snd.amb(clamp(Math.abs(g),0,1),.006+Math.abs(G.om)*.0005+(ph=='lost'?.05:0));
+  if(ph=='rise'||ph=='hold'){const p=clamp(Math.max(Math.abs(G.th)-10,(G.press-1.15)*70)/40,0,1);if((vt-=d)<=0&&p>0){vib(Math.round(8+30*p));vt=.34-.18*p}}}
+ cv.dataset.a=G.th.toFixed(1);cv.dataset.ph=ph;cv.dataset.def=G.def; // lus par le test automatique
+ const k=Math.min(sw/400,sh/500);X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,sw,sh);X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);X.lineCap='round';
+ const zo=sh<320?1:1.22;X.translate(200,440);X.scale(zo,zo);X.translate(-212,-440);
+ scenery(d,Lo,g);
+ // après un bon décollage, le pilote part face au vent
+ const fly=G.go&&ph=='after'?clamp(1-G.wait/1.9,0,1):0,x0=238+G.ln*14+fly*90,HY=392-fly*fly*46,GY=432-fly*fly*46,phi=(6+G.ln*9+fly*8)*RAD,cf=Math.cos(phi),sf=Math.sin(phi),mv=Lo||fly;
+ const Tp=(x,y)=>[x0+dir*x*cf+y*sf,HY-y*cf+dir*x*sf];
+ X.fillStyle='rgba(90,62,6,.42)';X.beginPath();X.ellipse(x0,435,30-fly*14,6,0,0,7);X.fill();
+ // bras : mains hautes, qui descendent au frein
+ const low=ph=='sol'||ph=='ready'||ph=='rise'&&G.th<-40,up=face?[15,58]:low?[-12,52]:[-1,66],dn=face?[11,30]:[5,32],hl=[mix(up[0],dn[0],G.bk),mix(up[1],dn[1],G.bk)],hand=Tp(hl[0],hl[1]),so=Tp(2,38),el=Tp((2+hl[0])/2+(face?2:7),(38+hl[1])/2-7);
+ const arm=(c1,c2,o)=>{limb(c1,9,[so[0]+o,so[1]],[el[0]+o,el[1]]);limb(c2,8,[el[0]+o,el[1]],[hand[0]+o,hand[1]])};
+ const leg=(i,c)=>{const p=walk+i*Math.PI,st=mv?Math.sin(p):.4*(i?-1:1),ft=[x0+11*st+G.ln*3,GY-3-(mv?Math.max(0,Math.cos(p))*5:0)],kn=[(x0+ft[0])/2+dir*5,(HY+ft[1])/2-1];limb(c,12,[x0,HY],kn);limb(c,10,kn,ft);limb('#6b4a2b',8,[ft[0]-dir*2,ft[1]],[ft[0]+dir*7,ft[1]]);limb('#1d130b',2.5,[ft[0]-dir*5,ft[1]+4.5],[ft[0]+dir*10,ft[1]+4.5])};
+ wingSide(Tp(4,24),G.th,G.inf,G.bk,end?G.def:'',ph=='lost'&&G.ld>0,hand);
+ arm('#1b417b','#173a70',-dir*3);leg(1,'#2a3449');leg(0,'#3a4660');
+ limb('#2a5ba3',17,Tp(0,3),Tp(2,40));
+ poly('#363e4e',Tp(-4,34),Tp(-15,30),Tp(-20,10),Tp(-17,-8),Tp(-5,-12),Tp(-1,2));limb('#ff7a1a',3,Tp(-13,27),Tp(-17,7));limb('#1c2433',3,Tp(-4,34),Tp(4,24));
+ limb('#c08560',7,Tp(3,43),Tp(4,50));
+ const hd=Tp(5,60);X.beginPath();X.ellipse(hd[0],hd[1],11.5,12.5,0,0,7);X.fillStyle='#eef2f7';X.fill();limb('#c08560',6,Tp(12.5,55),Tp(13.5,59));limb('#ff7a1a',2.6,Tp(-4,67),Tp(10,70));limb('#2a3345',2,Tp(-3,50),Tp(9,49));
+ arm('#2c5fa9','#326ab8',0);X.beginPath();X.arc(hand[0],hand[1],5.6,0,7);X.fillStyle='#ffe45c';X.fill();X.lineWidth=1.6;X.strokeStyle='#0b2348';X.stroke();
+ // jauge : ce que les mains sentiraient dans les freins
+ X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);
+ if(cfg.help&&(ph=='rise'||ph=='hold')){const lv=clamp(Math.round(G.press*2.5),0,5);X.font='700 13px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif';X.textAlign='center';X.fillStyle='#fff';
+  X.save();if(zo==1){X.translate(70,165);X.scale(1.8,1.8);X.translate(-200,-66)}
+  X.fillText(t('pression : ','pressure: ')+(lv<2?t('molle','soft'):lv>3?t('forte','strong'):t('bonne','good')),200,60);for(let i=0;i<5;i++){X.fillStyle=i<lv?(lv<2?'#b9cdea':lv>3?'#ff4f8b':'#ffe45c'):'#0b234880';X.fillRect(146+i*22,66,19,8)}X.restore()}
+ for(const p of sparks){p.l-=d*1.3;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=190*d;X.globalAlpha=Math.max(0,p.l);X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,3.2,0,7);X.fill()}X.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);
+ const l=Math.floor(G.t);$('time').textContent=(l/60|0)+':'+String(l%60).padStart(2,'0');$('ok').textContent=pct();$('bad').textContent=G.early+G.late+G.lost;
+}
+function frame(n){const d=Math.min(.05,Math.max(0,(n-last)/1000));last=n;if(run){if(G.phase!='won'){G.t+=d;G.left-=d}({reflexe:tickReflex,equilibre:tickBalance,tempo:tickTempo})[cfg.ex](d);if(run&&G.left<=0)finish()}draw(d);requestAnimationFrame(frame)}
+function histTable(){
+ const day=x=>new Date(x).toLocaleDateString(t('fr-FR','en-GB'),{day:'2-digit',month:'2-digit'});
+ $('hist').innerHTML=hist.length?t('<table><tr><th>Date<th>Exercice<th>Juste<th>Résultat</tr>','<table><tr><th>Date<th>Exercise<th>Correct<th>Result</tr>')+hist.slice(0,8).map(h=>`<tr><td>${day(+h.d)}<td>${h.ex=='reflexe'?t('Réflexe','Reflex'):h.ex=='tempo'?'Tempo':t('Équilibre','Balance')}, ${h.pos=='dos'?t('dos','forward'):t('face','reverse')}${h.h===0?t(', sans aide',', no hints'):''}<td>${parseInt(h.ok)||0} %<td>${h.x?h.x.join('/')+t(' décisions',' decisions'):num(+h.w/+h.m)+t(' mauvais freins/min',' wrong brakes/min')}</tr>`).join('')+'</table>':t('<p>Aucune partie enregistrée.</p>',"<p>No game saved yet.</p>");
+}
 function finish(){
+ if(cfg.ex=='tempo')return finishTempo();
  run=false;letgo();hint();snd.end();const R=cfg.ex=='reflexe',fr=x=>num(x)+' s',avg=G.rt.length?fr(G.rt.reduce((a,b)=>a+b,0)/G.rt.length):'–',D=new Date();
  $('et').textContent=G.done?t('Objectif atteint en ','Goal reached in ')+`${G.done/60|0}:${String(Math.floor(G.done%60)).padStart(2,'0')}`:G.wrong?t(`${G.wrong} mauvais frein${G.wrong>1?'s':''}`,`${G.wrong} wrong brake${G.wrong>1?'s':''}`):G.n?t('Aucun mauvais frein',"No wrong brake"):t('Partie terminée',"Game over");
  $('nums').innerHTML=[[G.wrong,t('freins du mauvais côté',"brakes on the wrong side")],[pct(),R?t('ailes ramenées sans erreur',"wings brought back cleanly"):t('de freins du bon côté',"brakes on the right side")],R?[avg,t('de temps de réaction',"reaction time")]:[fr(G.best),t('plus long moment au-dessus',"longest time overhead")],[G.falls,t('ailes tombées',"wings dropped")]].map(([b,x])=>`<div><b>${b}</b>${x}</div>`).join('');
  $('tip').textContent=G.done?t(`${G.row} fois 10 secondes au-dessus de toi. `,`${G.row} times 10 seconds overhead. `)+(G.falls?t('Refais-le sans la laisser tomber.','Now do it without dropping the wing.'):cfg.lvl<2?t('Passe au vent '+['moyen','agité'][cfg.lvl]+' dans les réglages.','Try '+['medium','rough'][cfg.lvl]+' wind in the settings.'):t('Change de position pour varier.','Change position for variety.'))+(G.wrong?' '+rule():''):G.wrong?rule():R&&G.step>1?t(`Tes pieds sont partis ${G.step} fois du mauvais côté.`,`Your feet went the wrong way ${G.step} times.`):G.falls>2?t('Bouge plus tôt, dès que l\'aile commence à pencher.',"Move earlier, as soon as the wing starts to lean."):G.n?(R?t('Bonne partie. Allonge la durée ou monte le vent.',"Good game. Play longer or raise the wind."):t('Partie arrêtée avant l\'objectif.',"Stopped before the goal.")):'';
  if(G.n){hist.unshift({d:D.getTime(),ex:cfg.ex,pos:cfg.pos,ok:pct(),w:G.wrong,m:Math.max(.1,G.t/60),h:+!!cfg.help});hist=hist.slice(0,60);save('aile-hist',hist)}
- const day=x=>new Date(x).toLocaleDateString(t('fr-FR','en-GB'),{day:'2-digit',month:'2-digit'});
- $('hist').innerHTML=hist.length?t('<table><tr><th>Date<th>Exercice<th>Juste<th>Mauvais freins par min</tr>','<table><tr><th>Date<th>Exercise<th>Correct<th>Wrong brakes per min</tr>')+hist.slice(0,8).map(h=>`<tr><td>${day(+h.d)}<td>${h.ex=='reflexe'?t('Réflexe','Reflex'):t('Équilibre','Balance')}, ${h.pos=='dos'?t('dos','forward'):t('face','reverse')}${h.h===0?t(', sans aide',', no hints'):''}<td>${parseInt(h.ok)||0} %<td>${num(+h.w/+h.m)}</tr>`).join('')+'</table>':t('<p>Aucune partie enregistrée.</p>',"<p>No game saved yet.</p>");
+ histTable();
  if(R&&G.n)$('tip').textContent+=t(` Pied seul : ${G.use.f}, frein seul : ${G.use.b}, les deux : ${G.use.d}.`,` Foot only: ${G.use.f}, brake only: ${G.use.b}, both: ${G.use.d}.`);
  $('end').hidden=false;$('end').scrollTop=0;
 }
