@@ -4,7 +4,7 @@ Petit jeu pour s'entraîner au gonflage en parapente : l'aile part d'un côté, 
 
 En ligne : **[gonflage.podpacer.cc](https://gonflage.podpacer.cc)**. Historique : [CHANGELOG.md](CHANGELOG.md).
 
-Une seule page, `index.html`, sans installation ni serveur. L'ouvrir dans un navigateur suffit, même hors connexion (la police de secours est alors utilisée).
+Tout le jeu tient dans une page, `index.html`, sans installation ni serveur : l'ouvrir dans un navigateur suffit. Sur le site, `sw.js`, `manifest.json` et les icônes permettent en plus de l'installer comme une appli et d'y jouer hors connexion après une première visite (la police de secours est alors utilisée).
 
 ## Réglages
 
@@ -13,6 +13,7 @@ Une seule page, `index.html`, sans installation ni serveur. L'ouvrir dans un nav
 - **Position** : dos voile ou face voile. En face voile, choisir la tenue des freins : « Croisés » (dans les mains de vol) ou « Chacun son côté » (chaque main en face d'elle).
 - **Vent** : calme, moyen, agité.
 - **Durée** (Réflexe) : de 1 à 60 minutes. **Fois 10 s** (Équilibre) : de 1 à 60, sans limite de temps ; une chute ne fait perdre que les 10 secondes en cours.
+- **Options** : « Aides » (messages de conseil et boutons surlignés après une erreur) et « Vibration » (le téléphone vibre quand l'aile tire ou tombe ; Android seulement, l'iPhone ne le permet pas à un site).
 
 ## Commandes
 
@@ -35,5 +36,5 @@ Le jeu entraîne la décision, pas les sensations. Le mouvement de l'aile est si
 ## Mettre le site à jour
 
 1. Modifier `index.html` ici, ajouter une entrée dans `CHANGELOG.md`, pousser.
-2. Copier `index.html` dans `apps/gonflage/` du dépôt homelab et pousser sur `main`.
+2. Copier `index.html` (et `sw.js`, `manifest.json` ou les icônes s'ils ont changé) dans `apps/gonflage/` du dépôt homelab et pousser sur `main`.
 3. Le site suit en quelques minutes.

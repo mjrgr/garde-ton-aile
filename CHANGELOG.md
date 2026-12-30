@@ -2,7 +2,13 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
-## 30/12/2026, soir
+## 30/12/2026, soir (2)
+
+- Hors connexion : après une première visite, le jeu s'ouvre sans réseau et s'installe comme une appli (fichiers `sw.js`, `manifest.json` et trois icônes).
+- Option « Aides » : sans elle, plus de messages de conseil ni de boutons surlignés après une erreur. L'historique note les parties jouées sans aide.
+- Option « Vibration » (Android) : le téléphone vibre un peu quand l'aile tire, de plus en plus quand elle penche, et fort quand elle tombe.
+
+## 30/12/2026, soir (1)
 
 - Équilibre : on choisit un nombre de fois 10 s (1 à 60, 3 par défaut) au lieu d'une durée. Le chrono compte vers le haut et le temps s'affiche à la fin.
 - Équilibre : une chute ne fait perdre que les 10 secondes en cours. Avant, le compteur repartait à zéro.
