@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 </div>
 
 <div class="sheet" id="setup"><form class="card" id="form">
- <h1>Garde ton aile</h1><p>L'aile part d'un côté : va dessous, puis freine le côté haut.</p>
+ <h1>Garde ton aile</h1><p>L'aile part d'un côté : va dessous, freine le côté haut, ou fais les deux.</p>
  <fieldset><legend>Exercice</legend><div class="seg"><label><input type="radio" name="ex" id="ex1" value="reflexe" checked><span>Réflexe</span></label><label><input type="radio" name="ex" id="ex2" value="equilibre"><span>Équilibre</span></label></div></fieldset>
  <fieldset><legend>Position</legend><div class="seg"><label><input type="radio" name="pos" id="p1" value="dos" checked><span>Dos voile</span></label><label><input type="radio" name="pos" id="p2" value="face"><span>Face voile</span></label></div></fieldset>
  <fieldset id="holdf" hidden><legend>Tes freins en face voile</legend><div class="seg"><label><input type="radio" name="hold" id="h1" value="vol" checked><span>Dans les mains de vol (croisés)</span></label><label><input type="radio" name="hold" id="h2" value="direct"><span>Chaque main en face d'elle</span></label></div></fieldset>
@@ -107,7 +107,7 @@ const crossed=()=>cfg.pos=='face'&&cfg.hold=='vol';
 const side=h=>crossed()?-h:h;            // côté de l'aile (à l'écran) freiné par la main h
 const goodHand=s=>crossed()?s:-s;        // bonne main si l'aile tombe du côté s
 const nom=s=>s<0?'gauche':'droite',vers=s=>'à '+nom(s);
-const rule=()=>cfg.pos=='dos'?'Dos voile : pieds du côté où elle part, puis main opposée.':crossed()?'Face voile, freins croisés : pied et main du même côté, celui où elle part. Cette main freine le côté haut.':'Face voile : pieds du côté où elle part, puis la main opposée, qui freine le côté haut.';
+const rule=()=>cfg.pos=='dos'?'Dos voile : pied du côté où elle part, main opposée, ou les deux.':crossed()?'Face voile, freins croisés : pied, main ou les deux, du même côté, celui où elle part. Cette main freine le côté haut.':'Face voile : pied du côté où elle part, main opposée qui freine le côté haut, ou les deux.';
 const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c;if(c)again($('msg'),'pop')};
 const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',ids.includes(k))};
@@ -120,7 +120,7 @@ for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>setMin(b.data
 
 function start(){
  setMin($('min').value);document.activeElement?.blur();
- G={left:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,early:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
+ G={left:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,aft:0,got:'',use:{f:0,b:0,d:0},a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
  for(const s of ['setup','end','paused'])$(s).hidden=true;
  $('goal').hidden=cfg.ex!='equilibre';hint();say(cfg.pos=='dos'?'Tu tournes le dos à l\'aile. Prêt ?':'Tu regardes l\'aile. Prêt ?');
  infl=.08;da=0;sparks=[];snd.on();run=true;last=performance.now();
@@ -155,19 +155,27 @@ addEventListener('blur',letgo);
 const LIM=[5,3.6,2.5];
 const oops=()=>{buzz();snd.bad();again($('stage'),'shake')};
 const fall=s=>{G.falls++;G.run=0;G.drop=.9;G.ds=s;G.phase='wait';G.wait=2.4;buzz();snd.fall(s)};
-function wrong(t){G.err=1;G.run=0;G.tt+=.35;say(t,'bad');oops();G.stage?hint(goodHand(G.s)<0?'bl':'br'):hint(G.s<0?'fl':'fr')}
+function wrong(t){G.err=1;G.run=0;G.got='';G.pend=0;G.tt+=.35;say(t,'bad');oops();hint(G.s<0?'fl':'fr',goodHand(G.s)<0?'bl':'br')}
+// Bonne réponse : pied seul, frein seul ou les deux, du bon côté
+function win(){
+ const g=G.got.length>1?'d':G.got;G.n++;G.use[g]++;G.won=!G.err;G.aft=.85;
+ if(G.won){G.ok++;G.run++;G.rt.push(G.first);burst(G.run)}snd.good(G.won?G.run:0);
+ const how={f:'Bien joué avec les pieds',b:'Bien joué au frein',d:'Pied et frein, parfait'}[g];
+ hint();say(G.won?(G.run>2?`${how} ! Série de ${G.run}.`:how+'.'):'Elle revient. Recommence sans erreur.','good');G.phase='wait';G.wait=1+Math.random()*.9;
+}
 function reflex(kind,s){
- if(G.phase!='fall')return;
- if(kind=='f'){if(s!=G.s){G.step++;return wrong('Elle part '+vers(G.s)+' : tes pieds aussi.')}if(!G.stage){G.stage=1;hint();if(G.pend>0){G.pend=0;return reflex('b',goodHand(G.s))}say('Dessous. Maintenant, freine le côté haut.')}return}
- if(s!=goodHand(G.s)){G.wrong++;return wrong('Mauvais frein : tu l\'aides à tomber '+vers(G.s)+'.')}
- if(!G.stage){G.pend=.3;return}G.pend=0; // 0,3 s de tolérance entre la main et le pied
- G.n++;if(!G.err){G.ok++;G.run++;G.rt.push(G.real);burst(G.run)}snd.good(G.err?0:G.run);
- hint();say(G.err?'Elle revient. Recommence sans erreur.':G.run>2?`Juste ! Série de ${G.run}.`:'Juste. Relâche.','good');G.phase='wait';G.wait=.9+Math.random()*.9;
+ const good=kind=='f'?s==G.s:s==goodHand(G.s);
+ if(G.phase=='wait'){ // mauvais frein juste après une réussite : elle est annulée
+  if(G.aft>0&&kind=='b'&&!good){G.aft=0;G.wrong++;if(G.won){G.ok--;G.rt.pop()}G.run=0;say('Mauvais frein : tu la renvoies '+vers(G.s)+'.','bad');oops()}return}
+ if(!good){if(kind=='f'){G.step++;return wrong('Elle part '+vers(G.s)+' : tes pieds aussi.')}G.wrong++;return wrong('Mauvais frein : tu l\'aides à tomber '+vers(G.s)+'.')}
+ if(!G.got){G.first=G.real;G.pend=.35}
+ if(!G.got.includes(kind))G.got+=kind;
+ if(G.got.length>1)win();
 }
 function tickReflex(d){
- if(G.phase=='wait'){G.a=0;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.stage=0;G.err=0;G.pend=0;hint();say('Elle part !');snd.gust(G.s)}return}
- if(G.pend>0&&(G.pend-=d)<=0){G.early++;wrong('Bonne main, mais bouge aussi tes pieds.')}
- G.tt+=d;G.real+=d;const r=G.tt/LIM[cfg.lvl];G.a=G.s*(16+44*Math.min(1,r)**1.5)*(G.stage?.6:1);
+ if(G.phase=='wait'){G.a=0;G.aft-=d;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.got='';G.err=0;G.pend=0;hint();say('Elle part !');snd.gust(G.s)}return}
+ if(G.got&&(G.pend-=d)<=0)return win();
+ G.tt+=d;G.real+=d;const r=G.tt/LIM[cfg.lvl];G.a=G.s*(16+44*Math.min(1,r)**1.5)*(G.got?.55:1);
  if(r>=1){G.n++;hint();say('Trop tard, l\'aile est au sol. On la remonte.','bad');fall(G.s)}
 }
 // Exercice 2 : pendule inversé simplifié, avec un vent qui varie
@@ -325,11 +333,12 @@ function frame(n){const d=Math.min(.05,Math.max(0,(n-last)/1000));last=n;if(run)
 function finish(){
  run=false;letgo();hint();snd.end();const R=cfg.ex=='reflexe',fr=x=>x.toFixed(1).replace('.',',')+' s',avg=G.rt.length?fr(G.rt.reduce((a,b)=>a+b,0)/G.rt.length):'–',D=new Date();
  $('et').textContent=G.wrong?`${G.wrong} mauvais frein${G.wrong>1?'s':''}`:G.n?'Aucun mauvais frein':'Partie terminée';
- $('nums').innerHTML=[[G.wrong,'freins du mauvais côté'],[pct(),R?'ailes ramenées sans erreur':'de freins du bon côté'],R?[avg,'pour les deux gestes, sans erreur']:[fr(G.best),'plus long moment au-dessus'],[G.falls,'ailes tombées']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
- $('tip').textContent=G.wrong?rule():R&&G.early>1?`Tu as freiné ${G.early} fois sans bouger tes pieds.`:R&&G.step>1?`Tes pieds sont partis ${G.step} fois du mauvais côté.`:!R&&G.maxrow>=3?'Objectif atteint : 3 fois 10 secondes sans tomber. Monte le vent.':G.falls>2?'Bouge plus tôt, dès que l\'aile commence à pencher.':G.n?'Bonne partie. Allonge la durée ou monte le vent.':'';
+ $('nums').innerHTML=[[G.wrong,'freins du mauvais côté'],[pct(),R?'ailes ramenées sans erreur':'de freins du bon côté'],R?[avg,'de temps de réaction']:[fr(G.best),'plus long moment au-dessus'],[G.falls,'ailes tombées']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+ $('tip').textContent=G.wrong?rule():R&&G.step>1?`Tes pieds sont partis ${G.step} fois du mauvais côté.`:!R&&G.maxrow>=3?'Objectif atteint : 3 fois 10 secondes sans tomber. Monte le vent.':G.falls>2?'Bouge plus tôt, dès que l\'aile commence à pencher.':G.n?'Bonne partie. Allonge la durée ou monte le vent.':'';
  if(G.n){hist.unshift({d:D.getTime(),ex:cfg.ex,pos:cfg.pos,ok:pct(),w:G.wrong,m:Math.max(.1,G.t/60)});hist=hist.slice(0,60);save('aile-hist',hist)}
  const day=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
  $('hist').innerHTML=hist.length?'<table><tr><th>Date<th>Exercice<th>Juste<th>Mauvais freins par min</tr>'+hist.slice(0,8).map(h=>`<tr><td>${day(+h.d)}<td>${h.ex=='reflexe'?'Réflexe':'Équilibre'}, ${h.pos=='dos'?'dos':'face'}<td>${parseInt(h.ok)||0} %<td>${(+h.w/+h.m).toFixed(1).replace('.',',')}</tr>`).join('')+'</table>':'<p>Aucune partie enregistrée.</p>';
+ if(R&&G.n)$('tip').textContent+=` Pied seul : ${G.use.f}, frein seul : ${G.use.b}, les deux : ${G.use.d}.`;
  $('end').hidden=false;$('end').scrollTop=0;
 }
 form();say('');requestAnimationFrame(frame);
