@@ -2,6 +2,14 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (6)
+
+- Suspentes plus fines et plus discrètes en montant vers l'aile.
+- Mains gantées qui tiennent une poignée de frein de la couleur du bouton, à la place des ronds.
+- Décor : relief lointain dans la brume, deux ailes au loin, sol moins uniforme, quelques rochers.
+- Pause : bouton « Recommencer la partie ». Fin de partie : bouton « Effacer l'historique », avec confirmation.
+- Vibration : en cochant l'option, le téléphone vibre et un message dit quoi vérifier si on ne sent rien.
+
 ## 30/12/2026, soir (5)
 
 - Réglages plus compacts : environ 80 pixels de moins en hauteur sur téléphone.

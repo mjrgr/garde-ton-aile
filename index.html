@@ -72,7 +72,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 .seg [type=checkbox]+span{display:flex;justify-content:center;align-items:center;gap:6px}.seg [type=checkbox]:checked+span::before{content:"✓"}.seg [type=checkbox]:not(:checked)+span{color:#5b6b85}
 #app.nohelp #msg{visibility:hidden}
 #setup .dur{flex-wrap:nowrap}#setup .dur button{flex:1;min-width:40px;padding:0}#setup .dur input{width:62px;height:38px}#setup .dur button{min-height:38px}
-#setup #rule{font-size:14px;line-height:1.2;padding:6px 9px;margin:2px 0 7px}#setup .go{min-height:46px}#setup .note{font-size:12px;line-height:1.2;margin-top:5px;text-align:center}
+#setup #rule{font-size:14px;line-height:1.2;padding:6px 9px;margin:2px 0 7px}#setup .go{min-height:46px}#setup .note{font-size:12px;line-height:1.2;margin-top:5px;text-align:center}#setup #vnote{margin:0 0 5px;text-align:left;background:#e6edf7;border-radius:8px;padding:5px 8px}
 @media(max-width:430px){.pos svg{width:32px}}
 @media(max-height:520px) and (min-width:640px){#setup .card{max-width:760px;padding:10px 16px}#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.top,#rule,.go,#setup .note{grid-column:1/-1}.top{margin-bottom:6px}#msg{right:auto;margin:0;max-width:32%;font-size:16px}}
 @media(max-height:520px){#pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#pad.duo{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#ml{order:1}#fl{order:2}#fr{order:3}#mr{order:4}#br{order:5}#pad button,#pad.duo button{height:54px;font-size:15px}}
@@ -83,6 +83,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
   <svg id="back" viewBox="0 0 400 500" aria-hidden="true">
    <defs><linearGradient id="gh" x2="0" y2="1"><stop stop-color="#7d9fcb"/><stop offset="1" stop-color="#4d79ad"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#8fd6ee"/><stop offset="1" stop-color="#2f8fbf"/></linearGradient><linearGradient id="gg" x2="0" y2="1"><stop stop-color="#cfae4a"/><stop offset=".3" stop-color="#e3b93f"/></linearGradient><linearGradient id="gc" x2="0" y2="1"><stop stop-color="#a9a44c"/><stop offset="1" stop-color="#cfae4a"/></linearGradient><radialGradient id="gs"><stop stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffe45c"/><stop offset=".45" stop-color="#ffe45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient></defs>
    <circle cx="352" cy="96" r="58" fill="url(#gs)"/>
+   <path d="M-1500 372V318L-1000 292L-640 316L-300 270L-190 300L-20 262L90 300L250 276L360 250L520 300L900 268L1400 312L1900 286V372Z" fill="#a9c4e6" opacity=".55"/>
+   <g id="far" fill="none" stroke-linecap="round"><path d="M70 168Q82 156 96 166" stroke="#ff8a3d" stroke-width="3.2"/><path d="M73 168L83 181L94 167" stroke="#ffffff" stroke-width=".5" opacity=".7"/><circle cx="83" cy="182" r="1.5" fill="#22304a" stroke="none"/><path d="M22 236Q30 228 40 234" stroke="#7bd88f" stroke-width="2.4"/><path d="M24 236L31 245L39 235" stroke="#ffffff" stroke-width=".4" opacity=".7"/><circle cx="31" cy="246" r="1.1" fill="#22304a" stroke="none"/></g>
    <g id="clouds" fill="#fff"></g>
    <path d="M-1500 372V330L-900 300L-500 335L-160 285L-60 322L60 296L130 312L190 330L330 288L400 306L470 326L800 296L1300 335L1900 300V372Z" fill="url(#gh)"/>
    <path d="M330 288L400 306L470 326L420 330L372 312ZM60 296L130 312L190 330L130 330L92 314ZM-160 285L-60 322L-110 324L-140 304Z" fill="#3c6496" opacity=".55"/>
@@ -91,6 +93,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
    <g id="trees" fill="#2c6148"></g>
    <g id="hill"><path d="M-1500 374V250Q-900 170-420 236Q-120 280 120 246Q330 214 560 262Q900 330 1900 210V374Z" fill="url(#gc)"/><path d="M-1500 374V320Q-700 270-200 322Q100 350 400 318Q800 280 1900 330V374Z" fill="#c79f3a"/><g id="pins"></g></g>
    <rect x="-1500" y="364" width="3400" height="900" fill="url(#gg)"/>
+   <g id="soil"><ellipse cx="60" cy="392" rx="120" ry="7" fill="#c9a233" opacity=".55"/><ellipse cx="330" cy="404" rx="150" ry="9" fill="#eccb5c" opacity=".5"/><ellipse cx="150" cy="430" rx="190" ry="13" fill="#d3aa37" opacity=".5"/><ellipse cx="380" cy="462" rx="210" ry="17" fill="#efd067" opacity=".45"/><ellipse cx="20" cy="486" rx="230" ry="20" fill="#cfa534" opacity=".45"/><path d="M96 384l7-6 8 1 5 5z" fill="#9aa0a8"/><path d="M96 384l7-6 3 6z" fill="#c4c9cf"/><path d="M318 396l9-8 11 2 6 6z" fill="#8f959e"/><path d="M318 396l9-8 4 8z" fill="#bcc2c9"/><path d="M28 440l12-10 14 3 8 7z" fill="#878d96"/><path d="M28 440l12-10 5 10z" fill="#b5bbc3"/></g>
   </svg>
   <canvas id="scene" role="img" aria-label="Un pilote de dos sous une aile rouge et blanche qui penche d'un côté ou de l'autre"></canvas>
   <div id="goal" hidden><span id="gt"></span><i><i id="gb"></i></i></div>
@@ -113,13 +116,14 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
  <fieldset class="row"><legend>Vent</legend><div class="seg"><label><input type="radio" name="lvl" id="l1" value="0" checked><span>Calme</span></label><label><input type="radio" name="lvl" id="l2" value="1"><span>Moyen</span></label><label><input type="radio" name="lvl" id="l3" value="2"><span>Agité</span></label></div></fieldset>
  <fieldset class="row"><legend><span id="lgm">Minutes</span><span id="lgr" hidden>Fois 10 s</span><span id="lgi" hidden>Essais</span></legend><div class="dur"><button type="button" id="less" aria-label="Moins">−</button><input id="min" type="number" inputmode="numeric" min="1" max="60" value="2" aria-label="Nombre"><button type="button" id="more" aria-label="Plus">+</button><button type="button" data-m="5">5</button><button type="button" data-m="10">10</button></div></fieldset>
  <fieldset class="row"><legend>Options</legend><div class="seg"><label><input type="checkbox" name="help" id="ohelp"><span>Aides</span></label><label id="lvib"><input type="checkbox" name="vib" id="ovib"><span>Vibration</span></label></div></fieldset>
+ <p id="vnote" class="note" hidden></p>
  <p id="rule"></p>
  <button class="go" id="start">Commencer</button>
  <p class="note">Entraîne la décision, pas les sensations. Ne remplace ni le terrain ni le moniteur.</p>
 </form></div>
 
-<div class="sheet" id="paused" hidden><div class="card"><h2>Pause</h2><p id="prule"></p><button class="go" id="resume">Reprendre</button><button class="alt" id="stop">Terminer et voir le résultat</button></div></div>
-<div class="sheet" id="end" hidden><div class="card"><h2 id="et"></h2><div class="nums" id="nums"></div><p id="tip"></p><button class="go" id="again">Rejouer</button><button class="alt" id="change">Changer les réglages</button><h2 style="margin-top:20px;font-size:22px">Dernières parties</h2><div id="hist"></div><p class="note">Gardées dans ce navigateur, sur cet appareil seulement.</p></div></div>
+<div class="sheet" id="paused" hidden><div class="card"><h2>Pause</h2><p id="prule"></p><button class="go" id="resume">Reprendre</button><button class="alt" id="restart">Recommencer la partie</button><button class="alt" id="stop">Terminer et voir le résultat</button></div></div>
+<div class="sheet" id="end" hidden><div class="card"><h2 id="et"></h2><div class="nums" id="nums"></div><p id="tip"></p><button class="go" id="again">Rejouer</button><button class="alt" id="change">Changer les réglages</button><h2 style="margin-top:20px;font-size:22px">Dernières parties</h2><div id="hist"></div><p class="note">Gardées dans ce navigateur, sur cet appareil seulement.</p><button class="alt" id="wipe" style="font-size:15px">Effacer l'historique</button></div></div>
 
 <script>
 {
@@ -176,6 +180,8 @@ const EN={
  "Commencer": "Start",
  "Entraîne la décision, pas les sensations. Ne remplace ni le terrain ni le moniteur.": "Trains the decision, not the feel. Replaces neither the field nor an instructor.",
  "Reprendre": "Resume",
+ "Recommencer la partie": "Restart the game",
+ "Effacer l'historique": "Clear history",
  "Terminer et voir le résultat": "Finish and see the result",
  "Rejouer": "Play again",
  "Changer les réglages": "Change settings",
@@ -206,7 +212,7 @@ const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',cfg.help&
 const qty=()=>({equilibre:'reps',tempo:'inf'})[cfg.ex]||'min'; // Équilibre : nombre de fois 10 s ; Réflexe : durée
 function form(){lang();for(const k of ['lang','ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];for(const k of ['help','vib'])$('o'+k).checked=!!cfg[k];$('app').classList.toggle('nohelp',!cfg.help);{const x=cfg.ex,e=x!='reflexe';$('min').value=cfg[qty()];$('lgm').hidden=$('tl').hidden=e;$('tu').hidden=!e;$('lgr').hidden=x!='equilibre';$('lgi').hidden=$('hb2').hidden=x!='tempo';$('hb1').hidden=x=='tempo'}$('holdf').hidden=cfg.pos!='face'||cfg.ex=='tempo';$('rule').textContent=rule();duo()}
 const setMin=m=>{cfg[qty()]=Math.min(60,Math.max(1,Math.round(+m)||1));form();save('aile-cfg',cfg)};
-$('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;if(e.target.id=='ovib')vib(250);form();save('aile-cfg',cfg)});
+$('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;form();save('aile-cfg',cfg);const v=e.target.id=='ovib'&&e.target.checked;$('vnote').hidden=!v;if(v){let ok;try{ok=navigator.vibrate(300)}catch{ok=false}$('vnote').textContent=ok===false?t('Le navigateur a refusé de vibrer. Essaie avec Chrome.','The browser refused to vibrate. Try Chrome.'):t('Le téléphone vient de vibrer. Rien senti ? Réglages Android > Sons et vibrations : active le retour tactile (vibration au toucher), puis coupe l\'économie d\'énergie et « Ne pas déranger ». Firefox ne vibre pas : prends Chrome.','The phone just vibrated. Felt nothing? Android Settings > Sound and vibration: turn on touch feedback, then turn off battery saver and Do Not Disturb. Firefox does not vibrate: use Chrome.')}});
 $('less').onclick=()=>setMin(+$('min').value-1);$('more').onclick=()=>setMin(+$('min').value+1);
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>setMin(b.dataset.m);
 
@@ -218,7 +224,7 @@ function start(){
  infl=.08;da=0;sparks=[];if(cfg.ex=='tempo')tempoInit();pads();snd.on();run=true;last=performance.now();
 }
 $('form').onsubmit=e=>{e.preventDefault();start()};
-$('again').onclick=start;$('change').onclick=()=>{$('end').hidden=true;form();$('setup').hidden=false};
+$('again').onclick=$('restart').onclick=start;$('wipe').onclick=()=>{if(confirm(t('Effacer toutes les parties enregistrées ?','Clear all saved games?'))){hist=[];save('aile-hist',hist);histTable()}};$('change').onclick=()=>{$('end').hidden=true;form();$('setup').hidden=false};
 const letgo=()=>{fing.clear();for(const k in down)down[k]=0;for(const m of ['ml','mr'])$(m).classList.remove('on');sync();for(const k in TP)tpSet(k,0)};
 function pause(){if(!run)return;run=false;letgo();snd.off();$('prule').textContent=rule();$('paused').hidden=false}
 $('pause').onclick=pause;$('resume').onclick=()=>{$('paused').hidden=true;document.activeElement?.blur();last=performance.now();snd.on();run=true};
@@ -362,17 +368,17 @@ function lines(){
  if(face)for(const s of [-1,1]){const p=[[SH[0]-s*15,SH[1]+8],[SH[0]-s*11+sq*25,SH[1]-32]];[[2,'#14141b',4],[1,'#3a3f4d',3.4],[0,s<0?'#ff5a36':'#d3122c',3.6]].forEach(([r,c,w])=>limb(c,w,...p,mail(s,r)))}
  else for(const s of [-1,1]){const b=[SH[0]+s*13,SH[1]+14];limb('#1a1a22',3.4,b,mail(s,2));limb('#1a1a22',3,b,mail(s,1));limb('#d3122c',3,b,mail(s,0))}
  const slack=s=>(1-infl)*40+(Math.sign(da)==s?fold*16:0),bt=r=>face?[.13,.4,.68][r]:1;
- for(const [r,c,w] of [[2,face?'#3f7f5c':'#d9efe0',.75],[1,face?'#2d6a86':'#bfe6cf',.8],[0,'#e8273f',.95]]){
+ for(const [r,c,w] of [[2,face?'#4a5876':'#e3ecf2',.6],[1,face?'#4a7396':'#cfe3ee',.65],[0,face?'#d8324a':'#e9566a',.75]]){
   const main=[],mid=[],top=[];
   for(const s of [-1,1])for(let m=0;m<3;m++){
    const T4=[0,1,2,3].map(i=>wp(s*(.05+(m*4+i+r*.3)*.078),bt(r),face?0:-r*1.5)),M=mail(s,r),n=node(M,avg(T4),.6),g=slack(s);main.push([M,n,g]);
    for(const h of [0,2]){const q=node(n,avg([T4[h],T4[h+1]]),.55);mid.push([n,q,g*.3]);top.push([q,T4[h]],[q,T4[h+1]])}}
-  stroke(c,w+.55,()=>main.forEach(l=>L(...l)));stroke(c,w+.15,()=>mid.forEach(l=>L(...l)));stroke(c,w*.75,()=>top.forEach(l=>L(...l)));
+  stroke(c,w+.45,()=>main.forEach(l=>L(...l)));X.globalAlpha=.75;stroke(c,w,()=>mid.forEach(l=>L(...l)));X.globalAlpha=.45;stroke(c,w*.7,()=>top.forEach(l=>L(...l)));X.globalAlpha=1;
  }
 }
 function brakes(hands){
  for(const h of [-1,1]){const w=side(h),c=h<0?'#ffe45c':'#ff4f8b',ring=mail(w,3.2),E=[.3,.46,.62,.78,.93].map(u=>wp(w*u,1)),n=node(ring,avg(E),.62),g=(1-bk[w])*7+(1-infl)*30;
-  stroke('#0b234866',3.8,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,2.4,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,1.1,()=>E.forEach(e=>L(n,e)));
+  stroke('#0b234866',3.8,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,2.2,()=>{L(hands[h],ring);L(ring,n,g)});X.globalAlpha=.6;stroke(c,.9,()=>E.forEach(e=>L(n,e)));X.globalAlpha=1;
   X.beginPath();X.arc(ring[0],ring[1],2.6,0,7);X.fillStyle='#dfe6ee';X.fill()}
 }
 function canopy(){
@@ -421,9 +427,18 @@ function pilot(f){
  else{shape('#ff7a1a','M-3.500-14.300Q0-15 3.500-14.300L2.500 6Q0 7-2.500 6Z');line('#c3cedd',1.2,'M-8-10.500Q-10.500-2-9 7M8-10.500Q10.500-2 9 7');line('#2a3345',2.4,'M-10.500 11Q0 15.500 10.500 11')}
  X.restore();
 }
+// main gantée : la poignée de frein garde la couleur du bouton, le poing est dessiné dedans ; s = côté du pouce
+function glove(x,y,c,s,k=1){
+ X.save();X.translate(x,y);X.scale(k,k);
+ X.beginPath();X.arc(0,0,8,0,7);X.lineWidth=6;X.strokeStyle='#0b2348';X.stroke();X.lineWidth=4;X.strokeStyle=c;X.stroke();
+ X.beginPath();X.ellipse(0,.4,5.4,4.8,0,0,7);X.fillStyle='#252c3c';X.fill();
+ X.beginPath();X.ellipse(-s*3.6,2.2,2.5,1.9,-s*.5,0,7);X.fillStyle='#39425a';X.fill();
+ stroke('#6b7690',.9,()=>{for(const i of [-2.4,0,2.4]){X.moveTo(i,-3.2);X.lineTo(i,-.6)}});
+ limb('#e9eef5',2.2,[-3.6,5.2],[3.6,5.2]);
+ X.restore()}
 function arms(hands){for(const s of [-1,1]){const h=hands[s],k=bk['h'+s]||0,e=face?[200+s*37,mix(352,358,k)]:[200+s*36,mix(337,352,k)],w=[mix(e[0],h[0],.82),mix(e[1],h[1],.82)],c=s<0?'#326ab8':'#1f4a8a';
   limb(s<0?'#2c5fa9':'#1b417b',11,[200+s*18,342],e);limb(c,9.5,e,w);limb('#12305f',9.5,w,[mix(e[0],h[0],.86),mix(e[1],h[1],.86)]);
-  limb('#11141c',2.4,[h[0]-7,h[1]+4],[h[0]+7,h[1]+4]);X.beginPath();X.arc(h[0],h[1],6.6,0,7);X.fillStyle=s<0?'#ffe45c':'#ff4f8b';X.fill();X.lineWidth=1.8;X.strokeStyle='#0b2348';X.stroke()}}
+  glove(h[0],h[1],s<0?'#ffe45c':'#ff4f8b',s)}}
 function flag(g){ // manche à air
  const x=fx,y=300,w=clamp(.35+Math.abs(g)*.65,0,1),dir=g<0?-1:1;limb('#e8edf3',2.6,[x,374],[x,y]);let a=[x,y+1],r=6;
  for(let i=0;i<5;i++){const an=(1-w)*1.25+Math.sin(T*7-i*.9)*.12,b=[a[0]+dir*Math.cos(an)*8.5,a[1]+Math.sin(an)*8.5],r2=r-.8,nx=-Math.sin(an)*dir,ny=Math.cos(an);poly(i%2?'#fff':'#f4511e',[a[0]-nx*r,a[1]-ny*r],[b[0]-nx*r2,b[1]-ny*r2],[b[0]+nx*r2,b[1]+ny*r2],[a[0]+nx*r,a[1]+ny*r]);a=b;r=r2}
@@ -587,7 +602,7 @@ function drawTempo(d){
  poly('#363e4e',Tp(-4,34),Tp(-15,30),Tp(-20,10),Tp(-17,-8),Tp(-5,-12),Tp(-1,2));limb('#ff7a1a',3,Tp(-13,27),Tp(-17,7));limb('#1c2433',3,Tp(-4,34),Tp(4,24));
  limb('#c08560',7,Tp(3,43),Tp(4,50));
  const hd=Tp(5,60);X.beginPath();X.ellipse(hd[0],hd[1],11.5,12.5,0,0,7);X.fillStyle='#eef2f7';X.fill();limb('#c08560',6,Tp(12.5,55),Tp(13.5,59));limb('#ff7a1a',2.6,Tp(-4,67),Tp(10,70));limb('#2a3345',2,Tp(-3,50),Tp(9,49));
- arm('#2c5fa9','#326ab8',0);X.beginPath();X.arc(hand[0],hand[1],5.6,0,7);X.fillStyle='#ffe45c';X.fill();X.lineWidth=1.6;X.strokeStyle='#0b2348';X.stroke();
+ arm('#2c5fa9','#326ab8',0);glove(hand[0],hand[1],'#ffe45c',dir,.85);
  // jauge : ce que les mains sentiraient dans les freins
  X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);
  if(cfg.help&&(ph=='rise'||ph=='hold')){const lv=clamp(Math.round(G.press*2.5),0,5);X.font='700 13px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif';X.textAlign='center';X.fillStyle='#fff';
