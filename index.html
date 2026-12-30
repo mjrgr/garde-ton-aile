@@ -32,6 +32,7 @@ button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:m
 #pad small{display:block;font-weight:500;font-size:14px}
 #pad .on{transform:translateY(4px);box-shadow:0 1px 0 #0b234855}
 #pad .hint{outline:5px solid #fff;outline-offset:-1px}
+#pad #ml,#pad #mr{background:#fff}#pad.duo{gap:8px 28px}#pad.duo button{height:clamp(50px,8.6vh,70px);font-size:18px}
 #bl{background:var(--sun)}#br{background:var(--pink)}#fl,#fr{background:var(--ink);color:#fff}
 .sheet{position:fixed;inset:0;overflow:auto;background:#0b234866;display:grid;align-items:end;justify-items:center}
 .card{background:#fff;width:100%;max-width:620px;border-radius:20px 20px 0 0;padding:20px 18px 24px}
@@ -51,7 +52,7 @@ fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;padding:0 0 4
 .nums div:first-child{color:#a80f2c}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,th{text-align:left;padding:5px 6px 5px 0;border-top:1px solid #c9d5e6}th{border:0}
 .note{font-size:14px;margin:10px 0 0}
-@media(max-height:520px){#pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#fl{order:2}#fr{order:3}#br{order:4}#pad button{height:54px}}
+@media(max-height:520px){#pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#pad.duo{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#ml{order:1}#fl{order:2}#fr{order:3}#mr{order:4}#br{order:5}#pad button,#pad.duo button{height:54px;font-size:15px}}
 </style></head><body>
 <div id="app">
  <div id="hud"><div><b id="time">2:00</b><span>restant</span></div><div><b id="ok">–</b><span>juste</span></div><div><b id="bad">0</b><span>mauvais frein</span></div><button id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="w" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q23 12 19 17.500"/><path class="x" d="M17 9.500L22 14.500M22 9.500L17 14.500"/></svg></button><button id="pause">Pause</button></div>
@@ -73,6 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
  </div>
  <div id="pad">
   <button id="bl">Frein main gauche<small>touche Q</small></button><button id="br">Frein main droite<small>touche M</small></button>
+  <button id="ml" hidden>Pied + frein gauche</button><button id="mr" hidden>Pied + frein droite</button>
   <button id="fl">Pas à gauche<small>touche S ou ←</small></button><button id="fr">Pas à droite<small>touche L ou →</small></button>
  </div>
 </div>
@@ -99,17 +101,18 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const buzz=()=>{try{navigator.vibrate?.(90)}catch{}};
 let cfg={ex:'reflexe',pos:'dos',hold:'vol',lvl:'0',min:2,...load('aile-cfg',{})},hist=load('aile-hist',[]);
 const held={b:0,f:0},down={bl:0,br:0,fl:0,fr:0};
+const duo=()=>{for(const m of ['ml','mr'])$(m).hidden=!crossed();$('pad').classList.toggle('duo',crossed())};
 let G=null,run=false,last=0,da=0,px=0,walk=0,infl=1,T=0,sparks=[];
 const crossed=()=>cfg.pos=='face'&&cfg.hold=='vol';
 const side=h=>crossed()?-h:h;            // côté de l'aile (à l'écran) freiné par la main h
 const goodHand=s=>crossed()?s:-s;        // bonne main si l'aile tombe du côté s
 const nom=s=>s<0?'gauche':'droite',vers=s=>'à '+nom(s);
-const rule=()=>cfg.pos=='dos'?'Dos voile : pieds du côté où elle part, puis main opposée.':crossed()?'Face voile, freins croisés : pieds du côté où elle part, puis la main de ce même côté. Elle freine le côté haut.':'Face voile : pieds du côté où elle part, puis la main opposée, qui freine le côté haut.';
+const rule=()=>cfg.pos=='dos'?'Dos voile : pieds du côté où elle part, puis main opposée.':crossed()?'Face voile, freins croisés : pied et main du même côté, celui où elle part. Cette main freine le côté haut.':'Face voile : pieds du côté où elle part, puis la main opposée, qui freine le côté haut.';
 const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c;if(c)again($('msg'),'pop')};
 const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',ids.includes(k))};
 
-function form(){for(const k of ['ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];$('min').value=cfg.min;$('holdf').hidden=cfg.pos!='face';$('rule').textContent=rule()}
+function form(){for(const k of ['ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];$('min').value=cfg.min;$('holdf').hidden=cfg.pos!='face';$('rule').textContent=rule();duo()}
 const setMin=m=>{cfg.min=Math.min(60,Math.max(1,Math.round(+m)||1));form();save('aile-cfg',cfg)};
 $('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.value;form();save('aile-cfg',cfg)});
 $('less').onclick=()=>setMin(+$('min').value-1);$('more').onclick=()=>setMin(+$('min').value+1);
@@ -124,7 +127,7 @@ function start(){
 }
 $('form').onsubmit=e=>{e.preventDefault();start()};
 $('again').onclick=start;$('change').onclick=()=>{$('end').hidden=true;form();$('setup').hidden=false};
-const letgo=()=>{for(const k in down)down[k]=0;sync()};
+const letgo=()=>{fing.clear();for(const k in down)down[k]=0;for(const m of ['ml','mr'])$(m).classList.remove('on');sync()};
 function pause(){if(!run)return;run=false;letgo();snd.off();$('prule').textContent=rule();$('paused').hidden=false}
 $('pause').onclick=pause;$('resume').onclick=()=>{$('paused').hidden=true;document.activeElement?.blur();last=performance.now();snd.on();run=true};
 $('snd').onclick=()=>{cfg.mute=!cfg.mute;save('aile-cfg',cfg);$('snd').setAttribute('aria-pressed',!cfg.mute);cfg.mute?snd.off():run&&snd.on();$('snd').blur()};
@@ -135,7 +138,14 @@ document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 const sync=()=>{held.b=down.br-down.bl;held.f=down.fr-down.fl;for(const k in down)$(k).classList.toggle('on',!!down[k])};
 function press(k){if(!run||down[k])return;down[k]=1;sync();const s=k[1]=='l'?-1:1;k[0]=='f'?snd.step(s,.5):snd.brake(s);(cfg.ex=='reflexe'?reflex:balance)(k[0],s)}
 function release(k){if(down[k]){down[k]=0;sync()}}
-for(const k in down){const b=$(k);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}press(k)});for(const x of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(x,()=>release(k));b.addEventListener('contextmenu',e=>e.preventDefault())}
+// Tactile : un doigt peut glisser d'un bouton à l'autre, ou en tenir deux à la jonction
+const pad=$('pad'),fing=new Map(),ZONE={fl:['fl'],bl:['bl'],fr:['fr'],br:['br'],ml:['fl','bl'],mr:['fr','br']};
+const under=e=>{const o=new Set();for(const k in ZONE){const r=$(k).getBoundingClientRect();if(r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12)ZONE[k].forEach(x=>o.add(x))}return o};
+const touch=(id,set)=>{const all=()=>new Set([...fing.values()].flatMap(x=>[...x])),was=all();set?fing.set(id,set):fing.delete(id);const now=all();for(const k of ['fl','fr','bl','br']){if(now.has(k)&&!was.has(k))press(k);if(!now.has(k)&&was.has(k))release(k)}for(const [m,a,b] of [['ml','fl','bl'],['mr','fr','br']])$(m).classList.toggle('on',!!(down[a]&&down[b]))};
+pad.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}touch(e.pointerId,under(e))});
+pad.addEventListener('pointermove',e=>{if(fing.has(e.pointerId))touch(e.pointerId,under(e))});
+for(const x of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(x,e=>fing.has(e.pointerId)&&touch(e.pointerId));
+pad.addEventListener('contextmenu',e=>e.preventDefault());
 const keys={q:'bl',m:'br',s:'fl',l:'fr',arrowleft:'fl',arrowright:'fr'};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toLowerCase();if(c=='escape')return pause();const k=keys[c];if(k&&run){e.preventDefault();if(!e.repeat)press(k)}});
 addEventListener('keyup',e=>{const k=keys[e.key.toLowerCase()];if(k)release(k)});
@@ -148,14 +158,15 @@ const fall=s=>{G.falls++;G.run=0;G.drop=.9;G.ds=s;G.phase='wait';G.wait=2.4;buzz
 function wrong(t){G.err=1;G.run=0;G.tt+=.35;say(t,'bad');oops();G.stage?hint(goodHand(G.s)<0?'bl':'br'):hint(G.s<0?'fl':'fr')}
 function reflex(kind,s){
  if(G.phase!='fall')return;
- if(kind=='f'){if(s!=G.s){G.step++;return wrong('Elle part '+vers(G.s)+' : tes pieds aussi.')}if(!G.stage){G.stage=1;hint();say('Dessous. Maintenant, freine le côté haut.')}return}
+ if(kind=='f'){if(s!=G.s){G.step++;return wrong('Elle part '+vers(G.s)+' : tes pieds aussi.')}if(!G.stage){G.stage=1;hint();if(G.pend>0){G.pend=0;return reflex('b',goodHand(G.s))}say('Dessous. Maintenant, freine le côté haut.')}return}
  if(s!=goodHand(G.s)){G.wrong++;return wrong('Mauvais frein : tu l\'aides à tomber '+vers(G.s)+'.')}
- if(!G.stage){G.early++;return wrong('Bonne main, mais les pieds d\'abord.')}
+ if(!G.stage){G.pend=.3;return}G.pend=0; // 0,3 s de tolérance entre la main et le pied
  G.n++;if(!G.err){G.ok++;G.run++;G.rt.push(G.real);burst(G.run)}snd.good(G.err?0:G.run);
  hint();say(G.err?'Elle revient. Recommence sans erreur.':G.run>2?`Juste ! Série de ${G.run}.`:'Juste. Relâche.','good');G.phase='wait';G.wait=.9+Math.random()*.9;
 }
 function tickReflex(d){
- if(G.phase=='wait'){G.a=0;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.stage=0;G.err=0;hint();say('Elle part !');snd.gust(G.s)}return}
+ if(G.phase=='wait'){G.a=0;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.stage=0;G.err=0;G.pend=0;hint();say('Elle part !');snd.gust(G.s)}return}
+ if(G.pend>0&&(G.pend-=d)<=0){G.early++;wrong('Bonne main, mais bouge aussi tes pieds.')}
  G.tt+=d;G.real+=d;const r=G.tt/LIM[cfg.lvl];G.a=G.s*(16+44*Math.min(1,r)**1.5)*(G.stage?.6:1);
  if(r>=1){G.n++;hint();say('Trop tard, l\'aile est au sol. On la remonte.','bad');fall(G.s)}
 }
@@ -315,7 +326,7 @@ function finish(){
  run=false;letgo();hint();snd.end();const R=cfg.ex=='reflexe',fr=x=>x.toFixed(1).replace('.',',')+' s',avg=G.rt.length?fr(G.rt.reduce((a,b)=>a+b,0)/G.rt.length):'–',D=new Date();
  $('et').textContent=G.wrong?`${G.wrong} mauvais frein${G.wrong>1?'s':''}`:G.n?'Aucun mauvais frein':'Partie terminée';
  $('nums').innerHTML=[[G.wrong,'freins du mauvais côté'],[pct(),R?'ailes ramenées sans erreur':'de freins du bon côté'],R?[avg,'pour les deux gestes, sans erreur']:[fr(G.best),'plus long moment au-dessus'],[G.falls,'ailes tombées']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
- $('tip').textContent=G.wrong?rule():R&&G.early>1?`Tu as freiné ${G.early} fois avant de bouger : les pieds d'abord.`:R&&G.step>1?`Tes pieds sont partis ${G.step} fois du mauvais côté.`:!R&&G.maxrow>=3?'Objectif atteint : 3 fois 10 secondes sans tomber. Monte le vent.':G.falls>2?'Bouge plus tôt, dès que l\'aile commence à pencher.':G.n?'Bonne partie. Allonge la durée ou monte le vent.':'';
+ $('tip').textContent=G.wrong?rule():R&&G.early>1?`Tu as freiné ${G.early} fois sans bouger tes pieds.`:R&&G.step>1?`Tes pieds sont partis ${G.step} fois du mauvais côté.`:!R&&G.maxrow>=3?'Objectif atteint : 3 fois 10 secondes sans tomber. Monte le vent.':G.falls>2?'Bouge plus tôt, dès que l\'aile commence à pencher.':G.n?'Bonne partie. Allonge la durée ou monte le vent.':'';
  if(G.n){hist.unshift({d:D.getTime(),ex:cfg.ex,pos:cfg.pos,ok:pct(),w:G.wrong,m:Math.max(.1,G.t/60)});hist=hist.slice(0,60);save('aile-hist',hist)}
  const day=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
  $('hist').innerHTML=hist.length?'<table><tr><th>Date<th>Exercice<th>Juste<th>Mauvais freins par min</tr>'+hist.slice(0,8).map(h=>`<tr><td>${day(+h.d)}<td>${h.ex=='reflexe'?'Réflexe':'Équilibre'}, ${h.pos=='dos'?'dos':'face'}<td>${parseInt(h.ok)||0} %<td>${(+h.w/+h.m).toFixed(1).replace('.',',')}</tr>`).join('')+'</table>':'<p>Aucune partie enregistrée.</p>';

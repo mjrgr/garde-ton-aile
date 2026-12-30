@@ -17,6 +17,7 @@ Une seule page, `index.html`, sans installation ni serveur. L'ouvrir dans un nav
 |---|---|---|
 | Frein main gauche / droite | boutons jaune / rose | Q / M |
 | Pas à gauche / droite | boutons bleus | S / L ou flèches |
+| Pied et frein du même côté | bouton blanc (face voile, freins croisés), ou glisser le pouce | deux touches voisines |
 | Pause | bouton Pause | Échap |
 | Son | bouton haut-parleur | |
 
