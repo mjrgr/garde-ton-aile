@@ -2,6 +2,12 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (7)
+
+- Pilote redessiné : bras et jambes galbés, épaules plus larges, casque plus petit, bottes plus grosses, sangles de cuisse, poings gantés fermés sur une poignée de frein de la couleur du bouton.
+- Suspentes plus réalistes : bas gainé et sombre (A rouge, B bleu nuit, C vert), haut fin et clair.
+- Option « Vibration » toujours visible : sur un navigateur qui ne sait pas faire vibrer le téléphone (Firefox, iPhone), elle se décoche et dit d'ouvrir le jeu dans Chrome. Avant, elle était simplement cachée.
+
 ## 30/12/2026, soir (6)
 
 - Suspentes plus fines et plus discrètes en montant vers l'aile.

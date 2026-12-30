@@ -212,7 +212,7 @@ const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',cfg.help&
 const qty=()=>({equilibre:'reps',tempo:'inf'})[cfg.ex]||'min'; // Équilibre : nombre de fois 10 s ; Réflexe : durée
 function form(){lang();for(const k of ['lang','ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];for(const k of ['help','vib'])$('o'+k).checked=!!cfg[k];$('app').classList.toggle('nohelp',!cfg.help);{const x=cfg.ex,e=x!='reflexe';$('min').value=cfg[qty()];$('lgm').hidden=$('tl').hidden=e;$('tu').hidden=!e;$('lgr').hidden=x!='equilibre';$('lgi').hidden=$('hb2').hidden=x!='tempo';$('hb1').hidden=x=='tempo'}$('holdf').hidden=cfg.pos!='face'||cfg.ex=='tempo';$('rule').textContent=rule();duo()}
 const setMin=m=>{cfg[qty()]=Math.min(60,Math.max(1,Math.round(+m)||1));form();save('aile-cfg',cfg)};
-$('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;form();save('aile-cfg',cfg);const v=e.target.id=='ovib'&&e.target.checked;$('vnote').hidden=!v;if(v){let ok;try{ok=navigator.vibrate(300)}catch{ok=false}$('vnote').textContent=ok===false?t('Le navigateur a refusé de vibrer. Essaie avec Chrome.','The browser refused to vibrate. Try Chrome.'):t('Le téléphone vient de vibrer. Rien senti ? Réglages Android > Sons et vibrations : active le retour tactile (vibration au toucher), puis coupe l\'économie d\'énergie et « Ne pas déranger ». Firefox ne vibre pas : prends Chrome.','The phone just vibrated. Felt nothing? Android Settings > Sound and vibration: turn on touch feedback, then turn off battery saver and Do Not Disturb. Firefox does not vibrate: use Chrome.')}});
+$('form').addEventListener('change',e=>{if(e.target.id=='min')return setMin(e.target.value);cfg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;form();save('aile-cfg',cfg);const v=e.target.id=='ovib'&&e.target.checked;$('vnote').hidden=!v;if(v){let ok;try{ok=navigator.vibrate(300)}catch{ok=false}if(ok===false){cfg.vib=false;save('aile-cfg',cfg);form()}$('vnote').textContent=ok===false?t('Ce navigateur ne peut pas faire vibrer le téléphone (c\'est le cas de Firefox et de l\'iPhone). Sur Android, ouvre le jeu dans Chrome.','This browser cannot make the phone vibrate (Firefox and iPhone cannot). On Android, open the game in Chrome.'):t('Le téléphone vient de vibrer. Rien senti ? Réglages Android > Sons et vibrations : active le retour tactile (vibration au toucher), puis coupe l\'économie d\'énergie et « Ne pas déranger ». Firefox ne vibre pas : prends Chrome.','The phone just vibrated. Felt nothing? Android Settings > Sound and vibration: turn on touch feedback, then turn off battery saver and Do Not Disturb. Firefox does not vibrate: use Chrome.')}});
 $('less').onclick=()=>setMin(+$('min').value-1);$('more').onclick=()=>setMin(+$('min').value+1);
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>setMin(b.dataset.m);
 
@@ -368,12 +368,12 @@ function lines(){
  if(face)for(const s of [-1,1]){const p=[[SH[0]-s*15,SH[1]+8],[SH[0]-s*11+sq*25,SH[1]-32]];[[2,'#14141b',4],[1,'#3a3f4d',3.4],[0,s<0?'#ff5a36':'#d3122c',3.6]].forEach(([r,c,w])=>limb(c,w,...p,mail(s,r)))}
  else for(const s of [-1,1]){const b=[SH[0]+s*13,SH[1]+14];limb('#1a1a22',3.4,b,mail(s,2));limb('#1a1a22',3,b,mail(s,1));limb('#d3122c',3,b,mail(s,0))}
  const slack=s=>(1-infl)*40+(Math.sign(da)==s?fold*16:0),bt=r=>face?[.13,.4,.68][r]:1;
- for(const [r,c,w] of [[2,face?'#4a5876':'#e3ecf2',.6],[1,face?'#4a7396':'#cfe3ee',.65],[0,face?'#d8324a':'#e9566a',.75]]){
+ const U=face?'#4b5368':'#f1e9d4';for(const [r,c,w] of [[2,'#1f5a40',.6],[1,'#1f2c4a',.6],[0,'#d8324a',.7]]){
   const main=[],mid=[],top=[];
   for(const s of [-1,1])for(let m=0;m<3;m++){
    const T4=[0,1,2,3].map(i=>wp(s*(.05+(m*4+i+r*.3)*.078),bt(r),face?0:-r*1.5)),M=mail(s,r),n=node(M,avg(T4),.6),g=slack(s);main.push([M,n,g]);
    for(const h of [0,2]){const q=node(n,avg([T4[h],T4[h+1]]),.55);mid.push([n,q,g*.3]);top.push([q,T4[h]],[q,T4[h+1]])}}
-  stroke(c,w+.45,()=>main.forEach(l=>L(...l)));X.globalAlpha=.75;stroke(c,w,()=>mid.forEach(l=>L(...l)));X.globalAlpha=.45;stroke(c,w*.7,()=>top.forEach(l=>L(...l)));X.globalAlpha=1;
+  stroke(c,w+.4,()=>main.forEach(l=>L(...l)));X.globalAlpha=.9;stroke(U,.65,()=>mid.forEach(l=>L(...l)));X.globalAlpha=.75;stroke(U,.42,()=>top.forEach(l=>L(...l)));X.globalAlpha=1;
  }
 }
 function brakes(hands){
@@ -403,16 +403,17 @@ function canopy(){
 }
 const lg=(x0,y0,x1,y1,...c)=>{const g=X.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g};
 const shape=(c,d)=>{X.fillStyle=c;X.fill(new Path2D(d))},line=(c,w,d)=>{X.strokeStyle=c;X.lineWidth=w;X.lineCap=X.lineJoin='round';X.stroke(new Path2D(d))};
+const taper=(c,a,b,wa,wb)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l/2,ny=dx/l/2;X.fillStyle=c;X.beginPath();X.moveTo(a[0]+nx*wa,a[1]+ny*wa);X.lineTo(b[0]+nx*wb,b[1]+ny*wb);X.lineTo(b[0]-nx*wb,b[1]-ny*wb);X.lineTo(a[0]-nx*wa,a[1]-ny*wa);X.closePath();X.fill();X.beginPath();X.arc(a[0],a[1],wa/2,0,7);X.arc(b[0],b[1],wb/2,0,7);X.fill()};
 function pilot(f){
- const st=Math.sin(walk),co=Math.cos(walk),lx=f*7,B=444,hy=face?380:377,w0=face?14:9;
+ const st=Math.sin(walk),co=Math.cos(walk),lx=f*7,B=444,hy=face?380:377,w0=face?15:11;
  X.fillStyle='rgba(90,62,6,.42)';X.beginPath();X.ellipse(200,B+4,face?46:40,7,0,0,7);X.fill();
  for(const s of [-1,1]){const lift=Math.max(0,s*st)*(face?6:10),sp=s*(w0+Math.abs(f)*5*(s*f>0?1.3:.2))+lx*(s*f>0?1:.3),h=[200+s*8,hy],k=[200+s*(face?15:9.5)+lx*.4,(face?411:409)-lift*.6],ft=[200+sp,B-4-lift],c=s<0?'#3a4660':'#2a3449';
-  limb(c,11.5,h,k);limb(c,9.2,k,ft);limb(s<0?'#53628266':'#46546f66',3.5,[h[0]+2,h[1]+6],[k[0]+2,k[1]],[ft[0]+2,ft[1]-6]);limb('#1c2433',1.3,[k[0]-4,k[1]+3],[k[0]+4,k[1]+2]);
-  X.save();X.translate(ft[0],ft[1]);shape('#6b4a2b',`M-6-6H6L${s>0?9:7} 5Q0 8 ${s>0?-7:-9} 5Z`);shape('#1d130b','M-9 4.500Q0 8 9 4.500V8Q0 11-9 8Z');line('#a98455',1.4,'M-5.500-5H5.500');line('#3f2a17',1.2,'M0-3V4');X.restore()}
+  taper(c,h,k,15.5,12);taper(c,k,[ft[0],ft[1]-4],12,9);limb(s<0?'#53628255':'#46546f55',2.6,[h[0]+2.5,h[1]+6],[k[0]+2,k[1]],[ft[0]+1.5,ft[1]-8]);limb('#1c2433',1.2,[k[0]-4,k[1]+2],[k[0]+4,k[1]+1.5]);{const q=node(h,k,.34);limb('#11141c',2.6,[q[0]-6.5,q[1]-.5],[q[0]+6.5,q[1]+.5])}
+  X.save();X.translate(ft[0],ft[1]);X.scale(1.18,1.18);shape('#6b4a2b',`M-6-6H6L${s>0?9:7} 5Q0 8 ${s>0?-7:-9} 5Z`);shape('#1d130b','M-9 4.500Q0 8 9 4.500V8Q0 11-9 8Z');line('#a98455',1.4,'M-5.500-5H5.500');line('#3f2a17',1.2,'M0-3V4');X.restore()}
  X.save();X.translate(200,390);X.rotate((f*7+da*.05)*RAD);X.translate(-200,-390+Math.abs(co)*1.5+(face?4:0));
  // cou, veste
  limb('#c08560',8,[200,334],[200,326]);
- shape(lg(176,0,224,0,'#3a74c4','#2a5ba3','#1b3f78'),'M190 330Q200 335 210 330L220 336Q226 341 224 352L219 380H181L176 352Q174 341 180 336Z');
+ shape(lg(176,0,224,0,'#3a74c4','#2a5ba3','#1b3f78'),'M190 330Q200 335 210 330L222 333Q231 337 230 348L226 362L219 380H181L174 362L170 348Q169 337 178 333Z');
  line('#17386b',1.6,'M190 331Q200 337 210 331');
  // sellette : assise, protection dorsale, sangles, poche
  shape(lg(174,0,228,0,'#333a48','#262b37','#171b24'),'M178 365Q200 358 222 365L224 379Q223 390 211 392H189Q177 390 176 379Z');
@@ -421,7 +422,7 @@ function pilot(f){
  line('#141821',1.3,'M190 363Q200 368 210 363');line('#c6f04a',1.5,'M193 348H207M193 352H207');line('#8893a8',1,'M205 363L208 367');
  line('#11141c',3.4,'M188 341L186 334M212 341L214 334');line('#aab4c6',2.6,'M179 369L177 375M221 369L223 375');
  // casque : penché en arrière quand le pilote regarde son aile
- X.translate(200,face?318:316);if(!face)X.rotate(da*.08*RAD);else{X.rotate(da*.3*RAD);X.scale(1.04,.94)}
+ X.translate(200,face?318:316);if(!face)X.rotate(da*.08*RAD);else{X.rotate(da*.3*RAD);X.scale(1.04,.94)}X.scale(.9,.9);
  shape(lg(-14,-10,14,8,'#ffffff','#e9eef5','#aebccd'),'M-14 1C-14-20 14-20 14 1Q14 11 8 14Q0 16-8 14Q-14 11-14 1Z');
  if(face){shape('#1c2536','M-10-13.500Q0-20 10-13.500Q0-10-10-13.500Z');line('#ff7a1a',2.4,'M-12.500-5Q0-1.500 12.500-5');line('#c3cedd',1.2,'M-7 0Q-8 6-6 11M7 0Q8 6 6 11');line('#2a3345',2.2,'M-9 12Q0 15.500 9 12')}
  else{shape('#ff7a1a','M-3.500-14.300Q0-15 3.500-14.300L2.500 6Q0 7-2.500 6Z');line('#c3cedd',1.2,'M-8-10.500Q-10.500-2-9 7M8-10.500Q10.500-2 9 7');line('#2a3345',2.4,'M-10.500 11Q0 15.500 10.500 11')}
@@ -430,14 +431,14 @@ function pilot(f){
 // main gantée : la poignée de frein garde la couleur du bouton, le poing est dessiné dedans ; s = côté du pouce
 function glove(x,y,c,s,k=1){
  X.save();X.translate(x,y);X.scale(k,k);
- X.beginPath();X.arc(0,0,8,0,7);X.lineWidth=6;X.strokeStyle='#0b2348';X.stroke();X.lineWidth=4;X.strokeStyle=c;X.stroke();
- X.beginPath();X.ellipse(0,.4,5.4,4.8,0,0,7);X.fillStyle='#252c3c';X.fill();
- X.beginPath();X.ellipse(-s*3.6,2.2,2.5,1.9,-s*.5,0,7);X.fillStyle='#39425a';X.fill();
- stroke('#6b7690',.9,()=>{for(const i of [-2.4,0,2.4]){X.moveTo(i,-3.2);X.lineTo(i,-.6)}});
- limb('#e9eef5',2.2,[-3.6,5.2],[3.6,5.2]);
+ limb('#0b2348',7,[-8.5,.5],[8.5,.5]);limb(c,4.6,[-8.5,.5],[8.5,.5]);
+ X.beginPath();X.ellipse(0,0,5.8,5.4,0,0,7);X.fillStyle='#262d3d';X.fill();
+ X.beginPath();X.ellipse(-s*4.2,2.6,2.7,2.1,-s*.5,0,7);X.fillStyle='#39425a';X.fill();
+ stroke('#6b7690',.9,()=>{for(const i of [-2.6,0,2.6]){X.moveTo(i,-3.8);X.lineTo(i,-1)}});
+ limb('#0b2348',4.6,[-3.8,6.6],[3.8,6.6]);limb(c,3,[-3.8,6.6],[3.8,6.6]);
  X.restore()}
 function arms(hands){for(const s of [-1,1]){const h=hands[s],k=bk['h'+s]||0,e=face?[200+s*37,mix(352,358,k)]:[200+s*36,mix(337,352,k)],w=[mix(e[0],h[0],.82),mix(e[1],h[1],.82)],c=s<0?'#326ab8':'#1f4a8a';
-  limb(s<0?'#2c5fa9':'#1b417b',11,[200+s*18,342],e);limb(c,9.5,e,w);limb('#12305f',9.5,w,[mix(e[0],h[0],.86),mix(e[1],h[1],.86)]);
+  taper(s<0?'#2c5fa9':'#1b417b',[200+s*22,342],e,12.5,9.6);taper(c,e,w,9.6,7);limb('#12305f',7,w,[mix(e[0],h[0],.87),mix(e[1],h[1],.87)]);limb('#0b234840',1.2,[e[0]-3,e[1]+2],[e[0]+3,e[1]+1]);
   glove(h[0],h[1],s<0?'#ffe45c':'#ff4f8b',s)}}
 function flag(g){ // manche à air
  const x=fx,y=300,w=clamp(.35+Math.abs(g)*.65,0,1),dir=g<0?-1:1;limb('#e8edf3',2.6,[x,374],[x,y]);let a=[x,y+1],r=6;
@@ -594,8 +595,8 @@ function drawTempo(d){
  X.fillStyle='rgba(90,62,6,.42)';X.beginPath();X.ellipse(x0,447,30-fly*14,6,0,0,7);X.fill();
  // bras : mains hautes, qui descendent au frein
  const low=ph=='sol'||ph=='ready'||ph=='rise'&&G.th<-40,up=face?[15,58]:low?[-12,52]:[-1,66],dn=face?[11,30]:[5,32],hl=[mix(up[0],dn[0],G.bk),mix(up[1],dn[1],G.bk)],hand=Tp(hl[0],hl[1]),so=Tp(2,38),el=Tp((2+hl[0])/2+(face?2:7),(38+hl[1])/2-7);
- const arm=(c1,c2,o)=>{limb(c1,9,[so[0]+o,so[1]],[el[0]+o,el[1]]);limb(c2,8,[el[0]+o,el[1]],[hand[0]+o,hand[1]])};
- const leg=(i,c)=>{const p=walk+i*Math.PI,st=mv?Math.sin(p):.4*(i?-1:1),ft=[x0+11*st+G.ln*3,GY-3-(mv?Math.max(0,Math.cos(p))*5:0)],kn=[(x0+ft[0])/2+dir*5,(HY+ft[1])/2-1];limb(c,11,[x0,HY],kn);limb(c,9,kn,ft);limb('#6b4a2b',8,[ft[0]-dir*2,ft[1]],[ft[0]+dir*7,ft[1]]);limb('#1d130b',2.5,[ft[0]-dir*5,ft[1]+4.5],[ft[0]+dir*10,ft[1]+4.5])};
+ const arm=(c1,c2,o)=>{taper(c1,[so[0]+o,so[1]],[el[0]+o,el[1]],10,8);taper(c2,[el[0]+o,el[1]],[hand[0]+o,hand[1]],8,6.2)};
+ const leg=(i,c)=>{const p=walk+i*Math.PI,st=mv?Math.sin(p):.4*(i?-1:1),ft=[x0+11*st+G.ln*3,GY-3-(mv?Math.max(0,Math.cos(p))*5:0)],kn=[(x0+ft[0])/2+dir*5,(HY+ft[1])/2-1];taper(c,[x0,HY],kn,12.5,9.5);taper(c,kn,[ft[0],ft[1]-2],9.5,7);limb('#6b4a2b',8,[ft[0]-dir*2,ft[1]],[ft[0]+dir*7,ft[1]]);limb('#1d130b',2.5,[ft[0]-dir*5,ft[1]+4.5],[ft[0]+dir*10,ft[1]+4.5])};
  wingSide(Tp(4,24),G.th,G.inf,G.bk,end?G.def:'',ph=='lost'&&G.ld>0,hand);
  arm('#1b417b','#173a70',-dir*3);leg(1,'#2a3449');leg(0,'#3a4660');
  limb('#2a5ba3',17,Tp(0,3),Tp(2,40));
@@ -629,7 +630,7 @@ function finish(){
 }
 // hors connexion : la page et ses icônes sont gardées par sw.js
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(!navigator.vibrate)$('lvib').hidden=true;
+if(!navigator.vibrate)cfg.vib=false;
 form();say('');requestAnimationFrame(frame);
 }
 </script></body></html>
