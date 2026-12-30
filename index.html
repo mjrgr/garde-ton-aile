@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Garde ton aile</title>
-<meta name="claude:search" content="Jeu d'entraînement au gonflage en parapente. On garde une aile au-dessus de la tête avec quatre boutons, deux pour les pieds et deux pour les freins, en dos voile ou en face voile, avec une durée au choix. Une aile orange et blanche sur un ciel bleu et une herbe sèche. Simulateur de gonflage, jeu de réflexes, ground handling trainer.">
+<meta name="claude:search" content="Jeu d'entraînement au gonflage en parapente. On garde une aile au-dessus de la tête avec quatre boutons, deux pour les pieds et deux pour les freins, en dos voile ou en face voile, avec une durée au choix. Une aile rouge, noire et blanche avec ses suspentes, sur un ciel bleu et une herbe sèche, avec du son. Simulateur de gonflage, jeu de réflexes, ground handling trainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700;800&display=swap">
 <style>
@@ -14,11 +14,15 @@ button,input{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#hud{display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;padding:6px 16px}
+#hud{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;padding:6px 16px}
 #hud div{line-height:1.1}#hud b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-#hud span{font-size:14px}#hud button{background:#fff;color:var(--ink);padding:0 14px;font-weight:700}#pause{margin-left:auto}
+#hud span{font-size:14px}#snd{margin-left:auto;width:46px;padding:0!important;display:grid;place-items:center}#snd svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd path:first-child{fill:currentColor}#snd[aria-pressed=false] .w,#snd[aria-pressed=true] .x{display:none}
+#hud button{background:#fff;color:var(--ink);padding:0 14px;font-weight:700}
 #stage{position:relative;overflow:hidden;background:linear-gradient(#1261c9,#79c6f7)}
-#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#back,#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#stage.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+#msg.pop{animation:pop .22s}@keyframes pop{from{transform:scale(.9)}60%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#stage.shake,#msg.pop{animation:none}}
 #msg{position:absolute;left:16px;right:16px;bottom:10px;margin:auto;max-width:560px;text-align:center;font-weight:700;font-size:19px;line-height:1.2;background:#fff;border-radius:10px;padding:8px 12px}
 #msg.bad{background:#a80f2c;color:#fff}#msg.good{background:var(--ink);color:#fff}
 #goal{position:absolute;top:10px;left:16px;right:16px;max-width:420px;margin:auto;color:#fff;font-weight:700;text-align:center}
@@ -50,29 +54,20 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 @media(max-height:520px){#pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#fl{order:2}#fr{order:3}#br{order:4}#pad button{height:54px}}
 </style></head><body>
 <div id="app">
- <div id="hud"><div><b id="time">2:00</b><span>restant</span></div><div><b id="ok">–</b><span>juste</span></div><div><b id="bad">0</b><span>mauvais frein</span></div><button id="pause">Pause</button></div>
+ <div id="hud"><div><b id="time">2:00</b><span>restant</span></div><div><b id="ok">–</b><span>juste</span></div><div><b id="bad">0</b><span>mauvais frein</span></div><button id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="w" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q23 12 19 17.500"/><path class="x" d="M17 9.500L22 14.500M22 9.500L17 14.500"/></svg></button><button id="pause">Pause</button></div>
  <div id="stage">
-  <svg id="scene" viewBox="0 0 400 500" role="img" aria-label="Un pilote de dos sous une aile qui penche d'un côté ou de l'autre">
-   <defs><clipPath id="cw"><path d="M62 146Q70 118 90 104Q200 20 310 104Q330 118 338 146Q200 66 62 146Z"/></clipPath></defs>
-   <circle cx="345" cy="60" r="30" fill="#ffe45c"/>
-   <path d="M-1500 372V330L-900 300L-500 335L-160 285L-60 322L60 296L190 330L330 288L470 326L800 296L1300 335L1900 300V372Z" fill="#5a86bd"/>
-   <path d="M-1500 380V350Q-600 325 100 348T1900 340V380Z" fill="#3d7a5a"/>
-   <rect x="-1500" y="366" width="3400" height="700" fill="#e3b93f"/>
-   <g id="tufts" stroke="#a87c14" stroke-width="3" stroke-linecap="round" fill="none"></g>
-   <g id="world">
-    <ellipse id="shade" cx="200" cy="424" rx="46" ry="8" fill="#8a6410" opacity=".55"/>
-    <g id="wing"><g id="lines" stroke="#fff" stroke-width="1" opacity=".85"></g><g id="cells" clip-path="url(#cw)"></g>
-     <path d="M62 146Q200 66 338 146" fill="none" stroke="#0b2348" stroke-width="2"/>
-     <path id="fL" d="M62 146Q124 108 192 106L190 120Q124 126 68 164Z" fill="#0b2348" opacity="0"/><path id="fR" d="M338 146Q276 108 208 106L210 120Q276 126 332 164Z" fill="#0b2348" opacity="0"/></g>
-    <path id="bL" stroke="#ffe45c" stroke-width="3.5" fill="none"/><path id="bR" stroke="#ff4f8b" stroke-width="3.5" fill="none"/>
-    <path id="twist" d="M184 338L212 306M216 338L188 306" stroke="#0b2348" stroke-width="4"/>
-    <g id="body"><path id="lgL" stroke="#17335f" stroke-width="13" stroke-linecap="round"/><path id="lgR" stroke="#0b2348" stroke-width="13" stroke-linecap="round"/>
-     <path d="M178 334Q200 322 222 334L226 382Q200 396 174 382Z" fill="#c62828"/><path d="M203 326Q214 328 222 334L226 382Q216 388 203 390Z" fill="#961c1c"/><path d="M186 334V384M214 334V384" stroke="#7ed04b" stroke-width="4"/>
-     <circle cx="200" cy="312" r="15" fill="#fff"/><path d="M200 297A15 15 0 0 1 200 327Q208 312 200 297" fill="#cfd9e8"/></g>
-    <path id="aL" stroke="#17335f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path id="aR" stroke="#17335f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <circle id="hL" r="7" fill="#ffe45c" stroke="#0b2348" stroke-width="2"/><circle id="hR" r="7" fill="#ff4f8b" stroke="#0b2348" stroke-width="2"/>
-   </g>
+  <svg id="back" viewBox="0 0 400 500" aria-hidden="true">
+   <defs><linearGradient id="gh" x2="0" y2="1"><stop stop-color="#7d9fcb"/><stop offset="1" stop-color="#4d79ad"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#8fd6ee"/><stop offset="1" stop-color="#2f8fbf"/></linearGradient><linearGradient id="gg" x2="0" y2="1"><stop stop-color="#cfae4a"/><stop offset=".3" stop-color="#e3b93f"/></linearGradient><radialGradient id="gs"><stop stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffe45c"/><stop offset=".45" stop-color="#ffe45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="352" cy="96" r="58" fill="url(#gs)"/>
+   <g id="clouds" fill="#fff"></g>
+   <path d="M-1500 372V330L-900 300L-500 335L-160 285L-60 322L60 296L130 312L190 330L330 288L400 306L470 326L800 296L1300 335L1900 300V372Z" fill="url(#gh)"/>
+   <path d="M330 288L400 306L470 326L420 330L372 312ZM60 296L130 312L190 330L130 330L92 314ZM-160 285L-60 322L-110 324L-140 304Z" fill="#3c6496" opacity=".55"/>
+   <rect x="-1500" y="334" width="3400" height="22" fill="url(#gw)"/>
+   <path d="M-1500 372V353Q-1200 346-900 354T-300 351T100 354T500 350T1000 354T1900 350V372Z" fill="#3d7a5a"/>
+   <g id="trees" fill="#2c6148"></g>
+   <rect x="-1500" y="364" width="3400" height="900" fill="url(#gg)"/>
   </svg>
+  <canvas id="scene" role="img" aria-label="Un pilote de dos sous une aile rouge et blanche qui penche d'un côté ou de l'autre"></canvas>
   <div id="goal" hidden><span id="gt"></span><i><i id="gb"></i></i></div>
   <div id="msg" role="status"></div>
  </div>
@@ -102,21 +97,16 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const buzz=()=>{try{navigator.vibrate?.(90)}catch{}};
-// Dessin de l'aile : caissons rayonnant depuis les épaules du pilote
-const P=[200,330],ray=(d,r)=>[P[0]+r*Math.sin(d*Math.PI/180),P[1]-r*Math.cos(d*Math.PI/180)];
-$('cells').innerHTML=Array.from({length:14},(_,i)=>{const a=-42+i*6,c=i<3||i>10?'#f4511e':i==6||i==7?'#ffe45c':i%2?'#fff':'#e4ecf7';return `<path d="M${P}L${ray(a,420)}L${ray(a+6.2,420)}Z" fill="${c}"/>`}).join('')+'<path d="M62 146Q200 66 338 146L338 132Q200 52 62 132Z" fill="#0b2348" opacity=".22"/>';
-$('lines').innerHTML=[-34,-26,-18,-10,-3,3,10,18,26,34].map(d=>{const [x,y]=ray(d,226);return `<path d="M${d<0?188:212} 326L${x} ${y}"/>`}).join('');
-$('tufts').innerHTML=Array.from({length:60},(_,i)=>{const x=-900+i*37,y=385+(i*29)%50;return `<path d="M${x} ${y}l-4 -9M${x} ${y}l1 -11M${x} ${y}l6 -8"/>`}).join('');
-
 let cfg={ex:'reflexe',pos:'dos',hold:'vol',lvl:'0',min:2,...load('aile-cfg',{})},hist=load('aile-hist',[]);
 const held={b:0,f:0},down={bl:0,br:0,fl:0,fr:0};
-let G=null,run=false,last=0,da=0,px=0,pan=0,walk=0;
+let G=null,run=false,last=0,da=0,px=0,walk=0,infl=1,T=0,sparks=[];
 const crossed=()=>cfg.pos=='face'&&cfg.hold=='vol';
 const side=h=>crossed()?-h:h;            // côté de l'aile (à l'écran) freiné par la main h
 const goodHand=s=>crossed()?s:-s;        // bonne main si l'aile tombe du côté s
 const nom=s=>s<0?'gauche':'droite',vers=s=>'à '+nom(s);
 const rule=()=>cfg.pos=='dos'?'Dos voile : pieds du côté où elle part, puis main opposée.':crossed()?'Face voile, freins croisés : pieds du côté où elle part, puis la main de ce même côté. Elle freine le côté haut.':'Face voile : pieds du côté où elle part, puis la main opposée, qui freine le côté haut.';
-const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c};
+const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c;if(c)again($('msg'),'pop')};
 const hint=(...ids)=>{for(const k in down)$(k).classList.toggle('hint',ids.includes(k))};
 
 function form(){for(const k of ['ex','pos','hold','lvl'])for(const e of document.getElementsByName(k))e.checked=e.value==cfg[k];$('min').value=cfg.min;$('holdf').hidden=cfg.pos!='face';$('rule').textContent=rule()}
@@ -127,21 +117,23 @@ for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>setMin(b.data
 
 function start(){
  setMin($('min').value);document.activeElement?.blur();
- G={left:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,early:0,falls:0,rt:[],phase:'wait',wait:1.3,a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
+ G={left:cfg.min*60,t:0,ok:0,n:0,wrong:0,step:0,early:0,falls:0,rt:[],phase:'wait',wait:2,run:0,drop:0,ds:1,a:0,v:0,w:0,zone:0,best:0,row:0,maxrow:0,hb:0,seed:Math.random()*99,mt:0};
  for(const s of ['setup','end','paused'])$(s).hidden=true;
  $('goal').hidden=cfg.ex!='equilibre';hint();say(cfg.pos=='dos'?'Tu tournes le dos à l\'aile. Prêt ?':'Tu regardes l\'aile. Prêt ?');
- run=true;last=performance.now();
+ infl=.08;da=0;sparks=[];snd.on();run=true;last=performance.now();
 }
 $('form').onsubmit=e=>{e.preventDefault();start()};
 $('again').onclick=start;$('change').onclick=()=>{$('end').hidden=true;form();$('setup').hidden=false};
 const letgo=()=>{for(const k in down)down[k]=0;sync()};
-function pause(){if(!run)return;run=false;letgo();$('prule').textContent=rule();$('paused').hidden=false}
-$('pause').onclick=pause;$('resume').onclick=()=>{$('paused').hidden=true;document.activeElement?.blur();last=performance.now();run=true};
+function pause(){if(!run)return;run=false;letgo();snd.off();$('prule').textContent=rule();$('paused').hidden=false}
+$('pause').onclick=pause;$('resume').onclick=()=>{$('paused').hidden=true;document.activeElement?.blur();last=performance.now();snd.on();run=true};
+$('snd').onclick=()=>{cfg.mute=!cfg.mute;save('aile-cfg',cfg);$('snd').setAttribute('aria-pressed',!cfg.mute);cfg.mute?snd.off():run&&snd.on();$('snd').blur()};
+$('snd').setAttribute('aria-pressed',!cfg.mute);
 $('stop').onclick=()=>{$('paused').hidden=true;finish()};
 document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 
 const sync=()=>{held.b=down.br-down.bl;held.f=down.fr-down.fl;for(const k in down)$(k).classList.toggle('on',!!down[k])};
-function press(k){if(!run||down[k])return;down[k]=1;sync();const s=k[1]=='l'?-1:1;(cfg.ex=='reflexe'?reflex:balance)(k[0],s)}
+function press(k){if(!run||down[k])return;down[k]=1;sync();const s=k[1]=='l'?-1:1;k[0]=='f'?snd.step(s,.5):snd.brake(s);(cfg.ex=='reflexe'?reflex:balance)(k[0],s)}
 function release(k){if(down[k]){down[k]=0;sync()}}
 for(const k in down){const b=$(k);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}press(k)});for(const x of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(x,()=>release(k));b.addEventListener('contextmenu',e=>e.preventDefault())}
 const keys={q:'bl',m:'br',s:'fl',l:'fr',arrowleft:'fl',arrowright:'fr'};
@@ -151,19 +143,21 @@ addEventListener('blur',letgo);
 
 // Exercice 1 : une aile qui part, deux gestes dans l'ordre
 const LIM=[5,3.6,2.5];
-function wrong(t){G.err=1;G.tt+=.35;say(t,'bad');buzz();G.stage?hint(goodHand(G.s)<0?'bl':'br'):hint(G.s<0?'fl':'fr')}
+const oops=()=>{buzz();snd.bad();again($('stage'),'shake')};
+const fall=s=>{G.falls++;G.run=0;G.drop=.9;G.ds=s;G.phase='wait';G.wait=2.4;buzz();snd.fall(s)};
+function wrong(t){G.err=1;G.run=0;G.tt+=.35;say(t,'bad');oops();G.stage?hint(goodHand(G.s)<0?'bl':'br'):hint(G.s<0?'fl':'fr')}
 function reflex(kind,s){
  if(G.phase!='fall')return;
  if(kind=='f'){if(s!=G.s){G.step++;return wrong('Elle part '+vers(G.s)+' : tes pieds aussi.')}if(!G.stage){G.stage=1;hint();say('Dessous. Maintenant, freine le côté haut.')}return}
  if(s!=goodHand(G.s)){G.wrong++;return wrong('Mauvais frein : tu l\'aides à tomber '+vers(G.s)+'.')}
  if(!G.stage){G.early++;return wrong('Bonne main, mais les pieds d\'abord.')}
- G.n++;if(!G.err){G.ok++;G.rt.push(G.real)}
- hint();say(G.err?'Elle revient. Recommence sans erreur.':'Juste. Relâche.','good');G.phase='wait';G.wait=.9+Math.random()*.9;
+ G.n++;if(!G.err){G.ok++;G.run++;G.rt.push(G.real);burst(G.run)}snd.good(G.err?0:G.run);
+ hint();say(G.err?'Elle revient. Recommence sans erreur.':G.run>2?`Juste ! Série de ${G.run}.`:'Juste. Relâche.','good');G.phase='wait';G.wait=.9+Math.random()*.9;
 }
 function tickReflex(d){
- if(G.phase=='wait'){G.a=0;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.stage=0;G.err=0;hint();say('Elle part !')}return}
+ if(G.phase=='wait'){G.a=0;if((G.wait-=d)<=0){G.phase='fall';G.s=Math.random()<.5?-1:1;G.tt=0;G.real=0;G.stage=0;G.err=0;hint();say('Elle part !');snd.gust(G.s)}return}
  G.tt+=d;G.real+=d;const r=G.tt/LIM[cfg.lvl];G.a=G.s*(16+44*Math.min(1,r)**1.5)*(G.stage?.6:1);
- if(r>=1){G.n++;G.falls++;hint();say('Trop tard, l\'aile est au sol. On la remonte.','bad');buzz();G.phase='wait';G.wait=1.6}
+ if(r>=1){G.n++;hint();say('Trop tard, l\'aile est au sol. On la remonte.','bad');fall(G.s)}
 }
 // Exercice 2 : pendule inversé simplifié, avec un vent qui varie
 const GUST=[9,17,27];
@@ -172,38 +166,153 @@ function balance(kind,s){
  const p=G.a+.3*G.v,c=Math.sign(G.a);
  if(kind=='f'||Math.abs(G.a)<6||Math.sign(p)!=c)return;
  G.n++;G.mt=1.3;
- if(side(s)==c){G.wrong++;say('Mauvais frein : tu l\'aides à tomber '+vers(c)+'. Relâche.','bad');buzz()}else{G.ok++;say('Bon frein. Un petit appui, puis relâche.','good')}
+ if(side(s)==c){G.wrong++;say('Mauvais frein : tu l\'aides à tomber '+vers(c)+'. Relâche.','bad');oops()}else{G.ok++;say('Bon frein. Un petit appui, puis relâche.','good')}
 }
 function tickBalance(d){
  if(G.phase=='wait'){G.a*=.9;G.v=0;if((G.wait-=d)<=0){G.phase='fly';G.hb=0;say('Garde-la dans les 15° au-dessus de toi.')}return}
  const t=G.t+G.seed,g=GUST[cfg.lvl]*(Math.sin(t*.9)+.7*Math.sin(t*1.73+2)+.5*Math.sin(t*2.9+5));
  G.hb=held.b?G.hb+d:0;const eff=G.hb>.8?Math.max(.25,1-(G.hb-.8)):1;
- G.v+=(1.1*G.a+g-52*held.f+(held.b?38*side(held.b)*eff:0)-1.1*G.v)*d;G.a+=G.v*d;
+ G.g=g/GUST[2];G.v+=(1.1*G.a+g-52*held.f+(held.b?38*side(held.b)*eff:0)-1.1*G.v)*d;G.a+=G.v*d;
  if(G.hb>1.3&&G.mt<=0){say('Frein tenu trop longtemps : relâche.');G.mt=1}
  if((G.mt-=d)<=0&&G.mt>-.1)say(Math.abs(G.a)<15?'Bien, elle est au-dessus de toi.':'Elle part '+vers(Math.sign(G.a))+' : va dessous.');
  if(G.mt<-1.2)G.mt=.01;
- if(Math.abs(G.a)<15){G.zone+=d;G.best=Math.max(G.best,G.zone);if(G.zone>=10*(1+(G.k|0))){G.k=(G.k|0)+1;G.row++;G.maxrow=Math.max(G.maxrow,G.row);say(G.row==3?'3 fois 10 secondes : objectif atteint !':'10 secondes ! Continue.','good');G.mt=1.6}}else{G.zone=0;G.k=0}
- if(Math.abs(G.a)>58){G.falls++;G.zone=0;G.k=0;G.row=0;G.phase='wait';G.wait=1.5;say('L\'aile est tombée. On la remonte.','bad');buzz()}
+ if(Math.abs(G.a)<15){G.zone+=d;G.best=Math.max(G.best,G.zone);if(G.zone>=10*(1+(G.k|0))){G.k=(G.k|0)+1;G.row++;G.maxrow=Math.max(G.maxrow,G.row);say(G.row==3?'3 fois 10 secondes : objectif atteint !':'10 secondes ! Continue.','good');snd.goal();burst(9);G.mt=1.6}}else{G.zone=0;G.k=0}
+ if(Math.abs(G.a)>58){G.zone=0;G.k=0;G.row=0;say('L\'aile est tombée. On la remonte.','bad');fall(Math.sign(G.a))}
  $('gt').textContent=`10 secondes au-dessus de toi : ${G.row} sur 3`;$('gb').style.width=(G.zone%10)*10+'%';
 }
 const pct=()=>G.n?Math.round(100*G.ok/G.n)+' %':'–';
-function draw(d){
- const a=G?G.a:0;da+=(a-da)*Math.min(1,d*12);const f=held.f;px+=((cfg.ex=='reflexe'?f*30:f*10)-px)*Math.min(1,d*10);
- if(run&&!calm){pan-=f*90*d;walk+=d*(f?9:5)}pan%=370;$('tufts').setAttribute('transform',`translate(${pan} 0)`);
- $('world').setAttribute('transform',`translate(${px} 0)`);
- const face=cfg.pos=='face',k=face?.88:1;$('wing').setAttribute('transform',`rotate(${da} 200 330) translate(${200*(1-k)} ${330*(1-k)}) scale(${k})`);$('twist').style.display=face?'':'none';
- const s=Math.sin(walk)*7;$('lgL').setAttribute('d',`M191 384L${187+f*8} ${420-Math.max(0,s)}`);$('lgR').setAttribute('d',`M209 384L${213+f*8} ${420-Math.max(0,-s)}`);
- $('body').setAttribute('transform',`rotate(${f*6} 200 400)`);
- for(const [h,n] of [[-1,'L'],[1,'R']]){
-  const on=down[h<0?'bl':'br'],x=200+h*40,y=on?362:300,w=side(h),q=da*Math.PI/180,dx=w*112*k,dy=-208*k,ex=200+dx*Math.cos(q)-dy*Math.sin(q),ey=330+dx*Math.sin(q)+dy*Math.cos(q);
-  $('a'+n).setAttribute('d',`M${200+h*18} 338L${200+h*38} ${on?344:334}L${x} ${y}`);$('h'+n).setAttribute('cx',x);$('h'+n).setAttribute('cy',y);$('b'+n).setAttribute('d',`M${x} ${y}L${ex} ${ey}`);
-  $(w<0?'fL':'fR').setAttribute('opacity',on?.9:0);
+
+// ---------- Son : tout est fabriqué ici, aucun fichier ----------
+const snd=(()=>{let A,out,wind,wf,rust,noise,tick=0;
+ const init=()=>{if(A)return;const C=self.AudioContext||self.webkitAudioContext;if(!C)return;A=new C();out=A.createGain();out.gain.value=.8;const lim=A.createDynamicsCompressor();out.connect(lim);lim.connect(A.destination);
+  noise=A.createBuffer(1,A.sampleRate*3,A.sampleRate);const b=noise.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1;
+  const loop=(type,f,q)=>{const n=A.createBufferSource(),F=A.createBiquadFilter(),g=A.createGain();n.buffer=noise;n.loop=true;F.type=type;F.frequency.value=f;F.Q.value=q;g.gain.value=0;n.connect(F);F.connect(g);g.connect(out);n.start();return [g,F]};
+  [wind,wf]=loop('bandpass',380,.7);[rust]=loop('highpass',2600,.4)};
+ const ok=()=>A&&!cfg.mute&&A.state!='closed';
+ const pan=p=>{if(!A.createStereoPanner)return out;const n=A.createStereoPanner();n.pan.value=p;n.connect(out);return n};
+ const tone=(f,t,l,v,type='triangle',to=f)=>{if(!ok())return;const o=A.createOscillator(),g=A.createGain(),n=A.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+l);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+l);o.connect(g);g.connect(out);o.start(n);o.stop(n+l+.02)};
+ const puff=(f,to,l,v,p=0,type='bandpass')=>{if(!ok())return;const n=A.currentTime,o=A.createBufferSource(),F=A.createBiquadFilter(),g=A.createGain();o.buffer=noise;F.type=type;F.Q.value=.8;F.frequency.setValueAtTime(f,n);F.frequency.exponentialRampToValueAtTime(to,n+l);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+l*.25);g.gain.exponentialRampToValueAtTime(.0001,n+l);o.connect(F);F.connect(g);g.connect(pan(p));o.start(n,Math.random()*2);o.stop(n+l+.02)};
+ return{on(){if(cfg.mute)return;init();A?.resume?.()},off(){A?.suspend?.()},
+  amb(w,r){if(!ok())return;const n=A.currentTime;wind.gain.setTargetAtTime(.05+.16*w,n,.15);wf.frequency.setTargetAtTime(300+420*w,n,.2);rust.gain.setTargetAtTime(Math.min(.09,r),n,.05)},
+  step(s,v=.12){puff(240,90,.13,v,s*.5,'lowpass')},brake(s){puff(1500,3200,.14,.16,s*.7);tone(210,0,.09,.07,'sine',260)},
+  gust(s){puff(420,1300,.55,.4,s*.9)},good(n){const b=523*2**(Math.min(n,8)/12);tone(b,0,.16,.16);tone(b*1.5,.09,.26,.16)},
+  bad(){tone(170,0,.28,.2,'sawtooth',95)},fall(s){puff(1800,240,.8,.5,s*.8);setTimeout(()=>puff(180,60,.3,.8,s*.6,'lowpass'),520)},
+  goal(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.32,.17))},
+  count(l){const c=Math.ceil(l);if(c!=tick&&c<=3&&c>0)tone(880,0,.08,.1,'sine');tick=c},
+  end(){[784,659,523].forEach((f,i)=>tone(f,i*.13,.35,.15));if(A){const n=A.currentTime;wind.gain.setTargetAtTime(0,n,.2);rust.gain.setTargetAtTime(0,n,.1)}}}})();
+
+// ---------- Décor fixe ----------
+$('clouds').innerHTML=[[-500,120,1.2],[-230,60,.9],[20,70,.8],[130,190,.5],[470,150,1],[700,70,1.3],[980,130,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})" opacity=".88"><path d="M0 24Q-22 24-20 9Q-16-5 2-2Q10-22 32-16Q46-28 62-12Q84-14 84 6Q96 24 74 24Z"/><path d="M0 24Q-22 24-20 9Q10 20 84 8Q96 24 74 24Z" fill="#b9dcf5"/></g>`).join('');
+$('trees').innerHTML=Array.from({length:46},(_,i)=>{const x=-900+i*49+(i*37)%23,h=9+(i*13)%9;return `<ellipse cx="${x}" cy="${358-h/2}" rx="${8+(i*7)%8}" ry="${h/2+3}"/>`}).join('');
+
+// ---------- Aile : proportions de la Bolero 8 (36 caissons, allongement à plat 4,8), suspentes A, B, C et freins en cascade ----------
+const cv=$('scene'),X=cv.getContext('2d'),N=36,RAD=Math.PI/180,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
+let sw=0,sh=0,dpr=1;const fit=()=>{const r=$('stage').getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);sw=r.width;sh=r.height;cv.width=Math.round(sw*dpr);cv.height=Math.round(sh*dpr)};
+const roStage=new ResizeObserver(fit);roStage.observe($('stage'));fit();
+const bk={'-1':0,'1':0},SH=[200,336];
+const grass=Array.from({length:90},(_,i)=>({x:((i*97)%200-100)*9,z:(i*.618)%1,k:.7+(i*7%5)/6}));
+const wisps=Array.from({length:9},(_,i)=>({x:i*170-500,y:120+(i*61)%210,l:50+(i*17)%50}));
+function burst(n){if(calm)return;for(let i=0;i<8+Math.min(n,8)*2;i++){const a=Math.random()*6.283,v=60+Math.random()*120;sparks.push({x:200,y:250,vx:Math.cos(a)*v,vy:Math.sin(a)*v-70,l:1,c:['#ffe45c','#fff','#ff4f8b'][i%3]})}}
+// point de l'aile : u = envergure (-1 à 1), t = corde (0 bord d'attaque, 1 bord de fuite)
+let face,cq,sq,fold,flut;
+function wp(u,t,drop=0){
+ const f=u*1.14,au=Math.abs(u),c=1-.5*au**2.6,H=.16+.84*infl,far=face?t:1-t,s=u<0?-1:1;
+ let x=163*Math.sin(f)*(.62+.38*infl),y=-(73+163*Math.cos(f))*H;
+ y-=(face?36:44)*c*(.45+.55*infl)*far**.82;x*=1-.07*far;
+ const bump=au>.12?Math.sin(Math.PI*clamp((au-.12)/.95,0,1)):0;y+=bk[s]*bump*(face?13:19)*t**3;
+ if(fold&&s==Math.sign(da)){const e=clamp((au-.45)/.55,0,1);x*=1-.3*fold*e;y+=fold*e*34}
+ y+=Math.sin(T*10+u*13)*flut*(.3+t*1.3)+(1-infl)*Math.sin(u*31+t*4)*7+drop;
+ return [SH[0]+x*cq-y*sq,SH[1]+x*sq+y*cq+(1-infl)*52];
+}
+const node=(r,p,k)=>[mix(r[0],p[0],k),mix(r[1],p[1],k)],avg=a=>[a.reduce((s,p)=>s+p[0],0)/a.length,a.reduce((s,p)=>s+p[1],0)/a.length];
+const L=(a,b,g=0)=>{X.moveTo(a[0],a[1]);g?X.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2+g,b[0],b[1]):X.lineTo(b[0],b[1])};
+const stroke=(c,w,fn)=>{X.beginPath();fn();X.strokeStyle=c;X.lineWidth=w;X.stroke()};
+const poly=(c,...p)=>{X.beginPath();p.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.closePath();X.fillStyle=c;X.fill()};
+const limb=(c,w,...p)=>{X.lineCap=X.lineJoin='round';stroke(c,w,()=>p.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])))};
+const mail=(s,r)=>[SH[0]+s*(20+r*2.2)+sq*24,SH[1]-26-r*1.5];
+function lines(){
+ // élévateurs, croisés quand le pilote s'est retourné
+ for(const s of [-1,1]){const b=[SH[0]+(face?-s:s)*13,SH[1]+14];limb('#1a1a22',3.4,b,mail(s,2));limb('#1a1a22',3,b,mail(s,1));limb('#d3122c',3,b,mail(s,0))}
+ const slack=s=>(1-infl)*40+(Math.sign(da)==s?fold*16:0),bt=face?0:1;
+ for(const [r,c,w] of [[2,'#d9efe0',.75],[1,'#bfe6cf',.8],[0,'#e8273f',.95]]){
+  const main=[],mid=[],top=[];
+  for(const s of [-1,1])for(let m=0;m<3;m++){
+   const T4=[0,1,2,3].map(i=>wp(s*(.05+(m*4+i+r*.3)*.078),bt,-r*1.5)),M=mail(s,r),n=node(M,avg(T4),.6),g=slack(s);main.push([M,n,g]);
+   for(const h of [0,2]){const q=node(n,avg([T4[h],T4[h+1]]),.55);mid.push([n,q,g*.3]);top.push([q,T4[h]],[q,T4[h+1]])}}
+  stroke(c,w+.55,()=>main.forEach(l=>L(...l)));stroke(c,w+.15,()=>mid.forEach(l=>L(...l)));stroke(c,w*.75,()=>top.forEach(l=>L(...l)));
  }
+}
+function brakes(hands){
+ for(const h of [-1,1]){const w=side(h),c=h<0?'#ffe45c':'#ff4f8b',ring=mail(w,3.2),E=[.3,.46,.62,.78,.93].map(u=>wp(w*u,face?0:1)),n=node(ring,avg(E),.62),g=(1-bk[w])*7+(1-infl)*30;
+  stroke('#0b234866',3.8,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,2.4,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,1.1,()=>E.forEach(e=>L(n,e)));
+  X.beginPath();X.arc(ring[0],ring[1],2.6,0,7);X.fillStyle='#dfe6ee';X.fill()}
+}
+function canopy(){
+ const bands=[[0,.4,'#f7f5fc'],[.4,.56,'#231a1e'],[.56,1,'#df142f']],E=t=>Array.from({length:N+1},(_,i)=>wp(-1+2*i/N,t));
+ const rows=[0,.4,.56,1].map(E);
+ if(face){const lip=Array.from({length:N+1},(_,i)=>wp(-1+2*i/N,0,7*(1-.4*Math.abs(-1+2*i/N))));for(let i=0;i<N;i++)poly('#b80f27',rows[0][i],rows[0][i+1],lip[i+1],lip[i]);
+  for(let i=0;i<N;i++){const a=rows[0][i],b=rows[0][i+1],c=lip[i+1],d=lip[i],k=.16;poly('#150d12',node(a,b,k),node(b,a,k),node(c,d,k),node(d,c,k))}}
+ bands.forEach(([,,c],r)=>{for(let i=0;i<N;i++){const a=rows[r][i],b=rows[r][i+1],p=rows[r+1][i+1],q=rows[r+1][i],m=(o,z,k)=>[(o[0]+z[0])/2+sq*k,(o[1]+z[1])/2-cq*k],edge=r==0?(face?-2.2:2.6):0,te=r==2?(face?1.2:-2):0;
+   X.beginPath();X.moveTo(...a);X.quadraticCurveTo(...m(a,b,edge*2),...b);X.lineTo(...p);X.quadraticCurveTo(...m(p,q,te*2),...q);X.closePath();X.fillStyle=X.strokeStyle=c;X.lineWidth=.6;X.fill();X.stroke()}});
+ // volume : lumière à droite, ombre à chaque couture
+ for(let i=0;i<N;i++){const a=rows[0][i],b=rows[0][i+1],p=rows[3][i+1],q=rows[3][i],u=(i+.5)/N*2-1;
+  poly(`rgba(25,14,50,${(.04+.24*(1-Math.sin(u*1.14))/2).toFixed(3)})`,a,b,p,q);poly('rgba(30,16,60,.2)',a,node(a,b,.3),node(q,p,.3),q);poly('rgba(255,255,255,.2)',node(a,b,.55),node(a,b,.82),node(q,p,.82),node(q,p,.55))}
+ stroke('#5c0a18',1.3,()=>rows[3].forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q)));
+ // stabilos
+ for(const s of [-1,1]){const a=wp(s,0),b=wp(s,1);poly('#a80f24',a,b,wp(s*.985,.75,13*infl),wp(s*.985,.3,11*infl))}
+}
+function pilot(f){
+ const st=Math.sin(walk),co=Math.cos(walk),lx=f*7,B=432,hip=[200,386];
+ X.fillStyle='rgba(110,78,8,.45)';X.beginPath();X.ellipse(200,B+3,40,7,0,0,7);X.fill();
+ for(const s of [-1,1]){const lift=Math.max(0,s*st)*10,sp=s*(9+Math.abs(f)*5*(s*f>0?1.3:.2))+lx*(s*f>0?1:.3),k=[200+s*9+lx*.4,410-lift*.6],ft=[200+sp,B-3-lift];
+  limb(s<0?'#2b3547':'#1d2534',12,[200+s*7,386],k);limb(s<0?'#2b3547':'#1d2534',10,k,ft);limb('#5b4025',9,[ft[0]-1,ft[1]],[ft[0]+s*3,ft[1]+1]);limb('#2a1c10',3,[ft[0]-5,ft[1]+5],[ft[0]+s*3+4,ft[1]+5])}
+ X.save();X.translate(200,390);X.rotate((f*7+da*.05)*RAD);X.translate(-200,-390+Math.abs(co)*1.5);
+ // sellette, protection dorsale
+ X.beginPath();X.moveTo(181,338);X.quadraticCurveTo(200,328,219,338);X.lineTo(225,372);X.quadraticCurveTo(226,396,200,397);X.quadraticCurveTo(174,396,175,372);X.closePath();X.fillStyle='#d5202f';X.fill();
+ X.beginPath();X.moveTo(206,332);X.quadraticCurveTo(214,333,219,338);X.lineTo(225,372);X.quadraticCurveTo(226,394,206,397);X.closePath();X.fillStyle='#a11424';X.fill();
+ X.beginPath();X.moveTo(180,376);X.quadraticCurveTo(200,369,220,376);X.lineTo(217,389);X.quadraticCurveTo(200,395,183,389);X.closePath();X.fillStyle='#2a2f3a';X.fill();
+ limb('#74d13f',3.2,[188,337],[186,373]);limb('#74d13f',3.2,[212,337],[214,373]);limb('#ffffff',1.2,[193,350],[207,350]);limb('#ffffff',1.2,[193,355],[207,355]);
+ // tête et casque
+ limb('#c98d68',7,[200,333],[200,326]);X.beginPath();X.ellipse(200,316,13.5,15,0,0,7);X.fillStyle='#f5f7fa';X.fill();X.beginPath();X.ellipse(200,316,13.5,15,0,Math.PI*.5,Math.PI*1.5);X.fillStyle='#cdd8e6';X.fill();
+ limb('#1b2a44',2.4,[188,322],[200,325],[212,322]);limb('#e0202f',2.6,[200,302],[200,314]);X.restore();
+}
+function arms(hands){for(const s of [-1,1]){const h=hands[s],e=[200+s*(face?33:36),mix(337,352,bk['h'+s]||0)];limb('#24508f',10,[200+s*17,341],e);limb(s<0?'#2b5da5':'#1d437a',8.5,e,[mix(e[0],h[0],.8),mix(e[1],h[1],.8)]);
+  limb('#1a1a22',2,[h[0]-6,h[1]+4],[h[0]+6,h[1]+4]);X.beginPath();X.arc(h[0],h[1],6.4,0,7);X.fillStyle=s<0?'#ffe45c':'#ff4f8b';X.fill();X.lineWidth=1.8;X.strokeStyle='#0b2348';X.stroke()}}
+function flag(g){ // manche à air
+ const x=46,y=300,w=clamp(.35+Math.abs(g)*.65,0,1),dir=g<0?-1:1;limb('#e8edf3',2.6,[x,374],[x,y]);let a=[x,y+1],r=6;
+ for(let i=0;i<5;i++){const an=(1-w)*1.25+Math.sin(T*7-i*.9)*.12,b=[a[0]+dir*Math.cos(an)*8.5,a[1]+Math.sin(an)*8.5],r2=r-.8,nx=-Math.sin(an)*dir,ny=Math.cos(an);poly(i%2?'#fff':'#f4511e',[a[0]-nx*r,a[1]-ny*r],[b[0]-nx*r2,b[1]-ny*r2],[b[0]+nx*r2,b[1]+ny*r2],[a[0]+nx*r,a[1]+ny*r]);a=b;r=r2}
+}
+function draw(d){
+ const f=held.f,R=cfg.ex=='reflexe';face=cfg.pos=='face';if(run&&!calm)T+=d;
+ let ta=G?G.a:0,ti=1,ra=12;if(G&&G.drop>0){if(run)G.drop-=d;ta=G.ds*80;ti=.12;ra=5}else if(infl<.9)ra=5;
+ const pa=da;if(run||!G){da+=(ta-da)*Math.min(1,d*ra);infl+=(ti-infl)*Math.min(1,d*(ti<1?5:3.2))}
+ px+=((R?f*30:f*12)-px)*Math.min(1,d*10);
+ for(const h of [-1,1]){const on=down[h<0?'bl':'br'],w=side(h);bk['h'+h]=mix(bk['h'+h]||0,on,Math.min(1,d*16));bk[w]=bk['h'+h]}
+ const q=da*RAD;cq=Math.cos(q);sq=Math.sin(q);fold=clamp((Math.abs(da)-26)/28,0,1);
+ const g=G?(R?(G.phase=='fall'?G.s*.8:Math.sin(T*.8)*.25):G.g||0):.3,sp=d?Math.abs(da-pa)/d:0;flut=calm?0:.5+Math.abs(g)*.9+fold*2.2+(1-infl)*2;
+ if(run){snd.amb(Math.abs(g),.006+sp*.0005+fold*.03+(1-infl)*.05);snd.count(G.left)}
+ cv.dataset.a=da.toFixed(2); // lu par le test automatique
+ const k=Math.min(sw/400,sh/500);X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,sw,sh);X.setTransform(dpr*k,0,0,dpr*k,dpr*(sw-400*k)/2,dpr*(sh-500*k)/2);X.lineCap='round';
+ if(run&&!calm){const o=Math.sin(walk);walk+=d*(f?10:face?3.5:6.5);if(o*Math.sin(walk)<0)snd.step(o>0?1:-1,.05);
+  for(const p of grass){p.z+=d*(face?-.05:.16)*(.3+p.z);if(p.z>1)p.z-=1;if(p.z<0)p.z+=1;p.x-=f*d*70;if(p.x>900)p.x-=1800;if(p.x<-900)p.x+=1800}
+  for(const w of wisps){w.x+=d*g*(260+w.l*2);if(w.x>1000)w.x-=1700;if(w.x<-700)w.x+=1700}
+  $('clouds').setAttribute('transform',`translate(${(T*5)%260} 0)`)}
+ // herbe qui défile
+ for(const c of [0,1])stroke(c?'#f3d671':'#a87c14',1.5,()=>{for(let i=c;i<grass.length;i+=2){const p=grass[i],y=368+p.z*p.z*230,s=(.25+p.z)*p.k,x=200+p.x*(.35+p.z*.75),b=Math.sin(T*3+p.x)*2*s+g*3*s;X.moveTo(x,y);X.lineTo(x-4*s+b,y-10*s);X.moveTo(x,y);X.lineTo(x+1*s+b,y-13*s);X.moveTo(x,y);X.lineTo(x+5*s+b,y-9*s)}});
+ flag(g);
+ if(!calm){X.globalAlpha=clamp(Math.abs(g)*.6,0,.5);stroke('#fff',1.6,()=>{for(const w of wisps){X.moveTo(w.x,w.y);X.quadraticCurveTo(w.x+w.l/2,w.y-5+Math.sin(T*2+w.y)*4,w.x+w.l,w.y)}});X.globalAlpha=1}
+ X.translate(px,0);
+ // ombre de l'aile sur l'herbe
+ X.fillStyle='rgba(110,78,8,.22)';X.beginPath();X.ellipse(200-40+sq*150,452,110*(.5+.5*infl),10,0,0,7);X.fill();
+ const hands={};for(const h of [-1,1])hands[h]=[200+h*mix(face?37:41,33,bk['h'+h]),mix(face?316:308,376,bk['h'+h])+(calm?0:Math.sin(T*2+h)*1.2)];
+ if(infl<.5){canopy();lines()}else{lines();canopy()}
+ pilot(f);brakes(hands);arms(hands);
+ for(const p of sparks){p.l-=d*1.3;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=190*d;X.globalAlpha=Math.max(0,p.l);X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,3.2,0,7);X.fill()}X.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);
  if(G){const l=Math.ceil(Math.max(0,G.left));$('time').textContent=(l/60|0)+':'+String(l%60).padStart(2,'0');$('ok').textContent=pct();$('bad').textContent=G.wrong}
 }
 function frame(n){const d=Math.min(.05,Math.max(0,(n-last)/1000));last=n;if(run){G.t+=d;G.left-=d;(cfg.ex=='reflexe'?tickReflex:tickBalance)(d);if(G.left<=0)finish()}draw(d);requestAnimationFrame(frame)}
 function finish(){
- run=false;letgo();hint();const R=cfg.ex=='reflexe',fr=x=>x.toFixed(1).replace('.',',')+' s',avg=G.rt.length?fr(G.rt.reduce((a,b)=>a+b,0)/G.rt.length):'–',D=new Date();
+ run=false;letgo();hint();snd.end();const R=cfg.ex=='reflexe',fr=x=>x.toFixed(1).replace('.',',')+' s',avg=G.rt.length?fr(G.rt.reduce((a,b)=>a+b,0)/G.rt.length):'–',D=new Date();
  $('et').textContent=G.wrong?`${G.wrong} mauvais frein${G.wrong>1?'s':''}`:G.n?'Aucun mauvais frein':'Partie terminée';
  $('nums').innerHTML=[[G.wrong,'freins du mauvais côté'],[pct(),R?'ailes ramenées sans erreur':'de freins du bon côté'],R?[avg,'pour les deux gestes, sans erreur']:[fr(G.best),'plus long moment au-dessus'],[G.falls,'ailes tombées']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
  $('tip').textContent=G.wrong?rule():R&&G.early>1?`Tu as freiné ${G.early} fois avant de bouger : les pieds d'abord.`:R&&G.step>1?`Tes pieds sont partis ${G.step} fois du mauvais côté.`:!R&&G.maxrow>=3?'Objectif atteint : 3 fois 10 secondes sans tomber. Monte le vent.':G.falls>2?'Bouge plus tôt, dès que l\'aile commence à pencher.':G.n?'Bonne partie. Allonge la durée ou monte le vent.':'';

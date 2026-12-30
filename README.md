@@ -18,6 +18,11 @@ Une seule page, `index.html`, sans installation ni serveur. L'ouvrir dans un nav
 | Frein main gauche / droite | boutons jaune / rose | Q / M |
 | Pas à gauche / droite | boutons bleus | S / L ou flèches |
 | Pause | bouton Pause | Échap |
+| Son | bouton haut-parleur | |
+
+## Dessin et son
+
+L'aile est dessinée par le code, d'après les proportions publiées de la Gin Bolero 8 (36 caissons, allongement à plat 4,8) et sa photo de couverture : bord d'attaque blanc, bande noire, arrière rouge. Suspentes A, B, C et freins en cascade, simplifiés. Projet personnel, sans lien avec Gin Gliders. Les sons sont fabriqués par le navigateur, sans fichier audio.
 
 ## Limites
 
