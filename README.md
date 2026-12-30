@@ -6,16 +6,17 @@ Une seule page, `index.html`, sans installation ni serveur. L'ouvrir dans un nav
 
 ## Réglages
 
+- **Langue** : français ou anglais, selon le navigateur au premier lancement.
 - **Exercice** : Réflexe (pied, frein ou les deux, du bon côté) ou Équilibre (garder l'aile 10 secondes au-dessus, 3 fois sans tomber).
 - **Position** : dos voile ou face voile. En face voile, choisir la tenue des freins : mains de vol (croisés) ou chaque main en face d'elle.
 - **Vent** : calme, moyen, agité.
-- **Durée** : de 1 à 60 minutes.
+- **Durée** : de 1 à 60 minutes. En Équilibre, la partie s'arrête dès que l'objectif est atteint.
 
 ## Commandes
 
 | Geste | Téléphone | Clavier |
 |---|---|---|
-| Frein main gauche / droite | boutons jaune / rose | Q / M |
+| Frein main gauche / droite | boutons jaune / rose | Q / M (ou P) |
 | Pas à gauche / droite | boutons bleus | S / L ou flèches |
 | Pied et frein du même côté | bouton blanc (face voile, freins croisés), ou glisser le pouce | deux touches voisines |
 | Pause | bouton Pause | Échap |
