@@ -2,6 +2,12 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, soir (5)
+
+- Réglages plus compacts : environ 80 pixels de moins en hauteur sur téléphone.
+- Pilote mieux proportionné dans les trois exercices : jambes plus longues et plus fines, sellette moins massive.
+- Aile : plus de volume (lumière en haut à droite, ombre en bas à gauche) et bord d'attaque plus net.
+
 ## 30/12/2026, soir (4)
 
 - Tempo : la montée dure environ deux fois plus longtemps et la charge comme le frein agissent progressivement. La fenêtre pour freiner est à peu près deux fois plus large. Sans frein, l'aile lancée dépasse toujours.
