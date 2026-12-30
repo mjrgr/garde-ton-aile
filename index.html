@@ -55,13 +55,21 @@ fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;padding:0 0 4
 .nums div:first-child{color:#a80f2c}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,th{text-align:left;padding:5px 6px 5px 0;border-top:1px solid #c9d5e6}th{border:0}
 .note{font-size:14px;margin:10px 0 0}
+#setup .card{max-width:480px;padding:14px 16px max(12px,env(safe-area-inset-bottom))}#setup h1{font-size:28px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.top fieldset{margin:0}.top .seg span{min-width:46px}
+.row{display:flex;align-items:center;margin-bottom:7px}.row legend{float:left;width:74px;flex:none;padding:0;font-size:16px}.row>div{flex:1;min-width:0}
+#setup .seg span{min-height:44px;padding:2px 6px}.pos .seg span{display:flex;justify-content:center;gap:5px;line-height:1.05;font-size:16px}.pos svg{width:38px;height:25px;flex:none;fill:currentColor}.pos .l{fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
+#setup .dur{flex-wrap:nowrap}#setup .dur button{flex:1;min-width:40px;padding:0}#setup .dur input{width:62px;height:44px}
+#setup #rule{font-size:15px;line-height:1.25;padding:8px 10px;margin:3px 0 9px}#setup .go{min-height:50px}#setup .note{font-size:13px;line-height:1.25;margin-top:7px;text-align:center}
+@media(max-width:430px){.pos svg{width:32px}}
+@media(max-height:520px) and (min-width:640px){#setup .card{max-width:760px;padding:10px 16px}#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.top,#rule,.go,#setup .note{grid-column:1/-1}.top{margin-bottom:6px}#msg{right:auto;margin:0;max-width:32%;font-size:16px}}
 @media(max-height:520px){#pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#pad.duo{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#ml{order:1}#fl{order:2}#fr{order:3}#mr{order:4}#br{order:5}#pad button,#pad.duo button{height:54px;font-size:15px}}
 </style></head><body>
 <div id="app">
  <div id="hud"><div><b id="time">2:00</b><span>restant</span></div><div><b id="ok">–</b><span>juste</span></div><div><b id="bad">0</b><span>mauvais frein</span></div><button id="snd" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="w" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q23 12 19 17.500"/><path class="x" d="M17 9.500L22 14.500M22 9.500L17 14.500"/></svg></button><button id="pause">Pause</button></div>
  <div id="stage">
   <svg id="back" viewBox="0 0 400 500" aria-hidden="true">
-   <defs><linearGradient id="gh" x2="0" y2="1"><stop stop-color="#7d9fcb"/><stop offset="1" stop-color="#4d79ad"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#8fd6ee"/><stop offset="1" stop-color="#2f8fbf"/></linearGradient><linearGradient id="gg" x2="0" y2="1"><stop stop-color="#cfae4a"/><stop offset=".3" stop-color="#e3b93f"/></linearGradient><radialGradient id="gs"><stop stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffe45c"/><stop offset=".45" stop-color="#ffe45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient></defs>
+   <defs><linearGradient id="gh" x2="0" y2="1"><stop stop-color="#7d9fcb"/><stop offset="1" stop-color="#4d79ad"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#8fd6ee"/><stop offset="1" stop-color="#2f8fbf"/></linearGradient><linearGradient id="gg" x2="0" y2="1"><stop stop-color="#cfae4a"/><stop offset=".3" stop-color="#e3b93f"/></linearGradient><linearGradient id="gc" x2="0" y2="1"><stop stop-color="#a9a44c"/><stop offset="1" stop-color="#cfae4a"/></linearGradient><radialGradient id="gs"><stop stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffe45c"/><stop offset=".45" stop-color="#ffe45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient></defs>
    <circle cx="352" cy="96" r="58" fill="url(#gs)"/>
    <g id="clouds" fill="#fff"></g>
    <path d="M-1500 372V330L-900 300L-500 335L-160 285L-60 322L60 296L130 312L190 330L330 288L400 306L470 326L800 296L1300 335L1900 300V372Z" fill="url(#gh)"/>
@@ -69,6 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
    <rect x="-1500" y="334" width="3400" height="22" fill="url(#gw)"/>
    <path d="M-1500 372V353Q-1200 346-900 354T-300 351T100 354T500 350T1000 354T1900 350V372Z" fill="#3d7a5a"/>
    <g id="trees" fill="#2c6148"></g>
+   <g id="hill"><path d="M-1500 374V250Q-900 170-420 236Q-120 280 120 246Q330 214 560 262Q900 330 1900 210V374Z" fill="url(#gc)"/><path d="M-1500 374V320Q-700 270-200 322Q100 350 400 318Q800 280 1900 330V374Z" fill="#c79f3a"/><g id="pins"></g></g>
    <rect x="-1500" y="364" width="3400" height="900" fill="url(#gg)"/>
   </svg>
   <canvas id="scene" role="img" aria-label="Un pilote de dos sous une aile rouge et blanche qui penche d'un côté ou de l'autre"></canvas>
@@ -83,16 +92,15 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td,t
 </div>
 
 <div class="sheet" id="setup"><form class="card" id="form">
- <h1>Garde ton aile</h1><p>L'aile part d'un côté : va dessous, freine le côté haut, ou fais les deux.</p>
- <fieldset class="lang"><legend class="sr">Langue / Language</legend><div class="seg"><label><input type="radio" name="lang" id="lf" value="fr"><span lang="fr">Français</span></label><label><input type="radio" name="lang" id="le" value="en"><span lang="en">English</span></label></div></fieldset>
- <fieldset><legend>Exercice</legend><div class="seg"><label><input type="radio" name="ex" id="ex1" value="reflexe" checked><span>Réflexe</span></label><label><input type="radio" name="ex" id="ex2" value="equilibre"><span>Équilibre</span></label></div></fieldset>
- <fieldset><legend>Position</legend><div class="seg"><label><input type="radio" name="pos" id="p1" value="dos" checked><span>Dos voile</span></label><label><input type="radio" name="pos" id="p2" value="face"><span>Face voile</span></label></div></fieldset>
- <fieldset id="holdf" hidden><legend>Tes freins en face voile</legend><div class="seg"><label><input type="radio" name="hold" id="h1" value="vol" checked><span>Dans les mains de vol (croisés)</span></label><label><input type="radio" name="hold" id="h2" value="direct"><span>Chaque main en face d'elle</span></label></div></fieldset>
- <fieldset><legend>Vent</legend><div class="seg"><label><input type="radio" name="lvl" id="l1" value="0" checked><span>Calme</span></label><label><input type="radio" name="lvl" id="l2" value="1"><span>Moyen</span></label><label><input type="radio" name="lvl" id="l3" value="2"><span>Agité</span></label></div></fieldset>
- <fieldset><legend>Durée en minutes</legend><div class="dur"><button type="button" id="less" aria-label="Une minute de moins">−</button><input id="min" type="number" inputmode="numeric" min="1" max="60" value="2" aria-label="Durée en minutes"><button type="button" id="more" aria-label="Une minute de plus">+</button><button type="button" data-m="1">1</button><button type="button" data-m="5">5</button><button type="button" data-m="10">10</button></div></fieldset>
+ <div class="top"><h1>Garde ton aile</h1><fieldset class="lang"><legend class="sr">Langue / Language</legend><div class="seg"><label><input type="radio" name="lang" id="lf" value="fr"><span lang="fr" aria-label="Français">FR</span></label><label><input type="radio" name="lang" id="le" value="en"><span lang="en" aria-label="English">EN</span></label></div></fieldset></div>
+ <fieldset class="row"><legend>Exercice</legend><div class="seg"><label><input type="radio" name="ex" id="ex1" value="reflexe" checked><span>Réflexe</span></label><label><input type="radio" name="ex" id="ex2" value="equilibre"><span>Équilibre</span></label></div></fieldset>
+ <fieldset class="row pos"><legend>Position</legend><div class="seg"><label><input type="radio" name="pos" id="p1" value="dos" checked><span><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 9Q12-1 24 4Q14 4 3 9Z"/><path d="M5 9L25 17M22 5L25 17" class="l"/><circle cx="26" cy="13" r="2.600"/><path d="M26 16V21M26 21L23 26M26 21L30 26M31 13H37M34.500 10.500L37 13L34.500 15.500" class="l"/></svg><b>Dos voile</b></span></label><label><input type="radio" name="pos" id="p2" value="face"><span><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 9Q12-1 24 4Q14 4 3 9Z"/><path d="M5 9L31 18M22 5L31 18" class="l"/><circle cx="33" cy="13" r="2.600"/><path d="M33 16V21M33 21L30 26M33 21L37 26M28 12H21M23.500 9.500L21 12L23.500 14.500" class="l"/></svg><b>Face voile</b></span></label></div></fieldset>
+ <fieldset class="row" id="holdf" hidden><legend>Freins</legend><div class="seg"><label><input type="radio" name="hold" id="h1" value="vol" checked><span>Croisés</span></label><label><input type="radio" name="hold" id="h2" value="direct"><span>Chacun son côté</span></label></div></fieldset>
+ <fieldset class="row"><legend>Vent</legend><div class="seg"><label><input type="radio" name="lvl" id="l1" value="0" checked><span>Calme</span></label><label><input type="radio" name="lvl" id="l2" value="1"><span>Moyen</span></label><label><input type="radio" name="lvl" id="l3" value="2"><span>Agité</span></label></div></fieldset>
+ <fieldset class="row"><legend>Minutes</legend><div class="dur"><button type="button" id="less" aria-label="Une minute de moins">−</button><input id="min" type="number" inputmode="numeric" min="1" max="60" value="2" aria-label="Durée en minutes"><button type="button" id="more" aria-label="Une minute de plus">+</button><button type="button" data-m="5">5</button><button type="button" data-m="10">10</button></div></fieldset>
  <p id="rule"></p>
  <button class="go" id="start">Commencer</button>
- <p class="note">Le jeu entraîne la décision, pas les sensations. L'aile est simplifiée : il ne remplace ni le terrain ni le moniteur.</p>
+ <p class="note">Entraîne la décision, pas les sensations. Ne remplace ni le terrain ni le moniteur.</p>
 </form></div>
 
 <div class="sheet" id="paused" hidden><div class="card"><h2>Pause</h2><p id="prule"></p><button class="go" id="resume">Reprendre</button><button class="alt" id="stop">Terminer et voir le résultat</button></div></div>
@@ -122,23 +130,23 @@ const EN={
  "Pied + frein droite": "Right foot + brake",
  "Pas à gauche": "Step left",
  "Pas à droite": "Step right",
- "L'aile part d'un côté : va dessous, freine le côté haut, ou fais les deux.": "The wing drifts to one side: step under it, brake the high side, or do both.",
  "Exercice": "Exercise",
  "Réflexe": "Reflex",
  "Équilibre": "Balance",
  "Position": "Position",
  "Dos voile": "Forward launch",
  "Face voile": "Reverse launch",
- "Tes freins en face voile": "How you hold the brakes",
- "Dans les mains de vol (croisés)": "In your flying hands (crossed)",
- "Chaque main en face d'elle": "Each hand on its near side",
+ "Freins": "Brakes",
+ "Croisés": "Crossed",
+ "Chacun son côté": "Each its own side",
+ "Minutes": "Minutes",
  "Vent": "Wind",
  "Calme": "Calm",
  "Moyen": "Medium",
  "Agité": "Rough",
  "Durée en minutes": "Length in minutes",
  "Commencer": "Start",
- "Le jeu entraîne la décision, pas les sensations. L'aile est simplifiée : il ne remplace ni le terrain ni le moniteur.": "This game trains the decision, not the feel. The wing is simplified: it replaces neither the field nor an instructor.",
+ "Entraîne la décision, pas les sensations. Ne remplace ni le terrain ni le moniteur.": "Trains the decision, not the feel. Replaces neither the field nor an instructor.",
  "Reprendre": "Resume",
  "Terminer et voir le résultat": "Finish and see the result",
  "Rejouer": "Play again",
@@ -153,7 +161,7 @@ const EN={
 const texts=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const k=n.data.trim();if(EN[k]&&!/SCRIPT|STYLE/.test(n.parentNode.nodeName))texts.push([n,k])}}
 const arias=[...document.querySelectorAll('[aria-label]')].map(e=>[e,e.getAttribute('aria-label')]);
 const lang=()=>{document.documentElement.lang=cfg.lang;document.title=t('Garde ton aile',EN['Garde ton aile']);for(const [n,k] of texts)n.data=t(k,EN[k]);for(const [e,k] of arias)e.setAttribute('aria-label',t(k,EN[k]||k))};
-const duo=()=>{for(const m of ['ml','mr'])$(m).hidden=!crossed();$('pad').classList.toggle('duo',crossed())};
+const duo=()=>{for(const m of ['ml','mr'])$(m).hidden=!crossed();$('pad').classList.toggle('duo',crossed());$('hill').style.display=cfg.pos=='face'?'':'none'};
 let G=null,run=false,last=0,da=0,px=0,walk=0,infl=1,T=0,sparks=[];
 const crossed=()=>cfg.pos=='face'&&cfg.hold=='vol';
 const side=h=>crossed()?-h:h;            // côté de l'aile (à l'écran) freiné par la main h
@@ -281,6 +289,8 @@ const snd=(()=>{let A,out,wind,wf,rust,noise,soft,tick=0;
 $('clouds').innerHTML=[[-500,120,1.2],[-230,60,.9],[20,70,.8],[130,190,.5],[470,150,1],[700,70,1.3],[980,130,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})" opacity=".88"><path d="M0 24Q-22 24-20 9Q-16-5 2-2Q10-22 32-16Q46-28 62-12Q84-14 84 6Q96 24 74 24Z"/><path d="M0 24Q-22 24-20 9Q10 20 84 8Q96 24 74 24Z" fill="#b9dcf5"/></g>`).join('');
 $('trees').innerHTML=Array.from({length:46},(_,i)=>{const x=-900+i*49+(i*37)%23,h=9+(i*13)%9;return `<ellipse cx="${x}" cy="${358-h/2}" rx="${8+(i*7)%8}" ry="${h/2+3}"/>`}).join('');
 
+$('pins').innerHTML=Array.from({length:40},(_,i)=>{const x=-900+i*56+(i*41)%31,k=.6+(i*7%5)/6,y=i%3?330+(i*11)%24:276+(i*13)%22;return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-1.500 0H1.500V-12H-1.500Z" fill="#6b4a2b"/><path d="M-13-9Q-15-19-5-22Q2-29 9-22Q17-18 13-9Q0-5-13-9Z" fill="${i%2?'#466f3c':'#557f43'}"/></g>`}).join('');
+
 // ---------- Aile : proportions de la Bolero 8 (36 caissons, allongement à plat 4,8), suspentes A, B, C et freins en cascade ----------
 const cv=$('scene'),X=cv.getContext('2d'),N=36,RAD=Math.PI/180,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
 let sw=0,sh=0,dpr=1;const fit=()=>{const r=$('stage').getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);sw=r.width;sh=r.height;cv.width=Math.round(sw*dpr);cv.height=Math.round(sh*dpr)};
@@ -292,10 +302,10 @@ function burst(n){if(calm)return;for(let i=0;i<8+Math.min(n,8)*2;i++){const a=Ma
 // point de l'aile : u = envergure (-1 à 1), t = corde (0 bord d'attaque, 1 bord de fuite)
 let face,cq,sq,fold,flut;
 function wp(u,t,drop=0){
- const f=u*1.14,au=Math.abs(u),c=1-.5*au**2.6,H=.16+.84*infl,far=face?t:1-t,s=u<0?-1:1;
+ const f=u*1.14,au=Math.abs(u),c=1-.5*au**2.6,H=.16+.84*infl,far=1-t,s=u<0?-1:1;
  let x=163*Math.sin(f)*(.62+.38*infl),y=-(73+163*Math.cos(f))*H;
- y-=(face?36:44)*c*(.45+.55*infl)*far**.82;x*=1-.07*far;
- const bump=au>.12?Math.sin(Math.PI*clamp((au-.12)/.95,0,1)):0;y+=bk[s]*bump*(face?13:19)*t**3;
+ y-=(face?52:44)*c*(.45+.55*infl)*far**.82;x*=1-.07*far;
+ const bump=au>.12?Math.sin(Math.PI*clamp((au-.12)/.95,0,1)):0;y+=bk[s]*bump*19*t**3;
  if(fold&&s==Math.sign(da)){const e=clamp((au-.45)/.55,0,1);x*=1-.3*fold*e;y+=fold*e*34}
  y+=Math.sin(T*10+u*13)*flut*(.3+t*1.3)+(1-infl)*Math.sin(u*31+t*4)*7+drop;
  return [SH[0]+x*cq-y*sq,SH[1]+x*sq+y*cq+(1-infl)*52];
@@ -305,55 +315,72 @@ const L=(a,b,g=0)=>{X.moveTo(a[0],a[1]);g?X.quadraticCurveTo((a[0]+b[0])/2,(a[1]
 const stroke=(c,w,fn)=>{X.beginPath();fn();X.strokeStyle=c;X.lineWidth=w;X.stroke()};
 const poly=(c,...p)=>{X.beginPath();p.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.closePath();X.fillStyle=c;X.fill()};
 const limb=(c,w,...p)=>{X.lineCap=X.lineJoin='round';stroke(c,w,()=>p.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])))};
-const mail=(s,r)=>[SH[0]+s*(20+r*2.2)+sq*24,SH[1]-26-r*1.5];
+const mail=(s,r)=>face?[SH[0]+s*(19+r*2.4)+sq*62,SH[1]-78-r*1.5]:[SH[0]+s*(20+r*2.2)+sq*24,SH[1]-26-r*1.5];
 function lines(){
  // élévateurs, croisés quand le pilote s'est retourné
- for(const s of [-1,1]){const b=[SH[0]+(face?-s:s)*13,SH[1]+14];limb('#1a1a22',3.4,b,mail(s,2));limb('#1a1a22',3,b,mail(s,1));limb('#d3122c',3,b,mail(s,0))}
- const slack=s=>(1-infl)*40+(Math.sign(da)==s?fold*16:0),bt=face?0:1;
- for(const [r,c,w] of [[2,'#d9efe0',.75],[1,'#bfe6cf',.8],[0,'#e8273f',.95]]){
+ // vus de derrière un pilote retourné, ils se croisent au-dessus de sa tête
+ if(face)for(const s of [-1,1]){const p=[[SH[0]-s*15,SH[1]+8],[SH[0]-s*11+sq*25,SH[1]-32]];[[2,'#14141b',4],[1,'#3a3f4d',3.4],[0,s<0?'#ff5a36':'#d3122c',3.6]].forEach(([r,c,w])=>limb(c,w,...p,mail(s,r)))}
+ else for(const s of [-1,1]){const b=[SH[0]+s*13,SH[1]+14];limb('#1a1a22',3.4,b,mail(s,2));limb('#1a1a22',3,b,mail(s,1));limb('#d3122c',3,b,mail(s,0))}
+ const slack=s=>(1-infl)*40+(Math.sign(da)==s?fold*16:0),bt=r=>face?[.13,.4,.68][r]:1;
+ for(const [r,c,w] of [[2,face?'#3f7f5c':'#d9efe0',.75],[1,face?'#2d6a86':'#bfe6cf',.8],[0,'#e8273f',.95]]){
   const main=[],mid=[],top=[];
   for(const s of [-1,1])for(let m=0;m<3;m++){
-   const T4=[0,1,2,3].map(i=>wp(s*(.05+(m*4+i+r*.3)*.078),bt,-r*1.5)),M=mail(s,r),n=node(M,avg(T4),.6),g=slack(s);main.push([M,n,g]);
+   const T4=[0,1,2,3].map(i=>wp(s*(.05+(m*4+i+r*.3)*.078),bt(r),face?0:-r*1.5)),M=mail(s,r),n=node(M,avg(T4),.6),g=slack(s);main.push([M,n,g]);
    for(const h of [0,2]){const q=node(n,avg([T4[h],T4[h+1]]),.55);mid.push([n,q,g*.3]);top.push([q,T4[h]],[q,T4[h+1]])}}
   stroke(c,w+.55,()=>main.forEach(l=>L(...l)));stroke(c,w+.15,()=>mid.forEach(l=>L(...l)));stroke(c,w*.75,()=>top.forEach(l=>L(...l)));
  }
 }
 function brakes(hands){
- for(const h of [-1,1]){const w=side(h),c=h<0?'#ffe45c':'#ff4f8b',ring=mail(w,3.2),E=[.3,.46,.62,.78,.93].map(u=>wp(w*u,face?0:1)),n=node(ring,avg(E),.62),g=(1-bk[w])*7+(1-infl)*30;
+ for(const h of [-1,1]){const w=side(h),c=h<0?'#ffe45c':'#ff4f8b',ring=mail(w,3.2),E=[.3,.46,.62,.78,.93].map(u=>wp(w*u,1)),n=node(ring,avg(E),.62),g=(1-bk[w])*7+(1-infl)*30;
   stroke('#0b234866',3.8,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,2.4,()=>{L(hands[h],ring);L(ring,n,g)});stroke(c,1.1,()=>E.forEach(e=>L(n,e)));
   X.beginPath();X.arc(ring[0],ring[1],2.6,0,7);X.fillStyle='#dfe6ee';X.fill()}
 }
 function canopy(){
- const bands=[[0,.4,'#f7f5fc'],[.4,.56,'#231a1e'],[.56,1,'#df142f']],E=t=>Array.from({length:N+1},(_,i)=>wp(-1+2*i/N,t));
- const rows=[0,.4,.56,1].map(E);
- if(face){const lip=Array.from({length:N+1},(_,i)=>wp(-1+2*i/N,0,7*(1-.4*Math.abs(-1+2*i/N))));for(let i=0;i<N;i++)poly('#b80f27',rows[0][i],rows[0][i+1],lip[i+1],lip[i]);
-  for(let i=0;i<N;i++){const a=rows[0][i],b=rows[0][i+1],c=lip[i+1],d=lip[i],k=.16;poly('#150d12',node(a,b,k),node(b,a,k),node(c,d,k),node(d,c,k))}}
- bands.forEach(([,,c],r)=>{for(let i=0;i<N;i++){const a=rows[r][i],b=rows[r][i+1],p=rows[r+1][i+1],q=rows[r+1][i],m=(o,z,k)=>[(o[0]+z[0])/2+sq*k,(o[1]+z[1])/2-cq*k],edge=r==0?(face?-2.2:2.6):0,te=r==2?(face?1.2:-2):0;
-   X.beginPath();X.moveTo(...a);X.quadraticCurveTo(...m(a,b,edge*2),...b);X.lineTo(...p);X.quadraticCurveTo(...m(p,q,te*2),...q);X.closePath();X.fillStyle=X.strokeStyle=c;X.lineWidth=.6;X.fill();X.stroke()}});
- // volume : lumière à droite, ombre à chaque couture
- for(let i=0;i<N;i++){const a=rows[0][i],b=rows[0][i+1],p=rows[3][i+1],q=rows[3][i],u=(i+.5)/N*2-1;
+ const E=t=>Array.from({length:N+1},(_,i)=>wp(-1+2*i/N,t)),ts=face?[0,.1,.4,1]:[0,.4,.56,1],rows=ts.map(E);
+ const col=(r,u)=>!face?['#f7f5fc','#231a1e','#df142f'][r]:r==0?'#c9122b':u>.74?'#e2374c':u>.68?'#231a1e':r==1?'#f4f6fb':'#e6ebf4';
+ for(let r=0;r<3;r++)for(let i=0;i<N;i++){const a=rows[r][i],b=rows[r][i+1],p=rows[r+1][i+1],q=rows[r+1][i],m=(o,z,k)=>[(o[0]+z[0])/2+sq*k,(o[1]+z[1])/2-cq*k],edge=r==0?2.6:0,te=r==2?-2:0;
+  X.beginPath();X.moveTo(...a);X.quadraticCurveTo(...m(a,b,edge*2),...b);X.lineTo(...p);X.quadraticCurveTo(...m(p,q,te*2),...q);X.closePath();X.fillStyle=X.strokeStyle=col(r,Math.abs((i+.5)/N*2-1));X.lineWidth=.6;X.fill();X.stroke()}
+ if(face){ // dessous : bouches des caissons, creux de chaque caisson, points d'accroche
+  const lo=E(.125);for(let i=0;i<N;i++){const a=rows[0][i],b=rows[0][i+1],c=lo[i+1],e=lo[i],k=.17,A=node(a,b,k),B=node(b,a,k),C2=node(c,e,k),D=node(e,c,k);
+   X.beginPath();X.moveTo(...node(A,D,.12));X.quadraticCurveTo((a[0]+b[0])/2+sq*2,(a[1]+b[1])/2-cq*2,...node(B,C2,.12));X.lineTo(...C2);X.quadraticCurveTo((c[0]+e[0])/2-sq*2.5,(c[1]+e[1])/2+cq*2.5,...D);X.closePath();X.fillStyle='#120c14';X.fill();
+   poly('rgba(120,130,170,.35)',node(A,D,.75),node(B,C2,.75),C2,D)}
+  for(let i=0;i<N;i++){const a=lo[i],b=lo[i+1],p=rows[3][i+1],q=rows[3][i],u=(i+.5)/N*2-1;
+   poly(`rgba(30,40,90,${(.05+.2*(1-Math.sin(u*1.14))/2).toFixed(3)})`,a,b,p,q);poly('rgba(40,50,100,.16)',a,node(a,b,.34),node(q,p,.34),q)}
+  X.fillStyle='#39435c';for(const t of [.13,.4,.68])for(const s of [-1,1])for(let j=0;j<12;j++){const p=wp(s*(.05+j*.078),t);X.fillRect(p[0]-.9,p[1]-.9,1.8,1.8)}
+ }else for(let i=0;i<N;i++){const a=rows[0][i],b=rows[0][i+1],p=rows[3][i+1],q=rows[3][i],u=(i+.5)/N*2-1; // dessus : bombé, lumière à droite
   poly(`rgba(25,14,50,${(.04+.24*(1-Math.sin(u*1.14))/2).toFixed(3)})`,a,b,p,q);poly('rgba(30,16,60,.2)',a,node(a,b,.3),node(q,p,.3),q);poly('rgba(255,255,255,.2)',node(a,b,.55),node(a,b,.82),node(q,p,.82),node(q,p,.55))}
- stroke('#5c0a18',1.3,()=>rows[3].forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q)));
- // stabilos
- for(const s of [-1,1]){const a=wp(s,0),b=wp(s,1);poly('#a80f24',a,b,wp(s*.985,.75,13*infl),wp(s*.985,.3,11*infl))}
+ stroke(face?'#59647f':'#5c0a18',1.3,()=>rows[3].forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q)));
+ for(const s of [-1,1]){const a=wp(s,0),b=wp(s,1);poly(face?'#8f0c1f':'#a80f24',a,b,wp(s*.985,.75,13*infl),wp(s*.985,.3,11*infl))}
 }
+const lg=(x0,y0,x1,y1,...c)=>{const g=X.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g};
+const shape=(c,d)=>{X.fillStyle=c;X.fill(new Path2D(d))},line=(c,w,d)=>{X.strokeStyle=c;X.lineWidth=w;X.lineCap=X.lineJoin='round';X.stroke(new Path2D(d))};
 function pilot(f){
- const st=Math.sin(walk),co=Math.cos(walk),lx=f*7,B=432,hip=[200,386];
- X.fillStyle='rgba(110,78,8,.45)';X.beginPath();X.ellipse(200,B+3,40,7,0,0,7);X.fill();
- for(const s of [-1,1]){const lift=Math.max(0,s*st)*10,sp=s*(9+Math.abs(f)*5*(s*f>0?1.3:.2))+lx*(s*f>0?1:.3),k=[200+s*9+lx*.4,410-lift*.6],ft=[200+sp,B-3-lift];
-  limb(s<0?'#2b3547':'#1d2534',12,[200+s*7,386],k);limb(s<0?'#2b3547':'#1d2534',10,k,ft);limb('#5b4025',9,[ft[0]-1,ft[1]],[ft[0]+s*3,ft[1]+1]);limb('#2a1c10',3,[ft[0]-5,ft[1]+5],[ft[0]+s*3+4,ft[1]+5])}
- X.save();X.translate(200,390);X.rotate((f*7+da*.05)*RAD);X.translate(-200,-390+Math.abs(co)*1.5);
- // sellette, protection dorsale
- X.beginPath();X.moveTo(181,338);X.quadraticCurveTo(200,328,219,338);X.lineTo(225,372);X.quadraticCurveTo(226,396,200,397);X.quadraticCurveTo(174,396,175,372);X.closePath();X.fillStyle='#d5202f';X.fill();
- X.beginPath();X.moveTo(206,332);X.quadraticCurveTo(214,333,219,338);X.lineTo(225,372);X.quadraticCurveTo(226,394,206,397);X.closePath();X.fillStyle='#a11424';X.fill();
- X.beginPath();X.moveTo(180,376);X.quadraticCurveTo(200,369,220,376);X.lineTo(217,389);X.quadraticCurveTo(200,395,183,389);X.closePath();X.fillStyle='#2a2f3a';X.fill();
- limb('#74d13f',3.2,[188,337],[186,373]);limb('#74d13f',3.2,[212,337],[214,373]);limb('#ffffff',1.2,[193,350],[207,350]);limb('#ffffff',1.2,[193,355],[207,355]);
- // tête et casque
- limb('#c98d68',7,[200,333],[200,326]);X.beginPath();X.ellipse(200,316,13.5,15,0,0,7);X.fillStyle='#f5f7fa';X.fill();X.beginPath();X.ellipse(200,316,13.5,15,0,Math.PI*.5,Math.PI*1.5);X.fillStyle='#cdd8e6';X.fill();
- limb('#1b2a44',2.4,[188,322],[200,325],[212,322]);limb('#e0202f',2.6,[200,302],[200,314]);X.restore();
+ const st=Math.sin(walk),co=Math.cos(walk),lx=f*7,B=432,hy=face?390:386,w0=face?15:9;
+ X.fillStyle='rgba(90,62,6,.42)';X.beginPath();X.ellipse(200,B+4,face?46:40,7,0,0,7);X.fill();
+ for(const s of [-1,1]){const lift=Math.max(0,s*st)*(face?6:10),sp=s*(w0+Math.abs(f)*5*(s*f>0?1.3:.2))+lx*(s*f>0?1:.3),h=[200+s*8,hy],k=[200+s*(face?17:9.5)+lx*.4,(face?411:410)-lift*.6],ft=[200+sp,B-4-lift],c=s<0?'#3a4660':'#2a3449';
+  limb(c,13,h,k);limb(c,10.5,k,ft);limb(s<0?'#53628266':'#46546f66',3.5,[h[0]+2,h[1]+6],[k[0]+2,k[1]],[ft[0]+2,ft[1]-6]);limb('#1c2433',1.3,[k[0]-4,k[1]+3],[k[0]+4,k[1]+2]);
+  X.save();X.translate(ft[0],ft[1]);shape('#6b4a2b',`M-6-6H6L${s>0?9:7} 5Q0 8 ${s>0?-7:-9} 5Z`);shape('#1d130b','M-9 4.500Q0 8 9 4.500V8Q0 11-9 8Z');line('#a98455',1.4,'M-5.500-5H5.500');line('#3f2a17',1.2,'M0-3V4');X.restore()}
+ X.save();X.translate(200,390);X.rotate((f*7+da*.05)*RAD);X.translate(-200,-390+Math.abs(co)*1.5+(face?4:0));
+ // cou, veste
+ limb('#c08560',8,[200,334],[200,326]);
+ shape(lg(176,0,224,0,'#3a74c4','#2a5ba3','#1b3f78'),'M190 330Q200 335 210 330L220 336Q226 341 224 352L220 388H180L176 352Q174 341 180 336Z');
+ line('#17386b',1.6,'M190 331Q200 337 210 331');
+ // sellette : assise, protection dorsale, sangles, poche
+ shape(lg(174,0,228,0,'#333a48','#262b37','#171b24'),'M176 374Q200 366 224 374L227 390Q226 402 212 404H188Q174 402 173 390Z');
+ shape(lg(182,0,222,0,'#4b5568','#363e4e','#232935'),'M186 340Q200 334 214 340Q219 356 220 378Q220 393 200 394Q180 393 180 378Q181 356 186 340Z');
+ shape('#ff7a1a','M186 341Q183 356 182 377L187 385Q187 360 191 339Z');shape('#d95c06','M214 341Q217 356 218 377L213 385Q213 360 209 339Z');
+ line('#141821',1.3,'M190 372Q200 377 210 372');line('#c6f04a',1.5,'M193 348H207M193 352H207');line('#8893a8',1,'M205 372L208 376');
+ line('#11141c',3.4,'M188 341L186 334M212 341L214 334');line('#aab4c6',2.6,'M177 377L175 383M223 377L225 383');
+ // casque : penché en arrière quand le pilote regarde son aile
+ X.translate(200,face?318:316);if(!face)X.rotate(da*.08*RAD);else{X.rotate(da*.3*RAD);X.scale(1.04,.94)}
+ shape(lg(-14,-10,14,8,'#ffffff','#e9eef5','#aebccd'),'M-14 1C-14-20 14-20 14 1Q14 11 8 14Q0 16-8 14Q-14 11-14 1Z');
+ if(face){shape('#1c2536','M-10-13.500Q0-20 10-13.500Q0-10-10-13.500Z');line('#ff7a1a',2.4,'M-12.500-5Q0-1.500 12.500-5');line('#c3cedd',1.2,'M-7 0Q-8 6-6 11M7 0Q8 6 6 11');line('#2a3345',2.2,'M-9 12Q0 15.500 9 12')}
+ else{shape('#ff7a1a','M-3.500-14.300Q0-15 3.500-14.300L2.500 6Q0 7-2.500 6Z');line('#c3cedd',1.2,'M-8-10.500Q-10.500-2-9 7M8-10.500Q10.500-2 9 7');line('#2a3345',2.4,'M-10.500 11Q0 15.500 10.500 11')}
+ X.restore();
 }
-function arms(hands){for(const s of [-1,1]){const h=hands[s],e=[200+s*(face?33:36),mix(337,352,bk['h'+s]||0)];limb('#24508f',10,[200+s*17,341],e);limb(s<0?'#2b5da5':'#1d437a',8.5,e,[mix(e[0],h[0],.8),mix(e[1],h[1],.8)]);
-  limb('#1a1a22',2,[h[0]-6,h[1]+4],[h[0]+6,h[1]+4]);X.beginPath();X.arc(h[0],h[1],6.4,0,7);X.fillStyle=s<0?'#ffe45c':'#ff4f8b';X.fill();X.lineWidth=1.8;X.strokeStyle='#0b2348';X.stroke()}}
+function arms(hands){for(const s of [-1,1]){const h=hands[s],k=bk['h'+s]||0,e=face?[200+s*37,mix(352,358,k)]:[200+s*36,mix(337,352,k)],w=[mix(e[0],h[0],.82),mix(e[1],h[1],.82)],c=s<0?'#326ab8':'#1f4a8a';
+  limb(s<0?'#2c5fa9':'#1b417b',11,[200+s*18,342],e);limb(c,9.5,e,w);limb('#12305f',9.5,w,[mix(e[0],h[0],.86),mix(e[1],h[1],.86)]);
+  limb('#11141c',2.4,[h[0]-7,h[1]+4],[h[0]+7,h[1]+4]);X.beginPath();X.arc(h[0],h[1],6.6,0,7);X.fillStyle=s<0?'#ffe45c':'#ff4f8b';X.fill();X.lineWidth=1.8;X.strokeStyle='#0b2348';X.stroke()}}
 function flag(g){ // manche à air
  const x=46,y=300,w=clamp(.35+Math.abs(g)*.65,0,1),dir=g<0?-1:1;limb('#e8edf3',2.6,[x,374],[x,y]);let a=[x,y+1],r=6;
  for(let i=0;i<5;i++){const an=(1-w)*1.25+Math.sin(T*7-i*.9)*.12,b=[a[0]+dir*Math.cos(an)*8.5,a[1]+Math.sin(an)*8.5],r2=r-.8,nx=-Math.sin(an)*dir,ny=Math.cos(an);poly(i%2?'#fff':'#f4511e',[a[0]-nx*r,a[1]-ny*r],[b[0]-nx*r2,b[1]-ny*r2],[b[0]+nx*r2,b[1]+ny*r2],[a[0]+nx*r,a[1]+ny*r]);a=b;r=r2}
@@ -380,9 +407,9 @@ function draw(d){
  X.translate(px,0);
  // ombre de l'aile sur l'herbe
  X.fillStyle='rgba(110,78,8,.22)';X.beginPath();X.ellipse(200-40+sq*150,452,110*(.5+.5*infl),10,0,0,7);X.fill();
- const hands={};for(const h of [-1,1])hands[h]=[200+h*mix(face?37:41,33,bk['h'+h]),mix(face?316:308,376,bk['h'+h])+(calm?0:Math.sin(T*2+h)*1.2)];
- if(infl<.5){canopy();lines()}else{lines();canopy()}
- pilot(f);brakes(hands);arms(hands);
+ const hands={};for(const h of [-1,1])hands[h]=[200+h*mix(face?45:41,face?42:33,bk['h'+h]),mix(face?322:308,376,bk['h'+h])+(calm?0:Math.sin(T*2+h)*1.2)];
+ if(face||infl<.5){canopy();lines()}else{lines();canopy()}
+ if(face){brakes(hands);arms(hands);pilot(f)}else{pilot(f);brakes(hands);arms(hands)}
  for(const p of sparks){p.l-=d*1.3;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=190*d;X.globalAlpha=Math.max(0,p.l);X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,3.2,0,7);X.fill()}X.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);
  if(G){const l=Math.ceil(Math.max(0,G.left));$('time').textContent=(l/60|0)+':'+String(l%60).padStart(2,'0');$('ok').textContent=pct();$('bad').textContent=G.wrong}
 }
