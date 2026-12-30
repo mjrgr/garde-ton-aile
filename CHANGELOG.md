@@ -2,6 +2,13 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 30/12/2026, nuit (12)
+
+- Caissons de l'aile redessinés dans les trois exercices : chaque caisson est un panneau bombé (sombre le long des nervures, clair au milieu), bords d'attaque et de fuite festonnés. Mêmes couleurs de dos et de face ; en face voile on voit en plus les bouches sous le bord d'attaque.
+- Réflexe, face voile, freins croisés : deux boutons seulement, « Pied + frein gauche » et « Pied + frein droite », puisque le pied et la main vont du même côté. En dos voile et en « chacun son côté », les quatre boutons restent : le pied et le frein vont de côtés opposés, c'est l'exercice.
+- Réglages en deux onglets : « Jeu » (exercice, position, freins, vent, durée) et « Décor » (langue, aile, site, options). 378 px de haut au lieu de 445. L'onglet ouvert n'est pas mémorisé, on revient toujours sur « Jeu ».
+- Nouveau réglage « Aile » : rouge, bleue, verte ou orange, dans les trois exercices.
+
 ## 30/12/2026, nuit (11)
 
 - Réflexe et Équilibre réagissent maintenant de la même façon, en plus souple : le pilote se déplace de la même distance dans les deux exercices et moins brusquement, les mains descendent au frein moins sèchement.

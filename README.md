@@ -8,9 +8,12 @@ Tout le jeu tient dans une page, `index.html`, sans installation ni serveur : l'
 
 ## Réglages
 
+Les réglages tiennent en deux onglets : « Jeu » (exercice, position, freins, vent, durée) et « Décor » (langue, aile, site, options).
+
 - **Langue** : français ou anglais, selon le navigateur au premier lancement.
 - **Exercice** : Réflexe (pied, frein ou les deux, du bon côté) Équilibre (garder l'aile 10 secondes au-dessus, autant de fois que choisi) ou Tempo (voir plus bas).
 - **Position** : dos voile ou face voile. En face voile, choisir la tenue des freins : « Croisés » (dans les mains de vol) ou « Chacun son côté » (chaque main en face d'elle).
+- **Aile** : rouge, bleue, verte ou orange. Change la couleur, pas le comportement.
 - **Site** : Colline, Plage, Alpes ou Atlas. Change le décor, pas le vent.
 - **Vent** : calme, moyen, agité.
 - **Durée** (Réflexe) : de 1 à 60 minutes. **Fois 10 s** (Équilibre) : de 1 à 60, sans limite de temps ; une chute ne fait perdre que les 10 secondes en cours. **Essais** (Tempo) : nombre de gonflages, 5 par défaut.

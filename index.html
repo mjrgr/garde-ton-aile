@@ -597,9 +597,15 @@
       }
       .top fieldset {
         margin: 0;
+        flex: none;
       }
-      .top .seg span {
-        min-width: 46px;
+      .top .seg label {
+        flex: none;
+      }
+      #setup .top .seg span {
+        min-width: 42px;
+        padding: 2px 8px;
+        white-space: nowrap;
       }
       .row {
         display: flex;
@@ -608,10 +614,10 @@
       }
       .row legend {
         float: left;
-        width: 70px;
+        width: 71px;
         flex: none;
         padding: 0;
-        font-size: 15px;
+        font-size: 14px;
       }
       .row > div {
         flex: 1;
@@ -758,6 +764,36 @@
           height: 54px;
           font-size: 15px;
         }
+      }
+      /* Réflexe en face voile, freins croisés : seulement les deux boutons « pied + frein » */
+      #pad.solo > :not(#ml):not(#mr) {
+        display: none;
+      }
+      #pad.solo button {
+        height: clamp(70px, 15vh, 112px);
+        font-size: 20px;
+      }
+      @media (max-height: 520px) {
+        #pad.solo {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #pad.solo button {
+          height: 54px;
+          font-size: 16px;
+        }
+      }
+      /* réglages en deux onglets : le titre sert de barre d'onglets */
+      #form[data-tab="jeu"] .t2,
+      #form[data-tab="decor"] .t1 {
+        display: none;
+      }
+      .seg i {
+        display: block;
+        width: 100%;
+        max-width: 54px;
+        height: 16px;
+        border-radius: 5px;
+        border: 2px solid #fff;
       }
     </style>
   </head>
@@ -969,24 +1005,37 @@
     </div>
 
     <div class="sheet" id="setup">
-      <form class="card" id="form">
+      <form class="card" id="form" data-tab="jeu">
         <div class="top">
           <h1>Garde ton aile</h1>
-          <fieldset class="lang">
-            <legend class="sr">Langue / Language</legend>
+          <fieldset class="tabs">
+            <legend class="sr">Réglages</legend>
             <div class="seg">
               <label>
-                <input type="radio" name="lang" id="lf" value="fr" />
-                <span lang="fr" aria-label="Français">FR</span>
+                <input type="radio" name="tab" id="tb1" value="jeu" checked />
+                <span>Jeu</span>
               </label>
               <label>
-                <input type="radio" name="lang" id="le" value="en" />
-                <span lang="en" aria-label="English">EN</span>
+                <input type="radio" name="tab" id="tb2" value="decor" />
+                <span>Décor</span>
               </label>
             </div>
           </fieldset>
         </div>
-        <fieldset class="row">
+        <fieldset class="row t2">
+          <legend>Langue</legend>
+          <div class="seg">
+            <label>
+              <input type="radio" name="lang" id="lf" value="fr" />
+              <span lang="fr">Français</span>
+            </label>
+            <label>
+              <input type="radio" name="lang" id="le" value="en" />
+              <span lang="en">English</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="row t1">
           <legend>Exercice</legend>
           <div class="seg">
             <label>
@@ -1003,7 +1052,7 @@
             </label>
           </div>
         </fieldset>
-        <fieldset class="row pos">
+        <fieldset class="row pos t1">
           <legend>Position</legend>
           <div class="seg">
             <label>
@@ -1032,7 +1081,7 @@
             </label>
           </div>
         </fieldset>
-        <fieldset class="row" id="holdf" hidden>
+        <fieldset class="row t1" id="holdf" hidden>
           <legend>Freins</legend>
           <div class="seg">
             <label>
@@ -1045,7 +1094,36 @@
             </label>
           </div>
         </fieldset>
-        <fieldset class="row">
+        <fieldset class="row t2">
+          <legend>Aile</legend>
+          <div class="seg">
+            <label>
+              <input type="radio" name="wing" id="w-rouge" value="rouge" checked />
+              <span aria-label="Rouge">
+                <i style="background: linear-gradient(90deg, #f7f5fc 40%, #231a1e 40% 56%, #df142f 56%)"></i>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="wing" id="w-bleu" value="bleu" />
+              <span aria-label="Bleu">
+                <i style="background: linear-gradient(90deg, #f7f5fc 40%, #12284f 40% 56%, #1f7ad6 56%)"></i>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="wing" id="w-vert" value="vert" />
+              <span aria-label="Vert">
+                <i style="background: linear-gradient(90deg, #c8f04a 40%, #1d2a1e 40% 56%, #1f9d57 56%)"></i>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="wing" id="w-orange" value="orange" />
+              <span aria-label="Orange">
+                <i style="background: linear-gradient(90deg, #ffd23c 40%, #2a1c12 40% 56%, #f26a1b 56%)"></i>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="row t2">
           <legend>Site</legend>
           <div class="seg">
             <label>
@@ -1066,7 +1144,7 @@
             </label>
           </div>
         </fieldset>
-        <fieldset class="row">
+        <fieldset class="row t1">
           <legend>Vent</legend>
           <div class="seg">
             <label>
@@ -1083,7 +1161,7 @@
             </label>
           </div>
         </fieldset>
-        <fieldset class="row">
+        <fieldset class="row t1">
           <legend>
             <span id="lgm">Minutes</span>
             <span id="lgr" hidden>Fois 10 s</span>
@@ -1097,7 +1175,7 @@
             <button type="button" data-m="10">10</button>
           </div>
         </fieldset>
-        <fieldset class="row">
+        <fieldset class="row t2">
           <legend>Options</legend>
           <div class="seg">
             <label>
@@ -1110,7 +1188,7 @@
             </label>
           </div>
         </fieldset>
-        <p id="vnote" class="note" hidden></p>
+        <p id="vnote" class="note t2" hidden></p>
         <p id="rule"></p>
         <button class="go" id="start">Commencer</button>
         <p class="note">Ne remplace ni le terrain ni le moniteur.</p>
@@ -1208,6 +1286,14 @@
         };
         if (cfg.site == "alpage") cfg.site = "alpes";
         if (!SITE[cfg.site]) cfg.site = "colline";
+        // ailes : les trois bandes du dessus (bord d'attaque, bande, bord de fuite), puis bout d'aile, contour, dessous dans l'ombre
+        const WING = {
+          rouge: { bands: ["#f7f5fc", "#231a1e", "#df142f"], tip: "#a80f24", edge: "#5c0a18", under: "#7d0c1d" },
+          bleu: { bands: ["#f7f5fc", "#12284f", "#1f7ad6"], tip: "#155a9e", edge: "#0d3563", under: "#114878" },
+          vert: { bands: ["#c8f04a", "#1d2a1e", "#1f9d57"], tip: "#167a42", edge: "#0d4a28", under: "#125f34" },
+          orange: { bands: ["#ffd23c", "#2a1c12", "#f26a1b"], tip: "#c24f0e", edge: "#7a3008", under: "#9c400b" },
+        };
+        if (!WING[cfg.wing]) cfg.wing = "rouge";
         hist = Array.isArray(hist) ? hist.filter((h) => h && typeof h == "object") : [];
         const held = { b: 0, f: 0 },
           down = { bl: 0, br: 0, fl: 0, fr: 0 };
@@ -1217,6 +1303,14 @@
           "Garde ton aile": "Keep your wing up",
           restant: "left",
           Colline: "Hill",
+          Jeu: "Game",
+          Décor: "Look",
+          Langue: "Language",
+          Aile: "Wing",
+          Rouge: "Red",
+          Bleu: "Blue",
+          Vert: "Green",
+          Réglages: "Settings",
           Plage: "Beach",
           Alpes: "Alps",
           juste: "correct",
@@ -1295,6 +1389,8 @@
         const duo = () => {
           for (const m of ["ml", "mr"]) $(m).hidden = !crossed();
           $("pad").classList.toggle("duo", crossed());
+          // Réflexe, freins croisés : le pied et le frein vont du même côté, deux gros boutons suffisent
+          $("pad").classList.toggle("solo", crossed() && cfg.ex == "reflexe");
           $("hill").style.display = cfg.pos == "face" ? "" : "none";
           pads();
         };
@@ -1346,13 +1442,14 @@
         };
         const hint = (...ids) => {
           for (const k in down) $(k).classList.toggle("hint", cfg.help && ids.includes(k));
+          for (const m of ["ml", "mr"]) $(m).classList.toggle("hint", cfg.help && ids.some((k) => k[1] == m[1]));
         };
 
         const qty = () => ({ equilibre: "reps", tempo: "inf" })[cfg.ex] || "min"; // Équilibre : nombre de fois 10 s ; Réflexe : durée
         function form() {
           lang();
           document.documentElement.dataset.site = cfg.site;
-          for (const k of ["lang", "ex", "pos", "hold", "lvl", "site"])
+          for (const k of ["lang", "ex", "pos", "hold", "lvl", "site", "wing"])
             for (const e of document.getElementsByName(k)) e.checked = e.value == cfg[k];
           for (const k of ["help", "vib"]) $("o" + k).checked = !!cfg[k];
           $("app").classList.toggle("nohelp", !cfg.help);
@@ -1377,6 +1474,7 @@
         };
         $("form").addEventListener("change", (e) => {
           if (e.target.id == "min") return setMin(e.target.value);
+          if (e.target.name == "tab") return void ($("form").dataset.tab = e.target.value); // changer d'onglet n'est pas un réglage
           cfg[e.target.name] = e.target.type == "checkbox" ? e.target.checked : e.target.value;
           form();
           save("aile-cfg", cfg);
@@ -2281,97 +2379,82 @@
             ctx.fill();
           }
         }
+        // Voile vue de dos (son dessus) ou de face (son dessous) : mêmes couleurs dans les deux vues,
+        // blanc devant, bande noire, rouge derrière. Chaque caisson est un panneau bombé :
+        // sombre contre ses deux nervures, clair au milieu, sans bord net.
         function canopy() {
-          const E = (t) => Array.from({ length: N + 1 }, (_, i) => wp(-1 + (2 * i) / N, t)),
-            ts = face ? [0, 0.1, 0.4, 1] : [0, 0.4, 0.56, 1],
-            rows = ts.map(E);
-          const col = (r, u) =>
-            !face
-              ? ["#f7f5fc", "#231a1e", "#df142f"][r]
-              : r == 0
-                ? "#c9122b"
-                : u > 0.74
-                  ? "#e2374c"
-                  : u > 0.68
-                    ? "#231a1e"
-                    : r == 1
-                      ? "#f1f4fa"
-                      : "#eaeef6";
+          const rowAt = (t) => Array.from({ length: N + 1 }, (_, i) => wp(-1 + (2 * i) / N, t)),
+            wing = WING[cfg.wing],
+            colours = wing.bands,
+            rows = [0, 0.4, 0.56, 1].map(rowAt),
+            lead = rows[0], // bord d'attaque
+            trail = rows[3], // bord de fuite
+            trace = (pts) => pts.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))),
+            bulge = (o, z, k) => [(o[0] + z[0]) / 2 + sq * k, (o[1] + z[1]) / 2 - cq * k];
+          // les trois bandes de couleur, caisson par caisson ; le bord d'attaque et le bord de fuite sont festonnés
           for (let r = 0; r < 3; r++)
             for (let i = 0; i < N; i++) {
               const a = rows[r][i],
                 b = rows[r][i + 1],
                 p = rows[r + 1][i + 1],
-                q = rows[r + 1][i],
-                m = (o, z, k) => [(o[0] + z[0]) / 2 + sq * k, (o[1] + z[1]) / 2 - cq * k],
-                edge = r == 0 ? 2.6 : 0,
-                te = r == 2 ? -2 : 0;
+                q = rows[r + 1][i];
               ctx.beginPath();
               ctx.moveTo(...a);
-              ctx.quadraticCurveTo(...m(a, b, edge * 2), ...b);
+              ctx.quadraticCurveTo(...bulge(a, b, r == 0 ? 5.2 : 0), ...b);
               ctx.lineTo(...p);
-              ctx.quadraticCurveTo(...m(p, q, te * 2), ...q);
+              ctx.quadraticCurveTo(...bulge(p, q, r == 2 ? -4 : 0), ...q);
               ctx.closePath();
-              ctx.fillStyle = ctx.strokeStyle = col(r, Math.abs(((i + 0.5) / N) * 2 - 1));
+              ctx.fillStyle = ctx.strokeStyle = colours[r];
               ctx.lineWidth = 0.6;
               ctx.fill();
               ctx.stroke();
             }
+          // bombé de chaque caisson, et côté gauche de la voile un peu plus sombre (la lumière vient de la droite)
+          for (let i = 0; i < N; i++) {
+            const a = lead[i],
+              b = lead[i + 1],
+              p = trail[i + 1],
+              q = trail[i],
+              u = ((i + 0.5) / N) * 2 - 1,
+              m0 = node(a, q, 0.5),
+              m1 = node(b, p, 0.5),
+              g = ctx.createLinearGradient(m0[0], m0[1], m1[0], m1[1]);
+            g.addColorStop(0, "rgba(30,16,60,.24)");
+            g.addColorStop(0.28, "rgba(30,16,60,.03)");
+            g.addColorStop(0.52, `rgba(255,255,255,${face ? 0.07 : 0.17})`);
+            g.addColorStop(0.76, "rgba(30,16,60,.03)");
+            g.addColorStop(1, "rgba(30,16,60,.24)");
+            poly(`rgba(25,14,50,${((face ? 0.1 : 0.04) + (0.22 * (1 - Math.sin(u * 1.14))) / 2).toFixed(3)})`, a, b, p, q);
+            poly(g, a, b, p, q);
+          }
           if (face) {
-            // dessous : une bouche par caisson sous le bord d'attaque, puis les nervures et le creux doux de chaque caisson
-            const m0 = E(0.035),
-              m1 = E(0.105);
+            // vue de face : une bouche sombre par caisson, juste sous le bord d'attaque (pas aux bouts d'aile, qui sont fermés)
+            const m0 = rowAt(0.03),
+              m1 = rowAt(0.1);
             ctx.lineJoin = "round";
             for (let i = 0; i < N; i++) {
               if (Math.abs(((i + 0.5) / N) * 2 - 1) > 0.82) continue;
-              const A = node(m0[i], m0[i + 1], 0.22),
-                B = node(m0[i], m0[i + 1], 0.78),
-                C2 = node(m1[i], m1[i + 1], 0.78),
-                D = node(m1[i], m1[i + 1], 0.22);
+              const A = node(m0[i], m0[i + 1], 0.2),
+                B = node(m0[i], m0[i + 1], 0.8),
+                C2 = node(m1[i], m1[i + 1], 0.8),
+                D = node(m1[i], m1[i + 1], 0.2);
               ctx.beginPath();
-              ctx.moveTo(...A);
-              ctx.lineTo(...B);
-              ctx.lineTo(...C2);
-              ctx.lineTo(...D);
+              trace([A, B, C2, D]);
               ctx.closePath();
-              ctx.fillStyle = ctx.strokeStyle = "#170f1a";
-              ctx.lineWidth = 1.4;
+              ctx.fillStyle = ctx.strokeStyle = "#1d1622";
+              ctx.lineWidth = 1.3;
               ctx.fill();
               ctx.stroke();
-              poly("rgba(130,140,180,.3)", node(A, D, 0.62), node(B, C2, 0.62), C2, D);
+              poly("rgba(150,160,200,.28)", node(A, D, 0.6), node(B, C2, 0.6), C2, D);
             }
-            for (let i = 0; i < N; i++) {
-              const a = rows[1][i],
-                b = rows[1][i + 1],
-                p = rows[3][i + 1],
-                q = rows[3][i],
-                u = ((i + 0.5) / N) * 2 - 1;
-              poly(`rgba(30,40,90,${(0.04 + (0.18 * (1 - Math.sin(u * 1.14))) / 2).toFixed(3)})`, a, b, p, q);
-              poly("rgba(40,50,100,.09)", a, node(a, b, 0.18), node(q, p, 0.18), q);
-              poly("rgba(40,50,100,.09)", node(a, b, 0.82), b, p, node(q, p, 0.82));
-            }
-            ctx.globalAlpha = 0.4;
-            stroke("#4a5578", 0.7, () => {
-              for (let i = 1; i < N; i++) L(rows[1][i], rows[3][i]);
-            });
-            ctx.globalAlpha = 1;
-          } else
-            for (let i = 0; i < N; i++) {
-              const a = rows[0][i],
-                b = rows[0][i + 1],
-                p = rows[3][i + 1],
-                q = rows[3][i],
-                u = ((i + 0.5) / N) * 2 - 1; // dessus : bombé, lumière à droite
-              poly(`rgba(25,14,50,${(0.04 + (0.24 * (1 - Math.sin(u * 1.14))) / 2).toFixed(3)})`, a, b, p, q);
-              poly("rgba(30,16,60,.2)", a, node(a, b, 0.3), node(q, p, 0.3), q);
-              poly("rgba(255,255,255,.2)", node(a, b, 0.55), node(a, b, 0.82), node(q, p, 0.82), node(q, p, 0.55));
-            }
+          }
+          // reflet d'ensemble, contours, bouts d'aile
           {
-            const o = [...rows[0], ...rows[3].slice().reverse()],
+            const o = [...lead, ...trail.slice().reverse()],
               xs = o.map((p) => p[0]),
               ys = o.map((p) => p[1]);
             ctx.beginPath();
-            o.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+            trace(o);
             ctx.closePath();
             ctx.fillStyle = lg(
               Math.max(...xs),
@@ -2383,14 +2466,11 @@
               "rgba(8,10,50,.2)",
             );
             ctx.fill();
-            stroke(face ? "#6e0a1b" : "#b4bccf", 1, () => rows[0].forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))));
           }
-          stroke(face ? "#59647f" : "#5c0a18", 1.3, () => rows[3].forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))));
-          for (const s of [-1, 1]) {
-            const a = wp(s, 0),
-              b = wp(s, 1);
-            poly(face ? "#8f0c1f" : "#a80f24", a, b, wp(s * 0.985, 0.75, 13 * infl), wp(s * 0.985, 0.3, 11 * infl));
-          }
+          stroke("#b4bccf", 1, () => trace(lead));
+          stroke(wing.edge, 1.3, () => trace(trail));
+          for (const s of [-1, 1])
+            poly(wing.tip, wp(s, 0), wp(s, 1), wp(s * 0.985, 0.75, 13 * infl), wp(s * 0.985, 0.3, 11 * infl));
         }
         const lg = (x0, y0, x1, y1, ...c) => {
           const g = ctx.createLinearGradient(x0, y0, x1, y1);
@@ -2943,7 +3023,8 @@
             const w0 = game.sp,
               k = clamp(v, 0.45, 1.6),
               eq = (v >= 1 ? 45 * (v - 1) : -70 * (1 - v) ** 1.2) - 25 * game.bq - game.sq;
-            acc = w0 * w0 * k * (eq - th) - (1.1 * w0 * Math.sqrt(k) + game.bq * (game.om > 0 ? 2.2 : 0.9)) * game.om + 26 * game.dW;
+            acc =
+              w0 * w0 * k * (eq - th) - (1.1 * w0 * Math.sqrt(k) + game.bq * (game.om > 0 ? 2.2 : 0.9)) * game.om + 26 * game.dW;
           }
           // Passée devant, elle n'est plus tenue par ses suspentes : elle plonge
           if (th > 20) acc += 38 * clamp((th - 20) / 18, 0, 1.5) ** 2;
@@ -3233,7 +3314,7 @@
           ctx.globalAlpha = 1;
           // dessous de la demi-aile éloignée, dans l'ombre, qui dépasse sous le bout d'aile
           poly(
-            "#7d0c1d",
+            WING[cfg.wing].under,
             ...xs(0, 1).map((x) => lo(x, 0.5)),
             ...xs(1, 0).map((x) => {
               const p = lo(x, 1);
@@ -3246,9 +3327,9 @@
               j1 = (i + 1) / M,
               row = (j, x0 = 0, x1 = 1, m = 10) => xs(x0, x1, m).map((x) => up(x, j));
             for (const [x0, x1, cl] of [
-              [0, 0.4, "#f7f5fc"],
-              [0.4, 0.56, "#231a1e"],
-              [0.56, 1, "#df142f"],
+              [0, 0.4, WING[cfg.wing].bands[0]],
+              [0.4, 0.56, WING[cfg.wing].bands[1]],
+              [0.56, 1, WING[cfg.wing].bands[2]],
             ]) {
               ctx.beginPath();
               path([...row(j0, x0, x1, 5), ...row(j1, x1, x0, 5)]);
@@ -3258,22 +3339,31 @@
               ctx.fill();
               ctx.stroke();
             }
-            // bombé du caisson : ombre vers le bas, reflet vers le haut ; l'aile s'assombrit vers le bout
+            // bombé du caisson : sombre contre les nervures, clair au milieu ; l'aile s'assombrit vers le bout
             poly(`rgba(25,14,50,${(0.05 + 0.2 * j1).toFixed(3)})`, ...row(j0), ...row(j1).reverse());
-            poly("rgba(30,16,60,.13)", ...row(mix(j0, j1, 0.68)), ...row(j1).reverse());
-            poly("rgba(255,255,255,.13)", ...row(mix(j0, j1, 0.16)), ...row(mix(j0, j1, 0.44)).reverse());
+            {
+              const m0 = up(0.5, j0),
+                m1 = up(0.5, j1),
+                g = ctx.createLinearGradient(m0[0], m0[1], m1[0], m1[1]);
+              g.addColorStop(0, "rgba(30,16,60,.2)");
+              g.addColorStop(0.3, "rgba(30,16,60,.02)");
+              g.addColorStop(0.5, "rgba(255,255,255,.15)");
+              g.addColorStop(0.75, "rgba(30,16,60,.03)");
+              g.addColorStop(1, "rgba(30,16,60,.24)");
+              poly(g, ...row(j0), ...row(j1).reverse());
+            }
             // bouche du caisson, sous le bord d'attaque
             stroke("#120c14", 2.4, () => L(up(0.035, mix(j0, j1, 0.24)), up(0.035, mix(j0, j1, 0.76))));
           }
           // bout d'aile, bord d'attaque, bord de fuite
           poly(
-            "#a80f24",
+            WING[cfg.wing].tip,
             ...xs(0, 1).map((x) => up(x, 1)),
             ...xs(1, 0).map((x) => pt(xm(x, 1), -ar(1) - (2 + 5 * infl) * Math.sin(Math.PI * x), 1)),
           );
           stroke("#b4bccf", 1, () => path(xs(0, 1).map((j) => up(0, j))));
-          stroke("#5c0a18", 1.3, () => path(xs(0, 1).map((j) => up(1, j))));
-          stroke("#5c0a18", 1, () => path(xs(0, 1, 14).map((x) => up(x, 0))));
+          stroke(WING[cfg.wing].edge, 1.3, () => path(xs(0, 1).map((j) => up(1, j))));
+          stroke(WING[cfg.wing].edge, 1, () => path(xs(0, 1, 14).map((x) => up(x, 0))));
         }
         function drawTempo(d) {
           face = cfg.pos == "face";
@@ -3530,7 +3620,10 @@
             ? t("Objectif atteint en ", "Goal reached in ") +
               `${(game.done / 60) | 0}:${String(Math.floor(game.done % 60)).padStart(2, "0")}`
             : game.wrong
-              ? t(`${game.wrong} mauvais frein${game.wrong > 1 ? "s" : ""}`, `${game.wrong} wrong brake${game.wrong > 1 ? "s" : ""}`)
+              ? t(
+                  `${game.wrong} mauvais frein${game.wrong > 1 ? "s" : ""}`,
+                  `${game.wrong} wrong brake${game.wrong > 1 ? "s" : ""}`,
+                )
               : game.n
                 ? t("Aucun mauvais frein", "No wrong brake")
                 : t("Partie terminée", "Game over");
@@ -3563,7 +3656,10 @@
             : game.wrong
               ? rule()
               : R && game.step > 1
-                ? t(`Tes pieds sont partis ${game.step} fois du mauvais côté.`, `Your feet went the wrong way ${game.step} times.`)
+                ? t(
+                    `Tes pieds sont partis ${game.step} fois du mauvais côté.`,
+                    `Your feet went the wrong way ${game.step} times.`,
+                  )
                 : game.falls > 2
                   ? t("Bouge plus tôt, dès que l'aile commence à pencher.", "Move earlier, as soon as the wing starts to lean.")
                   : game.n
