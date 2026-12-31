@@ -32,9 +32,16 @@ export async function ouvrir({ largeur = 390, hauteur = 780, hash = "", avant = 
     ["--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=0", "--user-data-dir=" + profil, "about:blank"],
     { stdio: "ignore" },
   );
-  const fermer = () => {
-    proc.kill("SIGKILL");
-    fs.rmSync(profil, { recursive: true, force: true, maxRetries: 5 });
+  // on attend que Chrome soit vraiment arrêté avant d'effacer son dossier ; un dossier temporaire qui reste n'est pas une erreur du jeu
+  const fermer = async () => {
+    const arrete = new Promise((r) => proc.once("exit", r));
+    if (proc.exitCode == null && proc.signalCode == null) {
+      proc.kill("SIGKILL");
+      await arrete;
+    }
+    try {
+      fs.rmSync(profil, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch {}
   };
   try {
     // Chrome écrit le port qu'il a choisi dans ce fichier
@@ -91,7 +98,7 @@ export async function ouvrir({ largeur = 390, hauteur = 780, hash = "", avant = 
     };
     return { E, C, taille, capture, erreurs, fermer };
   } catch (e) {
-    fermer();
+    await fermer();
     throw e;
   }
 }
