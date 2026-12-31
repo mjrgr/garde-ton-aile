@@ -25,7 +25,7 @@ function chrome() {
 
 // Ouvre le jeu. Rend : E(code) pour exécuter du code dans la page, C pour une commande du navigateur,
 // capture(nom) pour une image dans tests/captures, erreurs (les erreurs JavaScript vues), fermer().
-export async function ouvrir({ largeur = 390, hauteur = 780, hash = "", avant = "" } = {}) {
+export async function ouvrir({ largeur = 390, hauteur = 780, hash = "", avant = "", adresse = "" } = {}) {
   const profil = fs.mkdtempSync(path.join(os.tmpdir(), "aile-nav-"));
   const proc = spawn(
     chrome(),
@@ -84,7 +84,8 @@ export async function ouvrir({ largeur = 390, hauteur = 780, hash = "", avant = 
     await taille(largeur, hauteur);
     // « avant » est exécuté avant le code du jeu (par exemple pour préparer des réglages gardés)
     if (avant) await C("Page.addScriptToEvaluateOnNewDocument", { source: avant });
-    await C("Page.navigate", { url: "file://" + path.join(racine, "index.html") + hash });
+    // adresse : pour essayer le jeu en ligne plutôt que le fichier du dépôt
+    await C("Page.navigate", { url: adresse || "file://" + path.join(racine, "index.html") + hash });
     await attendre(1200);
     // raccourcis : q(id) = élément, choisir(nom, valeur) = clic sur un réglage
     await E(`self.q = (i) => document.getElementById(i);

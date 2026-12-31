@@ -9,7 +9,8 @@ Aucun changement dans le jeu lui-même : c'est l'organisation du code qui change
 - Le fichier unique est découpé : `index.html` (la page), `css/style.css`, et 17 fichiers dans `js/`, un par sujet. Pas d'étape de construction : ouvrir `index.html` suffit toujours.
 - La physique (vent, Équilibre, Tempo) est regroupée dans `js/physique.js`, qui ne touche pas à la page et peut donc être testée seule.
 - Les tests sont maintenant dans le dépôt (`tests/`) : 35 tests sans navigateur et 21 parties jouées par des robots dans Chrome. `npm test` lance tout. Vérifié en injectant neuf bugs volontaires : tous sont attrapés.
-- Intégration continue GitHub Actions : mise en forme et tests à chaque envoi, captures d'écran des robots gardées 14 jours. Publication sur GitHub Pages prête, pas encore activée.
+- Intégration continue GitHub Actions : mise en forme et tests à chaque envoi, captures d'écran des robots gardées 14 jours. Un premier passage complet a tourné sur GitHub : toutes les parties des robots y réussissent. Les passages suivants sont refusés par GitHub pour une raison de compte (minutes gratuites ou facturation), à régler côté compte.
+- Publication sur GitHub Pages prête dans la CI, pas encore activée : GitHub ne l'autorise pas pour un dépôt privé sur un compte gratuit. En attendant, le homelab sert le dossier préparé par `npm run site`.
 - Publication : `npm run site` prépare le dossier à publier et colle une empreinte de version sur chaque fichier, pour qu'un navigateur ne mélange jamais deux versions. Le mode hors connexion garde tous les nouveaux fichiers.
 
 ## 31/12/2026
