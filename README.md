@@ -83,12 +83,13 @@ Les robots ont besoin de Chrome ou Chromium ; s'il n'est pas trouvé, donner son
 
 Ce que les tests ne voient pas : le ressenti, le son, la vibration, un vrai téléphone.
 
-## Intégration continue
+## Intégration continue et mise en ligne
 
-`.github/workflows/ci.yml` : à chaque envoi, GitHub vérifie la mise en forme, lance tous les tests et garde les captures des robots 14 jours. Sur `main`, si tout est vert, une seconde étape publie le jeu sur GitHub Pages ; elle ne tourne que si la variable `PAGES` du dépôt vaut `oui`.
+`.github/workflows/ci.yml`, à chaque envoi sur GitHub :
 
-## Mettre le site à jour
+1. **Tests** : mise en forme, tests sans navigateur, robots dans Chrome. Les captures d'écran des robots sont gardées 14 jours (onglet Actions, artefact « captures »).
+2. **Publication**, sur `main` seulement et si les tests sont verts : `npm run site` prépare le dossier `_site/`, publié sur GitHub Pages. Chaque fichier y porte la même empreinte de version (dans son adresse, et dans le nom du cache du mode hors connexion) : un navigateur ne peut donc jamais mélanger deux versions.
 
-1. Modifier le code, ajouter une entrée dans `CHANGELOG.md`, lancer `npm test`, pousser.
-2. `npm run site` prépare le dossier `_site/` : les fichiers du jeu, avec la même empreinte de version collée sur l'adresse de chaque fichier et sur le cache du mode hors connexion. Un navigateur ne peut ainsi jamais mélanger deux versions.
-3. Tant que le site est servi par le homelab : copier le contenu de `_site/` dans `apps/gonflage/` du dépôt homelab et pousser sur `main`. Le site suit en quelques minutes.
+Mettre le site à jour, c'est donc : modifier le code, ajouter une entrée dans `CHANGELOG.md`, lancer `npm test`, pousser sur `main`. Le site suit en trois minutes environ.
+
+Réglages côté GitHub, déjà faits : dépôt public, Pages en mode « GitHub Actions » avec le domaine `gonflage.podpacer.cc`, variable `PAGES` du dépôt à `oui` (la retirer coupe la publication sans toucher aux tests). Côté homelab, `apps/gonflage/` n'est plus qu'un relais vers GitHub Pages, comme pour `me.` et `tmb.` : il n'y a plus rien à y copier.
