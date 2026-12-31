@@ -6,9 +6,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/physique tests/site tests/navigateur",
-    "test:rapide": "node --test tests/physique tests/site",
-    "test:navigateur": "node --test tests/navigateur",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:rapide": "node --test \"tests/physique/*.test.mjs\" \"tests/site/*.test.mjs\"",
+    "test:navigateur": "node --test \"tests/navigateur/*.test.mjs\"",
     "forme": "npx -y prettier@3.10.3 --write .",
     "forme:verifier": "npx -y prettier@3.10.3 --check .",
     "site": "node outils/site.mjs"
