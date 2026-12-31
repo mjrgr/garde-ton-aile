@@ -1722,9 +1722,10 @@
             A.e = {
               t: A.t,
               a: (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 0.8),
-              u: 0.25 + Math.random() * 0.3,
+              // temps de montée de la rafale : lent par vent calme, sec par vent agité
+              u: [0.9, 0.45, 0.14][L] + Math.random() * [0.6, 0.35, 0.16][L],
               l: 0.3 + Math.random() * 0.9,
-              dn: 0.9 + Math.random(),
+              dn: [1.6, 1.1, 0.6][L] + Math.random(),
             };
             A.nx = A.t + [7, 4, 2.5][L] + Math.random() * [5, 3.5, 2.5][L];
           }
@@ -1861,7 +1862,7 @@
           }
         }
         // Exercice 2 : pendule inversé simplifié, avec un vent qui varie
-        const GUST = [6, 14, 27];
+        const GUST = [6, 14, 30];
         // Par vent calme l'aile part lentement, s'amortit bien et les commandes sont douces ; par vent agité elle est vive et les commandes mordent
         const DRIFT = [0.45, 0.8, 1.15],
           DAMP = [1.6, 1.3, 1.1],
