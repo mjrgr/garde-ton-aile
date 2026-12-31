@@ -4,6 +4,7 @@ Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de versi
 
 ## 31/12/2026
 
+- Vent calme un peu durci après essai (il était devenu trop facile) : en Équilibre l'aile part un peu plus vite, les rafales sont plus fortes et plus fréquentes, les commandes un peu plus franches ; en Réflexe, 5,6 s pour réagir au lieu de 6,5. Le calme reste nettement plus facile que le moyen.
 - Équilibre : les trois vents sont maintenant vraiment différents. Avant, seule la force des rafales changeait, alors que la difficulté venait surtout de l'aile elle-même. Par vent calme, l'aile part lentement, se calme mieux toute seule, les rafales sont plus faibles et plus rares, et le pas et le frein agissent en douceur. Par vent agité, rien ne change. Le vent moyen est entre les deux.
 - Réflexe : plus de temps pour réagir par vent calme (6,5 s au lieu de 5) et moyen (4,2 s au lieu de 3,6). Agité inchangé (2,5 s).
 - Sautes de vent (Réflexe et Équilibre) : par vent calme une rafale s'installe en 1 à 1,5 s et repart lentement ; par vent agité elle arrive en 0,15 à 0,3 s, repart vite et pousse un peu plus fort. Avant, elle arrivait en 0,25 à 0,55 s quel que soit le vent.
