@@ -1,0 +1,16 @@
+{
+  "name": "garde-ton-aile",
+  "private": true,
+  "description": "Jeu d'entraînement au gonflage en parapente. Aucune dépendance : ce fichier ne sert qu'à lancer les tests et la mise en forme.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/physique tests/site tests/navigateur",
+    "test:rapide": "node --test tests/physique tests/site",
+    "test:navigateur": "node --test tests/navigateur",
+    "forme": "npx -y prettier@3.10.3 --write .",
+    "forme:verifier": "npx -y prettier@3.10.3 --check .",
+    "site": "node outils/site.mjs"
+  }
+}

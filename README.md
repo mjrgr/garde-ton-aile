@@ -4,7 +4,7 @@ Petit jeu pour s'entraîner au gonflage en parapente : l'aile part d'un côté, 
 
 En ligne : **[gonflage.podpacer.cc](https://gonflage.podpacer.cc)**. Historique : [CHANGELOG.md](CHANGELOG.md).
 
-Tout le jeu tient dans une page, `index.html`, sans installation ni serveur : l'ouvrir dans un navigateur suffit. Sur le site, `sw.js`, `manifest.json` et les icônes permettent en plus de l'installer comme une appli et d'y jouer hors connexion après une première visite (la police de secours est alors utilisée).
+Le jeu est une page statique, sans installation ni serveur : ouvrir `index.html` dans un navigateur suffit. Sur le site, `sw.js`, `manifest.json` et les icônes permettent en plus de l'installer comme une appli et d'y jouer hors connexion après une première visite (la police de secours est alors utilisée).
 
 ## Réglages
 
@@ -49,12 +49,46 @@ L'aile est dessinée par le code, d'après les proportions publiées de la Gin B
 
 Le jeu entraîne la décision, pas les sensations. Le mouvement de l'aile est simplifié. Il ne remplace ni le terrain ni un moniteur. Les scores restent dans le navigateur.
 
-## Mettre le site à jour
-
-1. Modifier `index.html` ici, ajouter une entrée dans `CHANGELOG.md`, pousser.
-2. Copier `index.html` (et `sw.js`, `manifest.json` ou les icônes s'ils ont changé) dans `apps/gonflage/` du dépôt homelab et pousser sur `main`.
-3. Le site suit en quelques minutes.
-
 ## Lire et modifier le code
 
-Tout le jeu tient dans `index.html` : la page, le style, puis le script. Le script commence par un lexique des noms courts (`game`, `cfg`, `ctx`…) et suit cet ordre : réglages et textes, boutons, vent, Réflexe, Équilibre, sons, dessin, Tempo, fin de partie. Le fichier est mis en forme avec Prettier ; après une modification : `npx prettier@3 --parser html --print-width 130 --html-whitespace-sensitivity ignore --write index.html`.
+| Fichier | Contenu |
+|---|---|
+| `index.html` | la page : décor (SVG), écrans des réglages, de pause et de fin, puis la liste des fichiers de code |
+| `css/style.css` | tout le style, dont les couleurs de chaque site |
+| `js/base.js` | lexique des noms courts (`game`, `cfg`, `ctx`…), réglages gardés dans le navigateur, couleurs des sites et des ailes |
+| `js/physique.js` | le vent et le mouvement de l'aile dans les trois exercices. Ne touche jamais à la page : c'est ce fichier que les tests chargent seul |
+| `js/textes.js` | textes : le français est dans la page et le code, l'anglais dans le dictionnaire `EN` |
+| `js/reglages.js`, `js/partie.js`, `js/commandes.js` | écran des réglages, début de partie et pause, boutons, tactile et clavier |
+| `js/reflexe.js`, `js/equilibre.js`, `js/tempo.js` | les règles des trois exercices |
+| `js/son.js` | les sons, fabriqués par le navigateur |
+| `js/decor.js`, `js/canevas.js`, `js/aile.js`, `js/pilote.js`, `js/scene.js`, `js/tempo-dessin.js` | le dessin |
+| `js/boucle.js` | boucle d'animation, historique, écran de fin, démarrage |
+| `sw.js`, `manifest.json`, icônes | jeu hors connexion et installation comme appli |
+
+Les fichiers de `js/` sont de simples scripts chargés dans l'ordre par `index.html` et qui partagent leurs noms : pas de modules, pas d'étape de construction, et le jeu marche en ouvrant le fichier. En contrepartie, l'ordre des lignes `<script>` compte, et un fichier ajouté doit l'être à trois endroits : dans `js/`, dans `index.html` et dans la liste `FILES` de `sw.js` (un test le vérifie).
+
+Mise en forme avec Prettier (réglages dans `.prettierrc`) : `npm run forme`.
+
+## Tests
+
+Il faut Node 22 ou plus, rien à installer.
+
+| Commande | Ce qu'elle vérifie | Durée |
+|---|---|---|
+| `npm run test:rapide` | la physique (des joueurs simulés jouent des centaines de parties : le bon geste réussit, chaque erreur donne la bonne faute, les trois vents sont vraiment différents) et le site (fichiers présents, mode hors connexion) | 6 s |
+| `npm run test:navigateur` | des robots jouent de vraies parties dans Chrome sans écran : les trois exercices, les réglages, la pause, l'historique, le tactile, les tailles d'écran. Aucune erreur JavaScript n'est tolérée | 2 min |
+| `npm test` | tout | 2 min |
+
+Les robots ont besoin de Chrome ou Chromium ; s'il n'est pas trouvé, donner son chemin dans la variable `CHROME`. Ils laissent des captures d'écran dans `tests/captures/`. `NAVIGATEURS=1 npm run test:navigateur` lance un seul navigateur à la fois (3 par défaut), utile sur une petite machine.
+
+Ce que les tests ne voient pas : le ressenti, le son, la vibration, un vrai téléphone.
+
+## Intégration continue
+
+`.github/workflows/ci.yml` : à chaque envoi, GitHub vérifie la mise en forme, lance tous les tests et garde les captures des robots 14 jours. Sur `main`, si tout est vert, une seconde étape publie le jeu sur GitHub Pages ; elle ne tourne que si la variable `PAGES` du dépôt vaut `oui`.
+
+## Mettre le site à jour
+
+1. Modifier le code, ajouter une entrée dans `CHANGELOG.md`, lancer `npm test`, pousser.
+2. `npm run site` prépare le dossier `_site/` : les fichiers du jeu, avec la même empreinte de version collée sur l'adresse de chaque fichier et sur le cache du mode hors connexion. Un navigateur ne peut ainsi jamais mélanger deux versions.
+3. Tant que le site est servi par le homelab : copier le contenu de `_site/` dans `apps/gonflage/` du dépôt homelab et pousser sur `main`. Le site suit en quelques minutes.

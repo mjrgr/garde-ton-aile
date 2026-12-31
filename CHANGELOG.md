@@ -2,6 +2,16 @@
 
 Les versions les plus récentes sont en haut. Le jeu n'a pas de numéro de version : chaque entrée porte sa date.
 
+## 31/12/2026, soir (2)
+
+Aucun changement dans le jeu lui-même : c'est l'organisation du code qui change.
+
+- Le fichier unique est découpé : `index.html` (la page), `css/style.css`, et 17 fichiers dans `js/`, un par sujet. Pas d'étape de construction : ouvrir `index.html` suffit toujours.
+- La physique (vent, Équilibre, Tempo) est regroupée dans `js/physique.js`, qui ne touche pas à la page et peut donc être testée seule.
+- Les tests sont maintenant dans le dépôt (`tests/`) : 35 tests sans navigateur et 21 parties jouées par des robots dans Chrome. `npm test` lance tout. Vérifié en injectant neuf bugs volontaires : tous sont attrapés.
+- Intégration continue GitHub Actions : mise en forme et tests à chaque envoi, captures d'écran des robots gardées 14 jours. Publication sur GitHub Pages prête, pas encore activée.
+- Publication : `npm run site` prépare le dossier à publier et colle une empreinte de version sur chaque fichier, pour qu'un navigateur ne mélange jamais deux versions. Le mode hors connexion garde tous les nouveaux fichiers.
+
 ## 31/12/2026
 
 - Vent calme un peu durci après essai (il était devenu trop facile) : en Équilibre l'aile part un peu plus vite, les rafales sont plus fortes et plus fréquentes, les commandes un peu plus franches ; en Réflexe, 5,6 s pour réagir au lieu de 6,5. Le calme reste nettement plus facile que le moyen.

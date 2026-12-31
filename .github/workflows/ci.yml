@@ -1,0 +1,66 @@
+# À chaque envoi : mise en forme, tests sans navigateur, robots dans Chrome.
+# Sur main, si tout est vert et que GitHub Pages est activé pour ce dépôt, le jeu est publié.
+name: Tests et publication
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Mise en forme
+        run: npm run forme:verifier
+      - name: Physique et site (sans navigateur)
+        run: npm run test:rapide
+      - name: Robots dans Chrome
+        run: npm run test:navigateur
+      - name: Captures d'écran des robots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: tests/captures
+          if-no-files-found: ignore
+          retention-days: 14
+
+  publication:
+    name: Publication sur GitHub Pages
+    needs: tests
+    # La variable PAGES (Settings > Secrets and variables > Actions > Variables) vaut « oui » une fois Pages activé
+    if: github.ref == 'refs/heads/main' && vars.PAGES == 'oui'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dossier à publier
+        run: npm run site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4
